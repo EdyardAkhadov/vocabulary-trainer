@@ -1,13 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { getLanguagePair, type LanguagePair } from '@/entities/language-pair/api';
+import { getPairColorStyles } from '@/entities/language-pair/colors';
 import { getLanguages, type Language } from '@/entities/language/api';
 import { deleteTopic, getTopics, type Topic } from '@/entities/topic/api';
 import { CreateTopicForm } from '@/features/topic/create/CreateTopicForm';
 import { EditTopicForm } from '@/features/topic/edit/EditTopicForm';
 import { getLanguageName } from '@/shared/i18n/language-names';
+import { cn } from '@/lib/utils';
 import { TopicList } from '@/widgets/topics/TopicList';
 
 export function LanguagePairPage() {
@@ -20,6 +22,15 @@ export function LanguagePairPage() {
   const [editingTopic, setEditingTopic] = useState<Topic | null>(null);
   const [isCreateFormOpen, setIsCreateFormOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const editFormAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!editingTopic) return;
+    const frame = window.requestAnimationFrame(() => {
+      editFormAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [editingTopic]);
 
   useEffect(() => {
     if (!pairId) {
@@ -97,6 +108,7 @@ export function LanguagePairPage() {
       ? getLanguageName(targetLanguage.code, appLanguage, targetLanguage.name)
       : t.common.unknown);
 
+  const pairColor = getPairColorStyles(languagePair);
   const hasTopics = topics.length > 0;
   const showCreateForm = !hasTopics || isCreateFormOpen;
 
@@ -141,14 +153,14 @@ export function LanguagePairPage() {
   }
 
   return (
-    <main className="bg-background py-6 sm:py-8">
+    <main className={cn('flex-1 py-6 sm:py-8', pairColor.pageBackground)}>
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <Link to="/app" className="text-sm text-muted-foreground hover:text-foreground">
+        <Link to="/app" className="hidden text-sm font-medium text-foreground/70 hover:text-foreground sm:inline-flex">
           ← {t.common.back}
         </Link>
 
         <div className="mt-6">
-          <h1 className="wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">{languagePair.name}</h1>
+          <h1 className={cn('wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl', pairColor.text)}>{languagePair.name}</h1>
           <p className="mt-2 text-muted-foreground">
             {sourceLanguageName} {' → '} {targetLanguageName}
           </p>
@@ -163,7 +175,7 @@ export function LanguagePairPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to={`/app/pair/${pairId}/dictionary`}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-brand bg-brand/5 px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand/10 sm:w-auto"
+            className={cn('inline-flex min-h-11 w-full items-center justify-center rounded-lg border px-4 text-sm font-semibold transition-colors hover:opacity-80 sm:w-auto', pairColor.badge)}
           >
             {t.vocabulary.openDictionary}
           </Link>
@@ -181,17 +193,21 @@ export function LanguagePairPage() {
         )}
 
         {editingTopic && (
-          <EditTopicForm
-            topic={editingTopic}
-            onUpdated={handleTopicUpdated}
-            onCancel={() => setEditingTopic(null)}
-            onError={setError}
-          />
+          <div ref={editFormAnchorRef} className="scroll-mt-20">
+            <EditTopicForm
+              key={editingTopic.id}
+              topic={editingTopic}
+              onUpdated={handleTopicUpdated}
+              onCancel={() => setEditingTopic(null)}
+              onError={setError}
+            />
+          </div>
         )}
 
         {hasTopics && (
           <TopicList
             topics={topics}
+            pairColorKey={languagePair.color_key}
             onAdd={!isCreateFormOpen ? () => {
               setEditingTopic(null);
               setIsCreateFormOpen(true);

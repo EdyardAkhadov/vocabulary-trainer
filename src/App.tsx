@@ -1,3 +1,5 @@
+import { ZooPage } from '@/pages/ZooPage';
+import { RewardsPage } from '@/pages/RewardsPage';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router';
 
 import { AppLayout } from '@/app/layouts/AppLayout';
@@ -7,6 +9,7 @@ import { AccountPage } from '@/pages/AccountPage';
 import { CardsPage } from '@/pages/CardsPage';
 import { ContactPage } from '@/pages/ContactPage';
 import { DictionaryPage } from '@/pages/DictionaryPage';
+import { DailyReviewPage } from '@/pages/DailyReviewPage';
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage';
 import { LandingPage } from '@/pages/LandingPage';
 import { LanguagePairPage } from '@/pages/LanguagePairPage';
@@ -21,6 +24,7 @@ import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 import { TermsPage } from '@/pages/TermsPage';
 import { TestsPage } from '@/pages/TestsPage';
 import { TopicPage } from '@/pages/TopicPage';
+import { WordDetailPage } from '@/pages/WordDetailPage';
 import { SeoManager } from '@/shared/seo/SeoManager';
 
 function LegacyPairRedirect() {
@@ -63,8 +67,13 @@ function AppRoutes() {
           <Route path="pair/:pairId/topic/:topicId/cards" element={<CardsPage />} />
           <Route path="pair/:pairId/topic/:topicId/test" element={<TestsPage />} />
           <Route path="dictionary" element={<DictionaryPage />} />
+          <Route path="review" element={<DailyReviewPage />} />
           <Route path="quick-add" element={<QuickAddPage />} />
+          <Route path="word/:wordId" element={<WordDetailPage />} />
           <Route path="account" element={<AccountPage />} />
+          <Route path="zoo" element={<ZooPage />} />
+            <Route path="zoo/:petId" element={<ZooPage />} />
+          <Route path="rewards" element={<RewardsPage />} />
           <Route path="progress" element={<ProgressPage />} />
         </Route>
       ) : (

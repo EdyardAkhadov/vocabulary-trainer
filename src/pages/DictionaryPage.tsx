@@ -2,38 +2,48 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   getDictionaryDataset,
-  getTargetDictionaryKey,
+  getLearningDictionaryKey,
   groupDictionaryOccurrences,
   type DictionaryDataset,
 } from '@/entities/dictionary/api';
 import { getLanguages, type Language } from '@/entities/language/api';
+import { colorKeyFromString, getPairColorStyles } from '@/entities/language-pair/colors';
 import { getPairLanguageName } from '@/entities/language-pair/display';
 import { getLearnedWordIds } from '@/entities/study-progress/api';
+import { cn } from '@/lib/utils';
+import { vocabularySemantics } from '@/shared/i18n/vocabulary-semantics';
+import { WordListControls } from '@/shared/word-list/WordListControls';
+import {
+  sortDictionaryGroups,
+  wordMatchesPartOfSpeech,
+  wordMatchesSearch,
+  type WordSort,
+  type WordStatusFilter,
+} from '@/shared/word-list/word-list-utils';
 import { DictionaryWordList } from '@/widgets/dictionary/DictionaryWordList';
-
-type StatusFilter = 'all' | 'learning' | 'learned';
 
 export function DictionaryPage() {
   const { language: appLanguage, t } = useAppLanguage();
+  const semanticCopy = vocabularySemantics[appLanguage];
   const [searchParams, setSearchParams] = useSearchParams();
-  const targetKey = searchParams.get('target');
+  const learningKey = searchParams.get('language') ?? searchParams.get('target');
 
   const [dataset, setDataset] = useState<DictionaryDataset | null>(null);
   const [languages, setLanguages] = useState<Language[] | null>(null);
   const [learnedWordIds, setLearnedWordIds] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState('');
-  const [status, setStatus] = useState<StatusFilter>('all');
+  const [status, setStatus] = useState<WordStatusFilter>('all');
+  const [sort, setSort] = useState<WordSort>('newest');
+  const [partOfSpeech, setPartOfSpeech] = useState('all');
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadData() {
       try {
         const [dictionaryData, languagesData] = await Promise.all([
-          getDictionaryDataset(targetKey ? { targetKey } : undefined),
+          getDictionaryDataset(learningKey ? { learningKey } : undefined),
           getLanguages(),
         ]);
         const learnedIds = await getLearnedWordIds(
@@ -49,53 +59,27 @@ export function DictionaryPage() {
     }
 
     void loadData();
-  }, [targetKey, t.errors.loadData]);
+  }, [learningKey, t.errors.loadData]);
 
   const groupedWords = useMemo(() => {
-    if (!dataset || !targetKey) {
+    if (!dataset || !learningKey) {
       return [];
     }
 
     const normalizedSearch = search.trim().toLocaleLowerCase();
+    const filteredOccurrences = dataset.occurrences.filter((occurrence) => {
+      const isLearned = learnedWordIds.has(occurrence.wordEntry.id);
+      const matchesStatus = status === 'all' || (status === 'learned' ? isLearned : !isLearned);
+      const matchesLocation = !normalizedSearch
+        || `${occurrence.pair.name} ${occurrence.topic.name}`.toLocaleLowerCase().includes(normalizedSearch);
 
-    return groupDictionaryOccurrences(dataset.occurrences).filter((group) => {
-      const matchesSearch = !normalizedSearch || group.occurrences.some((occurrence) => {
-        const word = occurrence.wordEntry;
-        const haystack = [
-          word.target_text,
-          word.source_text,
-          word.meaning,
-          word.context_text,
-          word.encounter_source,
-          occurrence.pair.name,
-          occurrence.topic.name,
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLocaleLowerCase();
-
-        return haystack.includes(normalizedSearch);
-      });
-
-      if (!matchesSearch) {
-        return false;
-      }
-
-      const allLearned = group.occurrences.every((occurrence) =>
-        learnedWordIds.has(occurrence.wordEntry.id),
-      );
-
-      if (status === 'learned') {
-        return allLearned;
-      }
-
-      if (status === 'learning') {
-        return !allLearned;
-      }
-
-      return true;
+      return matchesStatus
+        && (wordMatchesSearch(occurrence.wordEntry, search) || matchesLocation)
+        && wordMatchesPartOfSpeech(occurrence.wordEntry, partOfSpeech);
     });
-  }, [dataset, learnedWordIds, search, status, targetKey]);
+
+    return sortDictionaryGroups(groupDictionaryOccurrences(filteredOccurrences), sort);
+  }, [dataset, learnedWordIds, learningKey, partOfSpeech, search, sort, status]);
 
   if (error && !dataset) {
     return <main className="mx-auto w-full max-w-4xl px-4 py-6 text-destructive sm:px-6 sm:py-8">{error}</main>;
@@ -105,11 +89,11 @@ export function DictionaryPage() {
     return <main className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-8">{t.common.loading}</main>;
   }
 
-  if (!targetKey) {
+  if (!learningKey) {
     const groupedPairs = new Map<string, typeof dataset.pairs>();
 
     for (const pair of dataset.pairs) {
-      const key = getTargetDictionaryKey(pair);
+      const key = getLearningDictionaryKey(pair);
       groupedPairs.set(key, [...(groupedPairs.get(key) ?? []), pair]);
     }
 
@@ -118,28 +102,23 @@ export function DictionaryPage() {
       const occurrences = dataset.occurrences.filter((occurrence) => pairIds.has(occurrence.pair.id));
       const uniqueWords = groupDictionaryOccurrences(occurrences).length;
       const firstPair = pairs[0];
-      const targetName = getPairLanguageName(
+      const learningName = getPairLanguageName(
         firstPair,
-        'target',
+        'source',
         languages,
         appLanguage,
-        t.languagePairs.language2,
+        t.languagePairs.language1,
       );
 
-      return { key, pairs, uniqueWords, targetName };
-    }).sort((left, right) => left.targetName.localeCompare(right.targetName));
+      return { key, pairs, uniqueWords, learningName };
+    }).sort((left, right) => left.learningName.localeCompare(right.learningName));
 
     return (
       <main className="bg-background py-6 sm:py-8">
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t.vocabulary.dictionaries}</h1>
-              <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t.vocabulary.dictionariesDescription}</p>
-            </div>
-            <Link to="/app/quick-add" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground hover:bg-brand/90">
-              + {t.vocabulary.quickAdd}
-            </Link>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t.vocabulary.dictionaries}</h1>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{semanticCopy.dictionariesDescription}</p>
           </div>
 
           {dictionaries.length === 0 ? (
@@ -149,20 +128,38 @@ export function DictionaryPage() {
             </div>
           ) : (
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {dictionaries.map((dictionary) => (
-                <button
-                  key={dictionary.key}
-                  type="button"
-                  onClick={() => setSearchParams({ target: dictionary.key })}
-                  className="rounded-xl border bg-card p-5 text-left transition-colors hover:bg-muted/40"
-                >
-                  <p className="text-lg font-semibold">{dictionary.targetName}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {dictionary.uniqueWords} {t.vocabulary.uniqueWords} · {dictionary.pairs.length} {t.vocabulary.languagePairs}
-                  </p>
-                  <p className="mt-4 text-sm font-medium text-brand">{t.vocabulary.openDictionary} →</p>
-                </button>
-              ))}
+              {dictionaries.map((dictionary) => {
+                const dictionaryColor = getPairColorStyles(colorKeyFromString(dictionary.key));
+
+                return (
+                  <button
+                    key={dictionary.key}
+                    type="button"
+                    onClick={() => setSearchParams({ language: dictionary.key })}
+                    className={cn(
+                      'rounded-xl border border-l-4 bg-card p-5 text-left transition-colors hover:bg-muted/40',
+                      dictionaryColor.border,
+                      dictionaryColor.softBackground,
+                    )}
+                  >
+                    <p className={cn('text-lg font-bold', dictionaryColor.text)}>{dictionary.learningName}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {dictionary.uniqueWords} {t.vocabulary.uniqueWords} · {dictionary.pairs.length} {t.vocabulary.languagePairs}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {dictionary.pairs.slice(0, 4).map((pair) => {
+                        const pairColor = getPairColorStyles(pair);
+                        return (
+                          <span key={pair.id} className={cn('rounded-full border px-2 py-0.5 text-xs font-medium', pairColor.badge)}>
+                            {pair.name}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-4 text-sm font-medium text-brand">{t.vocabulary.openDictionary} →</p>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -171,10 +168,11 @@ export function DictionaryPage() {
   }
 
   const firstPair = dataset.pairs[0];
-  const targetName = firstPair
-    ? getPairLanguageName(firstPair, 'target', languages, appLanguage, t.languagePairs.language2)
+  const learningName = firstPair
+    ? getPairLanguageName(firstPair, 'source', languages, appLanguage, t.languagePairs.language1)
     : t.vocabulary.dictionary;
   const totalUnique = groupDictionaryOccurrences(dataset.occurrences).length;
+  const dictionaryColor = getPairColorStyles(colorKeyFromString(learningKey));
 
   return (
     <main className="bg-background py-6 sm:py-8">
@@ -184,6 +182,8 @@ export function DictionaryPage() {
           onClick={() => {
             setSearch('');
             setStatus('all');
+            setSort('newest');
+            setPartOfSpeech('all');
             setSearchParams({});
           }}
           className="text-sm text-muted-foreground hover:text-foreground"
@@ -191,37 +191,48 @@ export function DictionaryPage() {
           ← {t.vocabulary.backToDictionaries}
         </button>
 
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{targetName}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {totalUnique} {t.vocabulary.uniqueWords} · {dataset.occurrences.length} {t.vocabulary.entries} · {dataset.pairs.length} {t.vocabulary.languagePairs}
-            </p>
+        <div className="mt-6">
+          <h1 className={cn('text-2xl font-bold tracking-tight sm:text-3xl', dictionaryColor.text)}>{learningName}</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {totalUnique} {t.vocabulary.uniqueWords} · {dataset.occurrences.length} {t.vocabulary.entries} · {dataset.pairs.length} {t.vocabulary.languagePairs}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {dataset.pairs.map((pair) => {
+              const pairColor = getPairColorStyles(pair);
+              return (
+                <Link
+                  key={pair.id}
+                  to={`/app/pair/${pair.id}/dictionary`}
+                  className={cn('rounded-full border px-2.5 py-1 text-xs font-medium transition-opacity hover:opacity-80', pairColor.badge)}
+                >
+                  {pair.name}
+                </Link>
+              );
+            })}
           </div>
-          <Link
-            to={dataset.pairs.length === 1 ? `/app/quick-add?pair=${dataset.pairs[0].id}` : `/app/quick-add?target=${encodeURIComponent(targetKey)}`}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground hover:bg-brand/90"
-          >
-            + {t.vocabulary.quickAdd}
-          </Link>
         </div>
 
-        <section className="mt-6 rounded-xl border bg-card p-4">
-          <Input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={t.vocabulary.searchPlaceholder}
-            aria-label={t.vocabulary.search}
+        <div className="mt-6">
+          <WordListControls
+            search={search}
+            onSearchChange={setSearch}
+            sort={sort}
+            onSortChange={setSort}
+            partOfSpeech={partOfSpeech}
+            onPartOfSpeechChange={setPartOfSpeech}
+            status={status}
+            onStatusChange={setStatus}
+            resultCount={groupedWords.length}
+            totalCount={totalUnique}
           />
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            <Button type="button" variant={status === 'all' ? 'default' : 'outline'} onClick={() => setStatus('all')}>{t.vocabulary.all}</Button>
-            <Button type="button" variant={status === 'learning' ? 'default' : 'outline'} onClick={() => setStatus('learning')}>{t.vocabulary.learningOnly}</Button>
-            <Button type="button" variant={status === 'learned' ? 'default' : 'outline'} onClick={() => setStatus('learned')}>{t.vocabulary.learnedOnly}</Button>
-          </div>
-        </section>
+        </div>
 
         <div className="mt-6">
-          <DictionaryWordList groups={groupedWords} languages={languages} learnedWordIds={learnedWordIds} />
+          <DictionaryWordList
+            groups={groupedWords}
+            languages={languages}
+            learnedWordIds={learnedWordIds}
+          />
         </div>
       </div>
     </main>

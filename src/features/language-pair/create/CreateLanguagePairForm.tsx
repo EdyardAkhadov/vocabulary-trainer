@@ -13,11 +13,14 @@ import {
 } from '@/components/ui/select';
 import {
   createLanguagePair,
+  findLanguagePairNameDuplicate,
   type LanguagePair,
   type LanguageSelection,
 } from '@/entities/language-pair/api';
 import type { Language } from '@/entities/language/api';
 import { getLanguageName } from '@/shared/i18n/language-names';
+import { duplicateNameCopy } from '@/shared/i18n/duplicate-name-copy';
+import { pairSemantics } from '@/shared/i18n/pair-semantics';
 
 const CUSTOM_LANGUAGE_VALUE = '__custom_language__';
 
@@ -35,12 +38,15 @@ export function CreateLanguagePairForm({
   onCancel,
 }: CreateLanguagePairFormProps) {
   const { language: appLanguage, t } = useAppLanguage();
+  const semantics = pairSemantics[appLanguage];
+  const duplicateCopy = duplicateNameCopy[appLanguage];
   const [sourceChoice, setSourceChoice] = useState('');
   const [targetChoice, setTargetChoice] = useState('');
   const [sourceCustomName, setSourceCustomName] = useState('');
   const [targetCustomName, setTargetCustomName] = useState('');
   const [name, setName] = useState('');
   const [isCreating, setIsCreating] = useState(false);
+  const [duplicatePair, setDuplicatePair] = useState<LanguagePair | null>(null);
 
   const languageItems = [
     ...languages.map((language) => ({
@@ -95,7 +101,21 @@ export function CreateLanguagePairForm({
     try {
       setIsCreating(true);
 
-      const languagePair = await createLanguagePair(source, target, name.trim());
+      const trimmedName = name.trim();
+      const duplicateStillMatches = duplicatePair
+        && duplicatePair.name.trim().replace(/\s+/g, ' ').toLocaleLowerCase()
+          === trimmedName.replace(/\s+/g, ' ').toLocaleLowerCase();
+
+      if (!duplicateStillMatches) {
+        const existingPair = await findLanguagePairNameDuplicate(trimmedName);
+
+        if (existingPair) {
+          setDuplicatePair(existingPair);
+          return;
+        }
+      }
+
+      const languagePair = await createLanguagePair(source, target, trimmedName);
 
       onCreated(languagePair);
       setName('');
@@ -103,6 +123,7 @@ export function CreateLanguagePairForm({
       setTargetChoice('');
       setSourceCustomName('');
       setTargetCustomName('');
+      setDuplicatePair(null);
     } catch (err) {
       onError(err instanceof Error ? err.message : t.errors.createPair);
     } finally {
@@ -111,17 +132,18 @@ export function CreateLanguagePairForm({
   }
 
   return (
-    <section className="rounded-xl border bg-card p-4 sm:p-6">
+    <section className="vocab-form-card rounded-2xl border p-4 sm:p-6">
       <div className="mb-6">
         <h2 className="text-xl font-semibold">{t.languagePairs.createTitle}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t.languagePairs.createDescription}
+          {semantics.createDescription}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
-          <Label htmlFor="source-language">{t.languagePairs.language1}</Label>
+          <Label htmlFor="source-language">{semantics.learningLabel}</Label>
+          <p className="text-xs text-muted-foreground">{semantics.learningHint}</p>
           <Select
             items={languageItems}
             value={sourceChoice || null}
@@ -164,7 +186,8 @@ export function CreateLanguagePairForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="target-language">{t.languagePairs.language2}</Label>
+          <Label htmlFor="target-language">{semantics.translationLabel}</Label>
+          <p className="text-xs text-muted-foreground">{semantics.translationHint}</p>
           <Select
             items={languageItems}
             value={targetChoice || null}
@@ -211,10 +234,21 @@ export function CreateLanguagePairForm({
           <Input
             id="pair-name"
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            onChange={(event) => {
+              setName(event.target.value);
+              setDuplicatePair(null);
+            }}
             placeholder={t.languagePairs.namePlaceholder}
             disabled={isCreating}
           />
+
+          {duplicatePair && (
+            <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-sm">
+              <p className="font-semibold text-amber-800 dark:text-amber-300">{duplicateCopy.pairTitle}</p>
+              <p className="mt-1 text-muted-foreground">{duplicateCopy.pairDescription}</p>
+              <p className="mt-2 font-medium">{duplicatePair.name}</p>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -223,7 +257,11 @@ export function CreateLanguagePairForm({
             disabled={isCreating}
             className="min-h-11 w-full bg-brand text-brand-foreground shadow-sm hover:bg-brand/90 sm:flex-1"
           >
-            {isCreating ? t.languagePairs.creating : t.languagePairs.createButton}
+            {isCreating
+              ? t.languagePairs.creating
+              : duplicatePair
+                ? duplicateCopy.createAnyway
+                : t.languagePairs.createButton}
           </Button>
 
           {onCancel && (

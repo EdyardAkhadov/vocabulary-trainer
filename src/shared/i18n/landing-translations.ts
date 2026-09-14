@@ -407,4 +407,13 @@ export const landingTranslations: Partial<Record<AppLanguage, LandingCopy>> & { 
     cta: { title: 'ऐसी शब्दावली बनाने के लिए तैयार हैं जो याद रहे?', description: 'अपना पहला संग्रह बनाएँ और अपनी गति से सीखें।', button: 'मुफ़्त खाता बनाएँ', openApp: 'Vocab खोलें' },
   },
 
+  ga: {
+    nav: { features: 'Gnéithe', howItWorks: 'Conas a oibríonn sé', signIn: 'Logáil isteach', startLearning: 'Tosaigh ag foghlaim', openApp: 'Oscail an aip' },
+    hero: { eyebrow: 'Cártaí · Tástálacha · Dul chun cinn', title: 'Foghlaim stór focal gan an tranglam.', description: 'Cruthaigh do bhailiúcháin focal féin, déan staidéar le cártaí dírithe, déan tástáil ort féin agus coinnigh súil ar a bhfuil foghlamtha agat.', primary: 'Tosaigh ag foghlaim', secondary: 'Féach conas a oibríonn sé' },
+    preview: { learned: 'Foghlamtha', remaining: 'Fágtha', sourceLabel: 'Béarla', sourceWord: 'remember', targetLabel: 'Spáinnis', targetWord: 'recordar' },
+    features: { eyebrow: 'Gach rud in aon áit amháin', title: 'Sreabhadh simplí chun focail a mheabhrú i ndáiríre.', description: 'Gan fothaí, gan brú stríoca, gan scáileáin neamhriachtanacha. Na huirlisí foghlama atá uait amháin.', cardsTitle: 'Cártaí dírithe', cardsDescription: 'Déan athbhreithniú ar na focail atá fós uait agus bain na cártaí atá meabhraithe agat den seisiún reatha.', testsTitle: 'Tástálacha solúbtha', testsDescription: 'Roghnaigh an treo, gach focal nó na focail neamhfhoghlamtha amháin, agus cathain a fheicfidh tú na freagraí.', progressTitle: 'Dul chun cinn soiléir', progressDescription: 'Marcáil focail mar fhoghlamtha agus féach láithreach cé mhéad de gach topaic atá ar eolas agat.', languagesTitle: 'Do phéirí teanga', languagesDescription: 'Cruthaigh bailiúcháin do na teangacha, topaicí agus ceachtanna atá tábhachtach duit.' },
+    steps: { eyebrow: 'Conas a oibríonn sé', title: 'Ó fhocal nua go focal a mheabhraíonn tú i ndáiríre.', createTitle: 'Cruthaigh péire teanga', createDescription: 'Roghnaigh an teanga atá á foghlaim agat agus an teanga aistriúcháin, ansin eagraigh focail ina dtopaicí nó ina gceachtanna.', addTitle: 'Cuir do stór focal leis', addDescription: 'Sábháil an focal atá á fhoghlaim agat, a aistriúchán agus brí roghnach chun an comhthéacs ceart a choinneáil.', learnTitle: 'Foghlaim, tástáil, athdhéan', learnDescription: 'Úsáid cártaí agus tástálacha, marcáil focail mar fhoghlamtha agus dírigh ar a bhfuil fágtha.' },
+    cta: { title: 'Réidh le stór focal a thógáil a fhanfaidh leat?', description: 'Cruthaigh do chéad bhailiúchán agus foghlaim ar do luas féin.', button: 'Cruthaigh cuntas saor in aisce', openApp: 'Oscail Vocab' },
+  },
+
 };

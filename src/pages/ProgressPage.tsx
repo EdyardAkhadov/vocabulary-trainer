@@ -1,3 +1,4 @@
+import { getRewardsCopy } from '@/shared/i18n/rewards';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
@@ -5,7 +6,7 @@ import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { getLearningStats, type LearningStats } from '@/entities/study-progress/stats';
 
 export function ProgressPage() {
-  const { t } = useAppLanguage();
+  const { t, language } = useAppLanguage();
 
   const [stats, setStats] = useState<LearningStats | null>(null);
 
@@ -29,6 +30,7 @@ export function ProgressPage() {
 
   return (
     <main className="bg-background py-6 sm:py-10">
+        <div className="mx-auto mb-3 w-full max-w-5xl px-4"><Link to="/app/rewards" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand/20 px-3 text-sm font-semibold text-brand">★ {getRewardsCopy(language).title}</Link></div>
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div>

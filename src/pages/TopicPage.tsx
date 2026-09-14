@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
+import { useAuth } from '@/app/providers/AuthProvider';
+import { rememberLastTopic } from '@/shared/preferences/last-topic';
 import { getLanguagePair, type LanguagePair } from '@/entities/language-pair/api';
+import { getPairColorStyles } from '@/entities/language-pair/colors';
 import { getLanguages, type Language } from '@/entities/language/api';
 import { getLearnedWordIds, setWordLearned } from '@/entities/study-progress/api';
 import { getTopic, type Topic } from '@/entities/topic/api';
@@ -10,9 +13,11 @@ import { deleteWordEntry, getWordEntries, type WordEntry } from '@/entities/word
 import { CreateWordEntryForm } from '@/features/word-entry/create/CreateWordEntryForm';
 import { EditWordEntryForm } from '@/features/word-entry/edit/EditWordEntryForm';
 import { getLanguageName } from '@/shared/i18n/language-names';
+import { cn } from '@/lib/utils';
 import { WordEntryList } from '@/widgets/word-entries/WordEntryList';
 
 export function TopicPage() {
+  const { user } = useAuth();
   const { pairId, topicId } = useParams();
   const { language: appLanguage, t } = useAppLanguage();
 
@@ -25,6 +30,25 @@ export function TopicPage() {
   const [editingWordEntry, setEditingWordEntry] = useState<WordEntry | null>(null);
   const [isCreateFormOpen, setIsCreateFormOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const editFormAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (user && topic?.id === topicId && topic?.language_pair_id === pairId && pairId && topicId) {
+      rememberLastTopic(user.id, pairId, topicId);
+    }
+  }, [user, topic, pairId, topicId]);
+
+  useEffect(() => {
+    if (!editingWordEntry) {
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      editFormAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [editingWordEntry]);
 
   useEffect(() => {
     if (!pairId || !topicId) {
@@ -108,6 +132,11 @@ export function TopicPage() {
       ? getLanguageName(targetLanguage.code, appLanguage, targetLanguage.name)
       : t.common.unknown);
 
+  const sourceLanguageAiName = languagePair.source_language_custom?.trim() || sourceLanguage?.name || sourceLanguageName;
+  const targetLanguageAiName = languagePair.target_language_custom?.trim() || targetLanguage?.name || targetLanguageName;
+
+  const pairColor = getPairColorStyles(languagePair);
+
   const totalWords = wordEntries.length;
   const learnedCount = wordEntries.filter((word) => learnedWordIds.has(word.id)).length;
   const remainingCount = Math.max(0, totalWords - learnedCount);
@@ -188,14 +217,14 @@ export function TopicPage() {
   }
 
   return (
-    <main className="bg-background py-6 sm:py-8">
+    <main className={cn('flex-1 py-6 sm:py-8', pairColor.pageBackground)}>
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <Link to={`/app/pair/${pairId}`} className="text-sm text-muted-foreground hover:text-foreground">
-          ← {t.common.back}: {languagePair.name}
+        <Link to={`/app/pair/${pairId}`} className="hidden text-sm font-medium text-foreground/70 hover:text-foreground sm:inline-flex">
+          ← {t.common.back}: <span className={pairColor.text}>{languagePair.name}</span>
         </Link>
 
         <div className="mt-6">
-          <h1 className="wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">{topic.name}</h1>
+          <h1 className={cn('wrap-break-word text-3xl font-bold tracking-tight sm:text-4xl', pairColor.text)}>{topic.name}</h1>
           <p className="mt-2 text-muted-foreground">
             {sourceLanguageName} {' → '} {targetLanguageName}
           </p>
@@ -232,7 +261,7 @@ export function TopicPage() {
           </Link>
           <Link
             to={`/app/pair/${pairId}/topic/${topicId}/test`}
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand bg-brand/5 px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand/10"
           >
             {t.study.takeTest}
           </Link>
@@ -251,6 +280,9 @@ export function TopicPage() {
               topicId={topicId}
               sourceLanguageName={sourceLanguageName}
               targetLanguageName={targetLanguageName}
+              sourceLanguageCode={sourceLanguage?.code ?? null}
+              sourceLanguageAiName={sourceLanguageAiName}
+              targetLanguageAiName={targetLanguageAiName}
               onCreated={handleWordCreated}
               onError={setError}
               onCancel={hasWords ? () => setIsCreateFormOpen(false) : undefined}
@@ -259,14 +291,18 @@ export function TopicPage() {
         )}
 
         {editingWordEntry && (
-          <EditWordEntryForm
-            wordEntry={editingWordEntry}
-            sourceLanguageName={sourceLanguageName}
-            targetLanguageName={targetLanguageName}
-            onUpdated={handleWordUpdated}
-            onCancel={() => setEditingWordEntry(null)}
-            onError={setError}
-          />
+          <div ref={editFormAnchorRef} className="scroll-mt-20">
+            <EditWordEntryForm
+              key={editingWordEntry.id}
+              wordEntry={editingWordEntry}
+              sourceLanguageName={sourceLanguageName}
+              targetLanguageName={targetLanguageName}
+              sourceLanguageCode={sourceLanguage?.code ?? null}
+              onUpdated={handleWordUpdated}
+              onCancel={() => setEditingWordEntry(null)}
+              onError={setError}
+            />
+          </div>
         )}
 
         {hasWords && (
@@ -275,7 +311,9 @@ export function TopicPage() {
             learnedWordIds={learnedWordIds}
             updatingLearnedWordId={updatingLearnedWordId}
             sourceLanguageName={sourceLanguageName}
+            sourceLanguageCode={sourceLanguage?.code ?? null}
             targetLanguageName={targetLanguageName}
+            pairColorKey={languagePair.color_key}
             onAdd={!isCreateFormOpen ? () => {
               setEditingWordEntry(null);
               setIsCreateFormOpen(true);

@@ -39,6 +39,25 @@ export async function getTopics(
   return data
 }
 
+
+function normalizeComparableName(value: string) {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase()
+}
+
+export async function findTopicNameDuplicate(
+  languagePairId: string,
+  name: string,
+): Promise<Topic | null> {
+  const normalizedName = normalizeComparableName(name)
+
+  if (!normalizedName) {
+    return null
+  }
+
+  const topics = await getTopics(languagePairId)
+  return topics.find((topic) => normalizeComparableName(topic.name) === normalizedName) ?? null
+}
+
 export async function createTopic(
   languagePairId: string,
   name: string,

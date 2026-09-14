@@ -1,5 +1,8 @@
 import { extraTranslations } from './translations-extra';
 import { vocabularyTranslations, type VocabularyTranslation } from './vocabulary-translations';
+import { wordDetailTranslations, type WordDetailTranslation } from './word-detail-translations';
+import { reviewTranslations, type ReviewTranslation } from './review-translations';
+import { smartAddTranslations, type SmartAddTranslation } from './smart-add-translations';
 
 export type AppLanguage =
   | 'en'
@@ -16,7 +19,8 @@ export type AppLanguage =
   | 'ja'
   | 'ko'
   | 'ar'
-  | 'hi';
+  | 'hi'
+  | 'ga';
 
 export const baseTranslations = {
   en: {
@@ -1563,7 +1567,7 @@ type DeepWiden<T> = {
 };
 
 export type TranslationDictionary = DeepWiden<(typeof baseTranslations)['en']>;
-export type FullTranslationDictionary = TranslationDictionary & VocabularyTranslation;
+export type FullTranslationDictionary = TranslationDictionary & VocabularyTranslation & WordDetailTranslation & ReviewTranslation & SmartAddTranslation;
 
 const coreTranslations = {
   ...baseTranslations,
@@ -1576,6 +1580,9 @@ export const translations = Object.fromEntries(
     {
       ...coreTranslations[language],
       ...vocabularyTranslations[language],
+      ...wordDetailTranslations[language],
+      ...reviewTranslations[language],
+      ...smartAddTranslations[language],
     },
   ]),
 ) as Record<AppLanguage, FullTranslationDictionary>;

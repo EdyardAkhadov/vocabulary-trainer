@@ -1,7 +1,7 @@
 import type { LegalLocaleContent } from './content';
 
 export const extraLegalContent: Record<
-  'fr' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar' | 'hi',
+  'fr' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar' | 'hi' | 'ga',
   LegalLocaleContent
 > = {
   "fr": {
@@ -861,6 +861,45 @@ export const extraLegalContent: Record<
           "बदलाव",
           "सेवा के विकसित होने पर ये शर्तें अपडेट की जा सकती हैं। वर्तमान संस्करण और अपडेट की तारीख इस पेज पर प्रकाशित होगी।"
         ]
+      ]
+    }
+  },
+  "ga": {
+    "footer": { "about": "Maidir leis", "contact": "Teagmháil", "privacy": "Príobháideachas", "terms": "Téarmaí" },
+    "about": {
+      "title": "Maidir le Vocab",
+      "intro": "Is aip foghlama stór focal é Vocab chun péirí teanga, topaicí agus focail a eagrú agus iad a fhoghlaim le cártaí agus tástálacha.",
+      "body": "Tá an tseirbhís á forbairt mar tháirge tras-ardáin. Is é an leagan gréasáin an príomhchliant faoi láthair, agus tá tacaíocht mhóibíleach agus as líne beartaithe timpeall ar an gcuntas agus na sonraí foghlama céanna."
+    },
+    "contact": {
+      "title": "Teagmháil",
+      "intro": "Úsáid na sonraí teagmhála thíos le haghaidh ceisteanna faoi chuntas, príobháideachas, tacaíocht nó cúrsaí dlí.",
+      "noEmail": "Cuirfear seoladh ríomhphoist poiblí tacaíochta leis sula seolfar Vocab go poiblí."
+    },
+    "privacy": {
+      "title": "Beartas Príobháideachais",
+      "updated": "Nuashonraithe go deireanach",
+      "sections": [
+        ["Sonraí a phróiseálaimid", "Féadfaidh Vocab do sheoladh ríomhphoist, leasainm, roghanna comhéadain, péirí teanga, topaicí, iontrálacha stór focal agus dul chun cinn foghlama a phróiseáil. Láimhseáiltear sonraí fíordheimhnithe trí Supabase Auth."],
+        ["Cén fáth a bpróiseálaimid iad", "Úsáidimid na sonraí seo chun do chuntas a chruthú agus a chosaint, d’ábhar foghlama a shioncronú, gnéithe staidéir a sholáthar, rochtain a athbhunú agus iontaofacht na seirbhíse a fheabhsú."],
+        ["Stóráil agus soláthraithe", "Stóráiltear sonraí cuntais agus foghlama sa néal trí bhonneagar Supabase. Nuair a chuirfear tacaíocht as líne leis, féadfar cóipeanna de shonraí foghlama a stóráil go háitiúil ar do ghléas agus a shioncronú nuair a bhíonn nasc ar fáil."],
+        ["Coinneáil", "Coinnítear sonraí a bhaineann leis an gcuntas fad atá do chuntas gníomhach nó fad is gá chun an tseirbhís a sholáthar. Féadfar sonraí áirithe a choinneáil níos faide ar chúiseanna slándála, oibleagáidí dlí nó díospóidí."],
+        ["Do roghanna agus do chearta", "Ag brath ar an dlí is infheidhme, féadfaidh tú rochtain, ceartú, scriosadh nó rialuithe eile ar do shonraí pearsanta a iarraidh. Is féidir leat faisnéis phróifíle agus sonraí cuntais a athrú i socruithe Vocab freisin."],
+        ["Slándáil", "Úsáidimid rochtain fhíordheimhnithe, rialuithe rochtana bunachar sonraí agus iompar criptithe. Ní féidir le haon tseirbhís ar líne slándáil iomlán a ráthú, mar sin coinnigh do dhintiúir príobháideach agus uathúil."],
+        ["Athruithe", "Féadfar an beartas seo a nuashonrú de réir mar a chuirtear gnéithe nua le Vocab, amhail stóráil as líne, aipeanna móibíleacha nó soláthraithe seirbhíse breise."]
+      ]
+    },
+    "terms": {
+      "title": "Téarmaí Seirbhíse",
+      "updated": "Nuashonraithe go deireanach",
+      "sections": [
+        ["Vocab a úsáid", "Féadfaidh tú Vocab a úsáid chun críocha dleathacha foghlama pearsanta. Tá tú freagrach as cruinneas na faisnéise a chuireann tú leis agus as slándáil do dhintiúr cuntais."],
+        ["Cuntais", "Caithfidh tú seoladh ríomhphoist inúsáidte a sholáthar agus ní ceadmhach duit rochtain a fháil ar chuntas duine eile gan chead. Tá tú freagrach as gníomhaíocht a dhéantar trí do chuntas."],
+        ["D’ábhar", "Fanann tú freagrach as an stór focal, na nótaí agus ábhar foghlama eile a chuireann tú leis. Ná huaslódáil ábhar nach bhfuil an ceart agat a úsáid."],
+        ["Infhaighteacht", "Tá Vocab á fhorbairt go gníomhach. Féadfaidh gnéithe athrú, cur isteach orthu nó earráidí a bheith iontu. Déanaimid iarracht sonraí úsáideoirí a chaomhnú ach ní féidir linn infhaighteacht gan bhriseadh a ghealladh."],
+        ["Úsáid inghlactha", "Ná déan iarracht mí-úsáid a bhaint as an tseirbhís, cur isteach uirthi, rialuithe slándála a sheachaint, an tseirbhís a ró-ualú ná Vocab a úsáid le haghaidh gníomhaíochta mídhleathaí."],
+        ["Gníomh cuntais", "Féadfar rochtain a shrianadh nuair is gá go réasúnach ar mhaithe le slándáil, cosc mí-úsáide, comhlíonadh dlí nó sárú tromchúiseach ar na téarmaí seo."],
+        ["Athruithe ar na téarmaí", "Féadfar na téarmaí seo a nuashonrú de réir mar a fhorbraíonn an tseirbhís. Foilseofar an leagan reatha agus dáta an nuashonraithe ar an leathanach seo."]
       ]
     }
   }

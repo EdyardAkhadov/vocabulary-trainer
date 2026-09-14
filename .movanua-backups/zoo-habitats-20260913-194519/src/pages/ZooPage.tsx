@@ -1,0 +1,61 @@
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {Link} from 'react-router';
+import {Coins,Heart,Leaf,Home,Sparkles} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {Input} from '@/components/ui/input';
+import {useAppLanguage} from '@/app/providers/LanguageProvider';
+import {getZoo,zooAction,type Zoo,type ZooAction,type Pet} from '@/entities/zoo/api';
+import {AnimalIllustration} from '@/entities/zoo/AnimalIllustration';
+import {getZooCopy} from '@/shared/i18n/zoo';
+import {getRewardsCopy} from '@/shared/i18n/rewards';
+
+export function ZooPage(){
+ const {language,t}=useAppLanguage();const copy=getZooCopy(language);const rewards=getRewardsCopy(language);
+ const [data,setData]=useState<Zoo|null>(null);const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+ const lock=useRef(false);const requestSequence=useRef(0);const pending=useRef<{key:string;id:string}|null>(null);
+ const invalidateRequests=useCallback(()=>{requestSequence.current++;},[]);
+ const refresh=useCallback(async()=>{const sequence=++requestSequence.current;const next=await getZoo();if(sequence===requestSequence.current)setData(next);},[]);
+ useEffect(()=>{let active=true;const update=()=>{if(document.visibilityState==='hidden')return;void refresh().catch(()=>{if(active)setError(t.errors.loadData);});};update();const timer=window.setInterval(update,60000);window.addEventListener('focus',update);document.addEventListener('visibilitychange',update);return()=>{active=false;invalidateRequests();clearInterval(timer);window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);};},[refresh,invalidateRequests,t.errors.loadData]);
+ async function act(action:ZooAction){
+  if(lock.current)return false;lock.current=true;setBusy(true);setError('');
+  const key=JSON.stringify(action);
+  if(pending.current?.key!==key)pending.current={key,id:crypto.randomUUID()};
+  try{await zooAction(pending.current.id,action);await refresh();pending.current=null;return true;}
+  catch{setError(t.errors.saveProgress);return false;}
+  finally{lock.current=false;setBusy(false);}
+ }
+ const date=(value:string)=>new Date(value).toLocaleString(language,{dateStyle:'medium',timeStyle:'short'});
+ return <main className="mx-auto w-full max-w-4xl space-y-6 px-4 py-5 sm:px-6">
+  <header className="flex items-center justify-between gap-3"><Link to="/app/rewards" className="text-sm text-brand">← {rewards.title}</Link><Link to="/app/rewards" className="flex min-h-11 items-center gap-2 rounded-full border border-amber-400/40 bg-amber-100/40 px-4 font-semibold"><Coins className="size-4 text-amber-700"/>{data?.balance??'—'}</Link></header>
+  <div><p className="mb-1 flex items-center gap-2 text-sm font-medium text-green-700"><Leaf className="size-4"/>MovaNua</p><h1 className="text-3xl font-bold tracking-tight">{copy.title}</h1></div>
+  {error&&<div role="alert" className="rounded-xl border border-destructive/30 p-3 text-sm"><p>{error}</p><Button variant="ghost" onClick={()=>{setError('');void refresh().catch(()=>setError(t.errors.loadData));}}>{t.test.tryAgain}</Button></div>}
+  {!data&&!error&&<p>{t.common.loading}</p>}
+  {data&&<>
+   <section><h2 className="mb-3 text-lg font-semibold">{copy.collection} · {data.pets.length}</h2>{data.pets.length===0?<div className="rounded-2xl border border-dashed border-green-500/30 bg-green-500/5 p-6 text-center"><p>{copy.empty}</p></div>:<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.pets.map(pet=><PetCard key={pet.id} pet={pet} balance={data.balance} busy={busy} act={act}/>)}</div>}</section>
+   <section><h2 className="mb-3 text-lg font-semibold">{copy.market}</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.catalog.map(item=><section key={item.id} className={`overflow-hidden rounded-2xl border bg-card ${item.ends_at?'border-violet-400/50':'border-border'}`}>
+    <AnimalIllustration art={item.art}/><div className="space-y-3 p-4"><div className="flex items-center justify-between gap-2"><h3 className="text-lg font-semibold">{copy.animals[item.art]}</h3><span className="flex items-center gap-1 text-sm font-semibold"><Coins className="size-4"/>{item.price}</span></div>
+    {item.ends_at&&<p className="text-xs leading-5 text-violet-700 dark:text-violet-300"><Sparkles className="mr-1 inline size-3"/>{copy.month}<br/>{copy.until} {date(item.ends_at)}</p>}
+    <Purchase species={item.id} cost={item.price} balance={data.balance} busy={busy} act={act}/>
+   </div></section>)}</div></section>
+   <aside className="rounded-xl bg-muted/50 p-4 text-xs leading-5 text-muted-foreground">{copy.rules}</aside>
+  </>}
+ </main>;
+}
+type ActionProps={busy:boolean;balance:number;act:(action:ZooAction)=>Promise<boolean>};
+function Purchase({species,cost,balance,busy,act}:ActionProps&{species:string;cost:number}){
+ const {language}=useAppLanguage();const copy=getZooCopy(language);const [name,setName]=useState('');
+ return <form className="space-y-2" onSubmit={event=>{event.preventDefault();void act({p_action:'buy',p_species:species,p_name:name.trim()}).then(ok=>{if(ok)setName('');});}}><label className="block text-xs text-muted-foreground">{copy.name}<Input value={name} maxLength={32} required disabled={busy} onChange={event=>setName(event.target.value)} className="mt-1"/></label><Button type="submit" className="min-h-11 w-full" disabled={busy||balance<cost||!name.trim()}>{getRewardsCopy(language).buy} · {cost}</Button></form>;
+}
+function PetCard({pet,balance,busy,act}:ActionProps&{pet:Pet}){
+ const {language,t}=useAppLanguage();const copy=getZooCopy(language);const [editing,setEditing]=useState(false);const [name,setName]=useState(pet.name);
+ const shelter=pet.status==='shelter';const hungry=pet.status==='hungry';
+ return <article className="overflow-hidden rounded-2xl border bg-card">
+  <AnimalIllustration art={pet.art} resting={shelter}/><div className="space-y-3 p-4">
+   <div><h3 className="break-words text-xl font-bold">{pet.name}</h3><p className="text-xs text-muted-foreground">{copy.animals[pet.art]}</p></div>
+   <p className={`flex items-center gap-2 text-sm ${shelter?'text-muted-foreground':hungry?'text-amber-700 dark:text-amber-300':'text-green-700 dark:text-green-300'}`}>{shelter?<Home className="size-4"/>:<Heart className="size-4"/>}{copy[pet.status]}</p>
+   {!shelter&&<p className="text-xs text-muted-foreground">{hungry?copy.shelter:copy.happy} · {copy.until} {new Date(hungry?pet.shelter_at:pet.fed_until).toLocaleString(language,{dateStyle:'medium',timeStyle:'short'})}</p>}
+   <Button type="button" variant="outline" className="min-h-11 w-full border-green-600/20 bg-green-500/5" disabled={busy||(!shelter&&!hungry)||balance<(shelter?10:5)} onClick={()=>void act({p_action:shelter?'rescue':'feed',p_pet:pet.id})}>{shelter?copy.rescue:copy.feed} · {shelter?10:5}</Button>
+   {editing?<form className="space-y-2" onSubmit={event=>{event.preventDefault();void act({p_action:'rename',p_pet:pet.id,p_name:name.trim()}).then(ok=>{if(ok)setEditing(false);});}}><Input aria-label={copy.name} value={name} onChange={event=>setName(event.target.value)} maxLength={32} required disabled={busy}/><div className="flex gap-2"><Button disabled={busy||!name.trim()} type="submit">{getRewardsCopy(language).save}</Button><Button type="button" variant="ghost" disabled={busy} onClick={()=>setEditing(false)}>{t.common.cancel}</Button></div></form>:<Button type="button" variant="ghost" className="w-full text-xs" disabled={busy} onClick={()=>{setName(pet.name);setEditing(true);}}>{copy.rename}</Button>}
+  </div>
+ </article>;
+}

@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { startRewardTest, answerRewardTest } from '@/entities/rewards/api';
+import { getRewardsCopy } from '@/shared/i18n/rewards';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { Button } from '@/components/ui/button';
 import { getLanguagePair, type LanguagePair } from '@/entities/language-pair/api';
 import { getLanguages, type Language } from '@/entities/language/api';
+import { recordSrsReview, type SrsSkill } from '@/entities/srs/api';
 import { getLearnedWordIds, recordStudyResult } from '@/entities/study-progress/api';
 import { getTopic, type Topic } from '@/entities/topic/api';
 import { getWordEntries, type WordEntry } from '@/entities/word-entry/api';
@@ -122,6 +125,10 @@ export function TestsPage() {
   const { pairId, topicId } = useParams();
   const { language, t } = useAppLanguage();
 
+  const rewardCopy = getRewardsCopy(language);
+  const [rewardSession, setRewardSession] = useState<string | null>(null);
+  const [earned, setEarned] = useState(0);
+  const actionLock = useRef(false);
   const [topic, setTopic] = useState<Topic | null>(null);
   const [languagePair, setLanguagePair] = useState<LanguagePair | null>(null);
   const [languages, setLanguages] = useState<Language[] | null>(null);
@@ -235,7 +242,7 @@ export function TestsPage() {
       ? getLanguageName(targetLanguage.code, language, targetLanguage.native_name || targetLanguage.name)
       : t.languagePairs.language2);
 
-  function startTest() {
+  async function startTest() {
     setError(null);
 
     if (scope === 'unlearned' && selectedWords.length === 0) {
@@ -250,53 +257,48 @@ export function TestsPage() {
       return;
     }
 
-    setQuestions(generatedQuestions);
-    setAnswers([]);
-    setCurrentIndex(0);
-    setSelectedAnswer(null);
-    setCorrectAnswers(0);
+    await beginQuestions(generatedQuestions);
+  }
+
+  async function beginQuestions(items: TestQuestion[]) {
+    if (actionLock.current) return;
+    actionLock.current = true; setIsSavingResult(true); setError(null);
+    try {
+      const session = await startRewardTest(items.map(item => item.wordEntry.id), mode);
+      setRewardSession(session); setEarned(0); setQuestions(items);
+      setAnswers([]); setCurrentIndex(0); setSelectedAnswer(null); setCorrectAnswers(0);
+    } catch { setError(t.errors.saveProgress); }
+    finally { actionLock.current = false; setIsSavingResult(false); }
   }
 
   async function selectAnswer(answer: string) {
-    if (selectedAnswer !== null || !questions) {
-      return;
-    }
-
+    if (selectedAnswer !== null || !questions || !rewardSession || actionLock.current) return;
     const currentQuestion = questions[currentIndex];
-    const isCorrect = answer === currentQuestion.correctAnswer;
-
-    setSelectedAnswer(answer);
-    setAnswers((current) => [
-      ...current,
-      {
-        wordEntryId: currentQuestion.wordEntry.id,
-        question: currentQuestion.question,
-        selectedAnswer: answer,
-        correctAnswer: currentQuestion.correctAnswer,
-        isCorrect,
-      },
-    ]);
-
-    if (isCorrect) {
-      setCorrectAnswers((current) => current + 1);
-    }
-
+    actionLock.current = true; setIsSavingResult(true); setError(null);
     try {
-      setIsSavingResult(true);
-      await recordStudyResult(currentQuestion.wordEntry.id, isCorrect);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.errors.saveProgress);
-    } finally {
-      setIsSavingResult(false);
-    }
+      const result = await answerRewardTest(rewardSession, currentQuestion.wordEntry.id, answer);
+      const isCorrect = result.correct;
+      setSelectedAnswer(answer);
+      setAnswers(current => [...current, {wordEntryId: currentQuestion.wordEntry.id, question:currentQuestion.question, selectedAnswer:answer, correctAnswer:currentQuestion.correctAnswer,isCorrect}]);
+      if (isCorrect) setCorrectAnswers(current => current + 1);
+      setEarned(current => current + result.earned);
+      const srsSkill: SrsSkill | null = mode === 'source-to-target' ? 'recognition' : mode === 'target-to-source' ? 'recall' : null;
+      const writes = await Promise.allSettled([
+        recordStudyResult(currentQuestion.wordEntry.id, isCorrect),
+        srsSkill ? recordSrsReview(currentQuestion.wordEntry.id, srsSkill, isCorrect ? 'good' : 'again') : Promise.resolve(),
+      ]);
+      if (writes.some(item => item.status === 'rejected')) setError(t.errors.saveProgress);
+    } catch { setError(t.errors.saveProgress); }
+    finally {actionLock.current = false; setIsSavingResult(false);}
   }
 
   function nextQuestion() {
-    setCurrentIndex((current) => current + 1);
+    setCurrentIndex((current) => Math.min(current + 1, answers.length));
     setSelectedAnswer(null);
   }
 
   function restartTest() {
+    setRewardSession(null); setEarned(0);
     setQuestions(null);
     setAnswers([]);
     setCurrentIndex(0);
@@ -327,12 +329,12 @@ export function TestsPage() {
 
   if (questions === null) {
     return (
-      <main className="bg-background py-4 sm:py-8">
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-          <div className="flex items-center justify-between gap-3">
+      <main className="flex min-h-0 flex-1 overflow-hidden bg-background py-2 sm:block sm:overflow-visible sm:py-8">
+        <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-3 sm:block sm:px-6">
+          <div className="flex shrink-0 items-center justify-between gap-3">
             <Link
               to={`/app/pair/${pairId}/topic/${topicId}`}
-              className="inline-flex min-h-9 items-center rounded-lg border border-input bg-background px-3 text-xs font-medium transition-colors hover:bg-muted sm:text-sm"
+              className="inline-flex min-h-8 items-center rounded-lg border border-input bg-background px-2.5 text-xs font-medium transition-colors hover:bg-muted sm:min-h-9 sm:px-3 sm:text-sm"
             >
               × {t.test.exit}
             </Link>
@@ -342,37 +344,35 @@ export function TestsPage() {
             </p>
           </div>
 
-          <section className="mt-4 rounded-2xl border bg-card p-4 sm:mt-6 sm:p-5">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-sm text-muted-foreground">{t.words.learnedProgress}</p>
-                <p className="mt-1 text-2xl font-bold">
-                  {learnedCount} / {words.length}
-                </p>
-              </div>
-
-              <p className="text-sm text-muted-foreground">
+          <section className="mt-2 shrink-0 rounded-xl border bg-card px-3 py-2.5 sm:mt-6 sm:rounded-2xl sm:p-5">
+            <div className="grid grid-cols-2 gap-3 text-center text-xs text-muted-foreground sm:flex sm:items-end sm:justify-between sm:text-sm">
+              <p>
+                {t.words.learnedProgress}:{' '}
+                <span className="font-bold text-foreground">{learnedCount} / {words.length}</span>
+              </p>
+              <p>
                 {t.cards.remaining}:{' '}
-                <span className="font-semibold text-foreground">{unlearnedWords.length}</span>
+                <span className="font-bold text-foreground">{unlearnedWords.length}</span>
               </p>
             </div>
           </section>
 
           {error && (
-            <div className="mt-4 rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+            <div className="mt-2 line-clamp-2 shrink-0 rounded-lg border border-destructive/50 bg-destructive/10 p-2 text-xs text-destructive sm:mt-4 sm:p-4 sm:text-sm">
               {error}
             </div>
           )}
 
-          <section className="mt-4 rounded-xl border bg-card p-4 sm:p-6">
-            <h2 className="text-lg font-semibold sm:text-xl">{t.test.wordScope}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t.test.wordScopeDescription}</p>
+          <section className="mt-2 shrink-0 rounded-xl border bg-card p-3 sm:mt-4 sm:p-6">
+            <h2 className="text-sm font-semibold sm:text-xl">{t.test.wordScope}</h2>
+            <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{t.test.wordScopeDescription}</p>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
               <Button
                 type="button"
-                variant={scope === 'unlearned' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3"
+                variant="choice"
+                aria-pressed={scope === 'unlearned'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-12 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setScope('unlearned')}
               >
                 {t.test.unlearnedOnly} ({unlearnedWords.length})
@@ -380,8 +380,9 @@ export function TestsPage() {
 
               <Button
                 type="button"
-                variant={scope === 'all' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3"
+                variant="choice"
+                aria-pressed={scope === 'all'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-12 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setScope('all')}
               >
                 {t.test.allWords} ({words.length})
@@ -389,15 +390,16 @@ export function TestsPage() {
             </div>
           </section>
 
-          <section className="mt-4 rounded-xl border bg-card p-4 sm:p-6">
-            <h2 className="text-lg font-semibold sm:text-xl">{t.test.feedbackTiming}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t.test.feedbackTimingDescription}</p>
+          <section className="mt-2 shrink-0 rounded-xl border bg-card p-3 sm:mt-4 sm:p-6">
+            <h2 className="text-sm font-semibold sm:text-xl">{t.test.feedbackTiming}</h2>
+            <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{t.test.feedbackTimingDescription}</p>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
               <Button
                 type="button"
-                variant={feedbackMode === 'immediate' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3"
+                variant="choice"
+                aria-pressed={feedbackMode === 'immediate'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-12 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setFeedbackMode('immediate')}
               >
                 {t.test.feedbackImmediate}
@@ -405,8 +407,9 @@ export function TestsPage() {
 
               <Button
                 type="button"
-                variant={feedbackMode === 'end' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3"
+                variant="choice"
+                aria-pressed={feedbackMode === 'end'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-12 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setFeedbackMode('end')}
               >
                 {t.test.feedbackAtEnd}
@@ -414,15 +417,16 @@ export function TestsPage() {
             </div>
           </section>
 
-          <section className="mt-4 rounded-xl border bg-card p-4 sm:p-6">
-            <h2 className="text-lg font-semibold sm:text-xl">{t.test.mode}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t.test.modeDescription}</p>
+          <section className="mt-2 min-h-0 rounded-xl border bg-card p-3 sm:mt-4 sm:p-6">
+            <h2 className="text-sm font-semibold sm:text-xl">{t.test.mode}</h2>
+            <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{t.test.modeDescription}</p>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
               <Button
                 type="button"
-                variant={mode === 'source-to-target' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3 sm:min-h-14"
+                variant="choice"
+                aria-pressed={mode === 'source-to-target'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-14 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setMode('source-to-target')}
               >
                 {sourceLanguageName} → {targetLanguageName}
@@ -430,8 +434,9 @@ export function TestsPage() {
 
               <Button
                 type="button"
-                variant={mode === 'target-to-source' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3 sm:min-h-14"
+                variant="choice"
+                aria-pressed={mode === 'target-to-source'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-14 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setMode('target-to-source')}
               >
                 {targetLanguageName} → {sourceLanguageName}
@@ -439,8 +444,9 @@ export function TestsPage() {
 
               <Button
                 type="button"
-                variant={mode === 'meaning-to-source' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3 sm:min-h-14"
+                variant="choice"
+                aria-pressed={mode === 'meaning-to-source'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-14 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setMode('meaning-to-source')}
               >
                 {t.words.meaning} → {sourceLanguageName}
@@ -448,15 +454,16 @@ export function TestsPage() {
 
               <Button
                 type="button"
-                variant={mode === 'meaning-to-target' ? 'default' : 'outline'}
-                className="h-auto min-h-12 whitespace-normal px-4 py-3 sm:min-h-14"
+                variant="choice"
+                aria-pressed={mode === 'meaning-to-target'}
+                className="h-9 min-h-9 overflow-hidden whitespace-normal px-2 text-xs sm:h-auto sm:min-h-14 sm:px-4 sm:py-3 sm:text-sm"
                 onClick={() => setMode('meaning-to-target')}
               >
                 {t.words.meaning} → {targetLanguageName}
               </Button>
             </div>
 
-            <Button type="button" variant="brand" className="mt-5 min-h-11 w-full" onClick={startTest}>
+            <Button type="button" variant="brand" className="mt-2 min-h-10 w-full sm:mt-5 sm:min-h-11" disabled={isSavingResult} onClick={() => { void startTest(); }}>
               {t.test.start}
             </Button>
           </section>
@@ -478,7 +485,11 @@ export function TestsPage() {
               {correctAnswers} {t.test.correctCount} / {questions.length}
             </p>
 
+            {earned > 0 && <p className="mt-3 font-semibold text-green-700">+{earned} {rewardCopy.points}</p>}
+            {error && <p role="alert" className="mt-3 text-destructive">{error}</p>}
             <div className="mt-8 grid gap-3 sm:flex sm:justify-center">
+              {answers.some(answer => !answer.isCorrect) && <Button type="button" disabled={isSavingResult} onClick={() => { const wrong = new Set(answers.filter(answer => !answer.isCorrect).map(answer => answer.wordEntryId)); void beginQuestions(questions.filter(question => wrong.has(question.wordEntry.id))); }}>{rewardCopy.retry}</Button>}
+              <Link to="/app/rewards" className="inline-flex min-h-11 items-center justify-center rounded-lg border px-3 text-brand">{rewardCopy.title}</Link>
               <Button type="button" onClick={restartTest}>
                 {t.test.tryAgain}
               </Button>
@@ -492,7 +503,7 @@ export function TestsPage() {
             </div>
           </div>
 
-          {feedbackMode === 'end' && answers.length > 0 && (
+          {answers.length > 0 && (
             <section className="mt-4 rounded-2xl border bg-card p-4 sm:mt-6 sm:p-6">
               <h2 className="text-xl font-semibold">{t.test.reviewAnswers}</h2>
 
@@ -542,12 +553,12 @@ export function TestsPage() {
   const progressPercentage = Math.round(((currentIndex + 1) / questions.length) * 100);
 
   return (
-    <main className="bg-background py-4 sm:py-8">
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+    <main className="flex min-h-0 flex-1 overflow-hidden bg-brand/[0.025] py-2 sm:block sm:overflow-visible sm:bg-background sm:py-8">
+      <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-3 sm:block sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link
             to={`/app/pair/${pairId}/topic/${topicId}`}
-            className="inline-flex min-h-9 items-center rounded-lg border border-input bg-background px-3 text-xs font-medium transition-colors hover:bg-muted sm:text-sm"
+            className="inline-flex min-h-8 items-center rounded-lg border border-input bg-background px-2.5 text-xs font-medium transition-colors hover:bg-muted sm:min-h-9 sm:px-3 sm:text-sm"
           >
             × {t.test.exit}
           </Link>
@@ -557,14 +568,14 @@ export function TestsPage() {
           </p>
         </div>
 
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted sm:mt-3 sm:h-1.5">
           <div
             className="h-full rounded-full bg-foreground transition-[width] duration-300"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+        <div className="mt-1 flex shrink-0 items-center justify-between gap-3 text-[11px] text-muted-foreground sm:mt-2 sm:text-xs">
           <span className="hidden truncate sm:block">{topic.name}</span>
           {feedbackMode === 'immediate' && (
             <span className="ml-auto">
@@ -574,24 +585,24 @@ export function TestsPage() {
         </div>
 
         {error && (
-          <div className="mt-4 rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+          <div className="mt-2 line-clamp-2 shrink-0 rounded-lg border border-destructive/50 bg-destructive/10 p-2 text-xs text-destructive sm:mt-4 sm:p-4 sm:text-sm">
             {error}
           </div>
         )}
 
-        <section key={currentQuestion.wordEntry.id} className="vocab-card-enter mt-4 rounded-2xl border bg-card p-4 sm:mt-6 sm:p-8">
-          <p className="text-center text-sm text-muted-foreground">{t.test.chooseAnswer}</p>
+        <section key={currentQuestion.wordEntry.id} className="vocab-card-enter mt-2 flex shrink-0 flex-col overflow-hidden rounded-2xl border bg-card p-3 shadow-sm sm:mt-6 sm:block sm:p-8 sm:shadow-none">
+          <p className="shrink-0 text-center text-xs text-muted-foreground sm:text-sm">{t.test.chooseAnswer}</p>
 
-          <p className="mt-5 wrap-break-word text-center text-3xl font-semibold sm:mt-6 sm:text-4xl">
+          <p className="mt-1.5 line-clamp-4 shrink-0 wrap-break-word text-center text-2xl font-semibold leading-tight sm:mt-6 sm:line-clamp-none sm:text-4xl">
             {currentQuestion.question}
           </p>
 
-          <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2">
+          <div className="mt-2.5 grid shrink-0 grid-cols-2 gap-2 sm:mt-8 sm:gap-3">
             {currentQuestion.options.map((option) => {
               const isCorrectOption = option === currentQuestion.correctAnswer;
               const isSelected = option === selectedAnswer;
 
-              let optionClassName = 'min-h-14 h-auto whitespace-normal px-4 py-3 text-base sm:min-h-16';
+              let optionClassName = 'h-12 min-h-12 overflow-hidden whitespace-normal px-2 py-1.5 text-sm sm:h-auto sm:min-h-16 sm:px-4 sm:py-3 sm:text-base';
 
               if (isAnswered && feedbackMode === 'immediate') {
                 if (isCorrectOption) {
@@ -612,14 +623,14 @@ export function TestsPage() {
                   disabled={isAnswered || isSavingResult}
                   onClick={() => selectAnswer(option)}
                 >
-                  {option}
+                  <span className="line-clamp-2">{option}</span>
                 </Button>
               );
             })}
           </div>
 
           {isAnswered && feedbackMode === 'immediate' && (
-            <div className="mt-6 border-t pt-5 sm:mt-8 sm:pt-6">
+            <div className="mt-3 min-h-0 border-t pt-3 sm:mt-8 sm:pt-6">
               <p
                 className={
                   selectedWasCorrect
@@ -631,20 +642,20 @@ export function TestsPage() {
               </p>
 
               {!selectedWasCorrect && (
-                <p className="mt-2 text-sm">
+                  <p className="mt-1 line-clamp-2 text-xs sm:mt-2 sm:text-sm">
                   {t.test.correctAnswer}: <strong>{currentQuestion.correctAnswer}</strong>
                 </p>
               )}
 
               {currentQuestion.wordEntry.meaning && !mode.startsWith('meaning') && (
-                <p className="mt-3 text-sm text-muted-foreground">
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground sm:mt-3 sm:text-sm">
                   {t.words.meaning}: {currentQuestion.wordEntry.meaning}
                 </p>
               )}
 
               <Button
                 type="button"
-                className="mt-5 min-h-11 w-full sm:mt-6"
+                className="mt-2 min-h-10 w-full sm:mt-6 sm:min-h-11"
                 disabled={isSavingResult}
                 onClick={nextQuestion}
               >
@@ -656,7 +667,7 @@ export function TestsPage() {
           {isAnswered && feedbackMode === 'end' && (
             <Button
               type="button"
-              className="mt-5 min-h-11 w-full"
+              className="mt-3 min-h-10 w-full sm:mt-5 sm:min-h-11"
               disabled={isSavingResult}
               onClick={nextQuestion}
             >

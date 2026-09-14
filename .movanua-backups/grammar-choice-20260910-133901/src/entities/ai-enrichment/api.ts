@@ -1,0 +1,106 @@
+import { supabase } from '@/lib/supabase';
+import { normalizeLanguageDetails, type LanguageDetail } from '@/entities/word-entry/api';
+import type { EnglishPronunciationLocale } from '@/shared/speech/pronunciation';
+
+export type AiConfidence = 'high' | 'medium' | 'low';
+
+export type WordEnrichmentSuggestion = {
+  learningText: string;
+  translation: string;
+  meaning: string;
+  partOfSpeech: string;
+  transcription: string;
+  example: string;
+  exampleTranslation: string;
+  languageDetails: LanguageDetail[];
+  confidence: AiConfidence;
+  notes: string;
+};
+
+export type EnrichWordInput = {
+  sourceText: string;
+  sourceLanguage: string;
+  targetLanguage: string;
+  contextText?: string | null;
+  pronunciationLocale?: EnglishPronunciationLocale | null;
+  regenerate?: boolean;
+};
+
+export class AiEnrichmentError extends Error {
+  code: 'quota' | 'not_configured' | 'unavailable' | 'unknown';
+
+  constructor(message: string, code: AiEnrichmentError['code'] = 'unknown') {
+    super(message);
+    this.name = 'AiEnrichmentError';
+    this.code = code;
+  }
+}
+
+export async function enrichWord(input: EnrichWordInput): Promise<WordEnrichmentSuggestion> {
+  const { data, error } = await supabase.functions.invoke('enrich-word', {
+    body: {
+      sourceText: input.sourceText.trim(),
+      sourceLanguage: input.sourceLanguage.trim(),
+      targetLanguage: input.targetLanguage.trim(),
+      contextText: input.contextText?.trim() || null,
+      pronunciationLocale: input.pronunciationLocale ?? null,
+      regenerate: input.regenerate === true,
+    },
+  });
+
+  if (error) {
+    const context = error.context as Response | undefined;
+    let code: AiEnrichmentError['code'] = 'unavailable';
+    let message = error.message;
+
+    if (context) {
+      try {
+        const payload = await context.clone().json() as { code?: string; error?: string };
+        message = payload.error || message;
+
+        if (payload.code === 'quota') code = 'quota';
+        if (payload.code === 'not_configured') code = 'not_configured';
+      } catch {
+        // Keep the generic invoke error when the response is not JSON.
+      }
+    }
+
+    throw new AiEnrichmentError(message, code);
+  }
+
+  if (!data || typeof data !== 'object' || !('suggestion' in data)) {
+    throw new AiEnrichmentError('Invalid AI response');
+  }
+
+  const rawSuggestion = (data as { suggestion?: unknown }).suggestion;
+
+  if (!rawSuggestion || typeof rawSuggestion !== 'object') {
+    throw new AiEnrichmentError('Invalid AI suggestion');
+  }
+
+  const raw = rawSuggestion as Record<string, unknown>;
+  const asText = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+  const rawConfidence = asText(raw.confidence);
+  const confidence: AiConfidence = rawConfidence === 'high' || rawConfidence === 'medium'
+    ? rawConfidence
+    : 'low';
+
+  const suggestion: WordEnrichmentSuggestion = {
+    learningText: asText(raw.learningText) || input.sourceText.trim(),
+    translation: asText(raw.translation),
+    meaning: asText(raw.meaning),
+    partOfSpeech: asText(raw.partOfSpeech),
+    transcription: asText(raw.transcription),
+    example: asText(raw.example),
+    exampleTranslation: asText(raw.exampleTranslation),
+    languageDetails: normalizeLanguageDetails(raw.languageDetails),
+    confidence,
+    notes: asText(raw.notes),
+  };
+
+  if (!suggestion.translation) {
+    throw new AiEnrichmentError('AI returned an empty translation');
+  }
+
+  return suggestion;
+}

@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { pickPairColorKeyAvoiding } from './colors';
 
 export type LanguagePair = {
   id: string;
@@ -8,6 +9,8 @@ export type LanguagePair = {
   source_language_custom: string | null;
   target_language_custom: string | null;
   name: string;
+  color_key: number;
+  vocabulary_model_version: number;
   created_at: string;
 };
 
@@ -17,7 +20,7 @@ export type LanguageSelection = {
 };
 
 const pairSelect =
-  'id, user_id, source_language_id, target_language_id, source_language_custom, target_language_custom, name, created_at';
+  'id, user_id, source_language_id, target_language_id, source_language_custom, target_language_custom, name, color_key, vocabulary_model_version, created_at';
 
 function normalizeSelection(selection: LanguageSelection): LanguageSelection {
   const customName = selection.customName?.trim() || null;
@@ -53,6 +56,22 @@ export async function getLanguagePairs(): Promise<LanguagePair[]> {
   }
 
   return data;
+}
+
+
+function normalizeComparableName(value: string) {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+}
+
+export async function findLanguagePairNameDuplicate(name: string): Promise<LanguagePair | null> {
+  const normalizedName = normalizeComparableName(name);
+
+  if (!normalizedName) {
+    return null;
+  }
+
+  const pairs = await getLanguagePairs();
+  return pairs.find((pair) => normalizeComparableName(pair.name) === normalizedName) ?? null;
 }
 
 export async function getLanguagePair(pairId: string): Promise<LanguagePair> {
@@ -94,6 +113,15 @@ export async function createLanguagePair(
     throw new Error('Languages must be different');
   }
 
+  const { data: existingColorRows } = await supabase
+    .from('language_pairs')
+    .select('color_key')
+    .eq('user_id', user.id);
+
+  const colorKey = pickPairColorKeyAvoiding(
+    (existingColorRows ?? []).map((row) => row.color_key as number | null),
+  );
+
   const { data, error } = await supabase
     .from('language_pairs')
     .insert({
@@ -103,6 +131,8 @@ export async function createLanguagePair(
       source_language_custom: normalizedSource.customName,
       target_language_custom: normalizedTarget.customName,
       name: trimmedName,
+      color_key: colorKey,
+      vocabulary_model_version: 2,
     })
     .select(pairSelect)
     .single();
@@ -140,6 +170,7 @@ export async function updateLanguagePair(
       source_language_custom: normalizedSource.customName,
       target_language_custom: normalizedTarget.customName,
       name: trimmedName,
+      vocabulary_model_version: 2,
     })
     .eq('id', pairId)
     .select(pairSelect)

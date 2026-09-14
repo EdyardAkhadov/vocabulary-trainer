@@ -16,6 +16,7 @@ export const APP_LANGUAGE_OPTIONS = [
   { value: 'ko', label: '한국어' },
   { value: 'ar', label: 'العربية' },
   { value: 'hi', label: 'हिन्दी' },
+  { value: 'ga', label: 'Gaeilge' },
 ] satisfies { value: AppLanguage; label: string }[];
 
 export const APP_LANGUAGE_CODES = APP_LANGUAGE_OPTIONS.map((item) => item.value);

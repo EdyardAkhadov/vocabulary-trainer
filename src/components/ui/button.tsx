@@ -8,10 +8,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default: "bg-brand text-brand-foreground hover:bg-brand/90 focus-visible:border-brand/60 focus-visible:ring-brand/30",
         brand: "bg-brand text-brand-foreground hover:bg-brand/90 focus-visible:border-brand/60 focus-visible:ring-brand/30",
+        success:
+          "bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:border-emerald-500 focus-visible:ring-emerald-500/30 dark:bg-emerald-600 dark:hover:bg-emerald-500",
+        danger:
+          "bg-rose-600 text-white hover:bg-rose-700 focus-visible:border-rose-500 focus-visible:ring-rose-500/30 dark:bg-rose-600 dark:hover:bg-rose-500",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-brand/20 bg-background text-foreground hover:border-brand/35 hover:bg-brand/[0.07] hover:text-brand aria-expanded:border-brand/35 aria-expanded:bg-brand/10 aria-expanded:text-brand dark:border-brand/25 dark:bg-input/20 dark:hover:bg-brand/10",
+        choice:
+          "border-brand/20 bg-background text-foreground hover:border-brand/35 hover:bg-brand/[0.06] hover:text-brand aria-pressed:border-brand/45 aria-pressed:bg-brand/10 aria-pressed:text-brand aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--brand),transparent_75%)] dark:border-brand/25 dark:bg-input/20 dark:aria-pressed:bg-brand/15",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

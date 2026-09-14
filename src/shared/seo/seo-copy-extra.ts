@@ -1,7 +1,7 @@
 import type { SeoCopy } from './seo-copy';
 
 export const extraSeoCopy: Record<
-  'fr' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar' | 'hi',
+  'fr' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar' | 'hi' | 'ga',
   SeoCopy
 > = {
   "fr": {
@@ -263,5 +263,13 @@ export const extraSeoCopy: Record<
       "title": "Vocab ऐप",
       "description": "Vocab में आपका निजी सीखने का स्थान।"
     }
+  },
+  "ga": {
+    "home": { "title": "Vocab — foghlaim stór focal le cártaí agus tástálacha", "description": "Foghlaim stór focal le do chártaí féin, tástálacha agus rianú dul chun cinn. Cruthaigh péirí teanga, topaicí agus bailiúcháin focal le Vocab." },
+    "login": { "title": "Logáil isteach | Vocab", "description": "Logáil isteach i Vocab agus lean ar aghaidh ag foghlaim do stór focal." },
+    "register": { "title": "Cruthaigh cuntas | Vocab", "description": "Cruthaigh cuntas Vocab agus tosaigh ag foghlaim stór focal le cártaí agus tástálacha." },
+    "forgotPassword": { "title": "Athshocraigh focal faire | Vocab", "description": "Iarr nasc chun focal faire do chuntais Vocab a athshocrú." },
+    "resetPassword": { "title": "Focal faire nua | Vocab", "description": "Cruthaigh focal faire nua do do chuntas Vocab." },
+    "app": { "title": "Aip Vocab", "description": "Do spás príobháideach foghlama in Vocab." }
   }
 };

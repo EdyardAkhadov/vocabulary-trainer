@@ -1,7 +1,8 @@
 import type { TranslationDictionary } from './translations';
+import { irishTranslation } from './translations-ga';
 
 export const extraTranslations: Record<
-  'fr' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar' | 'hi',
+  'fr' | 'it' | 'pt' | 'pl' | 'tr' | 'zh' | 'ja' | 'ko' | 'ar' | 'hi' | 'ga',
   TranslationDictionary
 > = {
   "fr": {
@@ -2813,5 +2814,6 @@ export const extraTranslations: Record<
       "signIn": "साइन इन",
       "changeError": "पासवर्ड नहीं बदला जा सका"
     }
-  }
+  },
+  "ga": irishTranslation
 };

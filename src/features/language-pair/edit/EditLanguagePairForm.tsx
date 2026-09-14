@@ -18,6 +18,7 @@ import {
 } from '@/entities/language-pair/api';
 import type { Language } from '@/entities/language/api';
 import { getLanguageName } from '@/shared/i18n/language-names';
+import { pairSemantics } from '@/shared/i18n/pair-semantics';
 
 const CUSTOM_LANGUAGE_VALUE = '__custom_language__';
 
@@ -37,6 +38,7 @@ export function EditLanguagePairForm({
   onError,
 }: EditLanguagePairFormProps) {
   const { language: appLanguage, t } = useAppLanguage();
+  const semantics = pairSemantics[appLanguage];
   const [sourceChoice, setSourceChoice] = useState(
     languagePair.source_language_custom ? CUSTOM_LANGUAGE_VALUE : languagePair.source_language_id ?? '',
   );
@@ -110,14 +112,15 @@ export function EditLanguagePairForm({
   }
 
   return (
-    <section className="mt-4 rounded-xl border bg-card p-4 sm:p-6">
+    <section className="vocab-form-card mt-4 rounded-2xl border p-4 sm:p-6">
       <div className="mb-6">
         <h3 className="text-lg font-semibold">{t.languagePairs.editTitle}</h3>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
-          <Label htmlFor="edit-source-language">{t.languagePairs.language1}</Label>
+          <Label htmlFor="edit-source-language">{semantics.learningLabel}</Label>
+          <p className="text-xs text-muted-foreground">{semantics.learningHint}</p>
           <Select
             items={languageItems}
             value={sourceChoice || null}
@@ -156,7 +159,8 @@ export function EditLanguagePairForm({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="edit-target-language">{t.languagePairs.language2}</Label>
+          <Label htmlFor="edit-target-language">{semantics.translationLabel}</Label>
+          <p className="text-xs text-muted-foreground">{semantics.translationHint}</p>
           <Select
             items={languageItems}
             value={targetChoice || null}
@@ -204,11 +208,11 @@ export function EditLanguagePairForm({
           />
         </div>
 
-        <div className="flex gap-2">
-          <Button type="submit" disabled={isUpdating} className="min-h-11 w-full sm:w-auto">
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          <Button type="submit" disabled={isUpdating} className="min-h-11 w-full sm:w-auto sm:min-w-32">
             {isUpdating ? t.common.saving : t.common.saveChanges}
           </Button>
-          <Button type="button" variant="outline" onClick={onCancel} disabled={isUpdating}>
+          <Button type="button" variant="outline" className="min-h-11 w-full sm:w-auto sm:min-w-32" onClick={onCancel} disabled={isUpdating}>
             {t.common.cancel}
           </Button>
         </div>
