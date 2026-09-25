@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import { pickPairColorKeyAvoiding } from './colors';
+import { pickPairColorKeyAvoiding, validateColorKey, type PairColorKey } from './colors';
 
 export type LanguagePair = {
   id: string;
@@ -58,7 +58,6 @@ export async function getLanguagePairs(): Promise<LanguagePair[]> {
   return data;
 }
 
-
 function normalizeComparableName(value: string) {
   return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
 }
@@ -92,7 +91,9 @@ export async function createLanguagePair(
   source: LanguageSelection,
   target: LanguageSelection,
   name: string,
+  selectedColor?: PairColorKey | null,
 ): Promise<LanguagePair> {
+  validateColorKey(selectedColor);
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -118,9 +119,11 @@ export async function createLanguagePair(
     .select('color_key')
     .eq('user_id', user.id);
 
-  const colorKey = pickPairColorKeyAvoiding(
-    (existingColorRows ?? []).map((row) => row.color_key as number | null),
-  );
+  const colorKey =
+    selectedColor ??
+    pickPairColorKeyAvoiding(
+      (existingColorRows ?? []).map((row) => row.color_key as number | null),
+    );
 
   const { data, error } = await supabase
     .from('language_pairs')
@@ -149,7 +152,9 @@ export async function updateLanguagePair(
   source: LanguageSelection,
   target: LanguageSelection,
   name: string,
+  selectedColor?: PairColorKey,
 ): Promise<LanguagePair> {
+  validateColorKey(selectedColor);
   const normalizedSource = normalizeSelection(source);
   const normalizedTarget = normalizeSelection(target);
   const trimmedName = name.trim();
@@ -165,6 +170,7 @@ export async function updateLanguagePair(
   const { data, error } = await supabase
     .from('language_pairs')
     .update({
+      ...(selectedColor === undefined ? {} : { color_key: selectedColor }),
       source_language_id: normalizedSource.languageId,
       target_language_id: normalizedTarget.languageId,
       source_language_custom: normalizedSource.customName,

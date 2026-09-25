@@ -4,7 +4,11 @@ import { Link, useSearchParams } from 'react-router';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { Button } from '@/components/ui/button';
-import { colorKeyFromString, getPairColorStyles } from '@/entities/language-pair/colors';
+import {
+  colorKeyFromString,
+  getPairColorStyles,
+  getTopicColorKey,
+} from '@/entities/language-pair/colors';
 import { getPairLanguageName } from '@/entities/language-pair/display';
 import { getLanguages, type Language } from '@/entities/language/api';
 import {
@@ -131,7 +135,10 @@ export function DailyReviewPage() {
     return (
       <main className="flex-1 bg-background py-5 sm:py-8">
         <div className="mx-auto w-full max-w-2xl px-4 sm:px-6">
-          <Link to="/app" className="text-sm font-medium text-muted-foreground hover:text-foreground">
+          <Link
+            to="/app"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground"
+          >
             ← {t.common.back}
           </Link>
           <div className="mt-5 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
@@ -163,13 +170,19 @@ export function DailyReviewPage() {
             >
               × {t.review.finishReview}
             </Link>
-            <span className="text-sm font-semibold text-muted-foreground">{overview.totalToday}</span>
+            <span className="text-sm font-semibold text-muted-foreground">
+              {overview.totalToday}
+            </span>
           </div>
 
           <section className="mt-5 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
             <p className="text-sm font-medium text-brand">MovaNua</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{t.review.todayTitle}</h1>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t.review.todayDescription}</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+              {t.review.todayTitle}
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {t.review.todayDescription}
+            </p>
           </section>
 
           {available.length === 0 ? (
@@ -209,7 +222,9 @@ export function DailyReviewPage() {
                       )}
                     >
                       <div className="min-w-0">
-                        <p className={cn('truncate text-xl font-bold', color.text)}>{languageName}</p>
+                        <p className={cn('truncate text-xl font-bold', color.text)}>
+                          {languageName}
+                        </p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {item.wordCount} {t.review.words} · {item.pairCount} {t.review.pairCount}
                         </p>
@@ -222,7 +237,9 @@ export function DailyReviewPage() {
                           </span>
                         </div>
                       </div>
-                      <span className={cn('shrink-0 text-2xl font-bold', color.text)}>{item.todayCount}</span>
+                      <span className={cn('shrink-0 text-2xl font-bold', color.text)}>
+                        {item.todayCount}
+                      </span>
                     </Link>
                   );
                 })}
@@ -252,16 +269,27 @@ export function DailyReviewPage() {
   const languageColor = getPairColorStyles(colorKeyFromString(learningKey));
   const isComplete = currentIndex >= sessionItems.length;
   const reviewedCount = Math.min(currentIndex, sessionItems.length);
-  const progressPercentage = sessionItems.length > 0
-    ? Math.round((reviewedCount / sessionItems.length) * 100)
-    : 100;
+  const progressPercentage =
+    sessionItems.length > 0 ? Math.round((reviewedCount / sessionItems.length) * 100) : 100;
 
   if (sessionItems.length === 0 || isComplete) {
     return (
       <main className={cn('flex flex-1 items-start py-5 sm:py-8', languageColor.pageBackground)}>
         <div className="mx-auto w-full max-w-2xl px-4 sm:px-6">
-          <section className={cn('rounded-2xl border border-l-4 bg-card p-6 text-center shadow-sm sm:p-8', languageColor.border)}>
-            <div className={cn('mx-auto flex h-12 w-12 items-center justify-center rounded-full text-2xl font-bold', languageColor.badge)}>✓</div>
+          <section
+            className={cn(
+              'rounded-2xl border border-l-4 bg-card p-6 text-center shadow-sm sm:p-8',
+              languageColor.border,
+            )}
+          >
+            <div
+              className={cn(
+                'mx-auto flex h-12 w-12 items-center justify-center rounded-full text-2xl font-bold',
+                languageColor.badge,
+              )}
+            >
+              ✓
+            </div>
             <h1 className="mt-4 text-2xl font-bold sm:text-3xl">{t.review.sessionComplete}</h1>
             <p className={cn('mt-2 text-lg font-semibold', languageColor.text)}>{languageName}</p>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -279,7 +307,21 @@ export function DailyReviewPage() {
               </div>
             )}
 
-            {mistakes.length > 0 && <Button className="mt-5 min-h-11 w-full" onClick={() => { setSessionItems(mistakes); setMistakes([]); setCurrentIndex(0); setIsRevealed(false); setRatingCounts({again:0,hard:0,good:0,easy:0}); setReferenceNowMs(Date.now()); }}>{getRewardsCopy(appLanguage).retry} · {mistakes.length}</Button>}
+            {mistakes.length > 0 && (
+              <Button
+                className="mt-5 min-h-11 w-full"
+                onClick={() => {
+                  setSessionItems(mistakes);
+                  setMistakes([]);
+                  setCurrentIndex(0);
+                  setIsRevealed(false);
+                  setRatingCounts({ again: 0, hard: 0, good: 0, easy: 0 });
+                  setReferenceNowMs(Date.now());
+                }}
+              >
+                {getRewardsCopy(appLanguage).retry} · {mistakes.length}
+              </Button>
+            )}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <Link
                 to="/app/review"
@@ -302,13 +344,17 @@ export function DailyReviewPage() {
 
   const currentItem = sessionItems[currentIndex];
   const { occurrence } = currentItem;
-  const pairColor = getPairColorStyles(occurrence.pair);
-  const promptText = currentItem.skill === 'recognition'
-    ? occurrence.wordEntry.source_text
-    : occurrence.wordEntry.target_text;
-  const answerText = currentItem.skill === 'recognition'
-    ? occurrence.wordEntry.target_text
-    : occurrence.wordEntry.source_text;
+  const pairColor = getPairColorStyles(
+    getTopicColorKey(occurrence.topic, occurrence.pair.color_key),
+  );
+  const promptText =
+    currentItem.skill === 'recognition'
+      ? occurrence.wordEntry.source_text
+      : occurrence.wordEntry.target_text;
+  const answerText =
+    currentItem.skill === 'recognition'
+      ? occurrence.wordEntry.target_text
+      : occurrence.wordEntry.source_text;
   const promptLanguage = getPairLanguageName(
     occurrence.pair,
     currentItem.skill === 'recognition' ? 'source' : 'target',
@@ -324,7 +370,8 @@ export function DailyReviewPage() {
     currentItem.skill === 'recognition' ? t.languagePairs.language2 : t.languagePairs.language1,
   );
   const sourceLanguageCode = occurrence.pair.source_language_id
-    ? languages.find((language) => language.id === occurrence.pair.source_language_id)?.code ?? null
+    ? (languages.find((language) => language.id === occurrence.pair.source_language_id)?.code ??
+      null)
     : null;
 
   async function rateCurrent(rating: SrsRating) {
@@ -337,8 +384,16 @@ export function DailyReviewPage() {
     setError(null);
 
     try {
-      const updated = await recordSrsReview(currentItem.occurrence.wordEntry.id, currentItem.skill, rating);
-      if (rating === 'again') setMistakes(items => [...items.filter(item => item.id !== currentItem.id), { ...currentItem, progress: updated, isNew: false }]);
+      const updated = await recordSrsReview(
+        currentItem.occurrence.wordEntry.id,
+        currentItem.skill,
+        rating,
+      );
+      if (rating === 'again')
+        setMistakes((items) => [
+          ...items.filter((item) => item.id !== currentItem.id),
+          { ...currentItem, progress: updated, isNew: false },
+        ]);
 
       // Keep the existing global learning statistics in sync without making
       // SRS depend on the legacy stats write succeeding.
@@ -392,12 +447,17 @@ export function DailyReviewPage() {
 
         <section className="mt-4 rounded-2xl border bg-card p-4 shadow-sm">
           <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
-            <span>{t.review.reviewed}: {reviewedCount} / {sessionItems.length}</span>
+            <span>
+              {t.review.reviewed}: {reviewedCount} / {sessionItems.length}
+            </span>
             <span>{sessionItems.length - currentIndex}</span>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
             <div
-              className={cn('h-full rounded-full transition-[width] duration-300', languageColor.dot)}
+              className={cn(
+                'h-full rounded-full transition-[width] duration-300',
+                languageColor.dot,
+              )}
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
@@ -410,7 +470,9 @@ export function DailyReviewPage() {
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className={cn('rounded-full border px-3 py-1.5 text-xs font-semibold', pairColor.badge)}>
+          <span
+            className={cn('rounded-full border px-3 py-1.5 text-xs font-semibold', pairColor.badge)}
+          >
             {promptLanguage} → {answerLanguage}
           </span>
           {currentItem.isNew && (
@@ -418,13 +480,28 @@ export function DailyReviewPage() {
               {t.review.newStatus}
             </span>
           )}
-          <span className="ml-auto truncate text-xs text-muted-foreground">{occurrence.pair.name} · {occurrence.topic.name}</span>
+          <span className="ml-auto truncate text-xs text-muted-foreground">
+            {occurrence.pair.name} · {occurrence.topic.name}
+          </span>
         </div>
 
-        <section ref={cardRef} className={cn('mt-3 scroll-mt-4 flex min-h-[18rem] flex-1 flex-col justify-center rounded-2xl border border-l-4 bg-card p-5 text-center shadow-sm sm:min-h-[22rem] sm:p-8', pairColor.border)}>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{promptLanguage}</p>
+        <section
+          ref={cardRef}
+          className={cn(
+            'mt-3 scroll-mt-4 flex min-h-[18rem] flex-1 flex-col justify-center rounded-2xl border border-l-4 bg-card p-5 text-center shadow-sm sm:min-h-[22rem] sm:p-8',
+            pairColor.border,
+          )}
+        >
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            {promptLanguage}
+          </p>
           <div className="mt-4 flex items-center justify-center gap-2">
-            <p className={cn('min-w-0 wrap-break-word text-3xl font-bold sm:text-4xl', currentItem.skill === 'recognition' ? pairColor.text : 'text-foreground')}>
+            <p
+              className={cn(
+                'min-w-0 wrap-break-word text-3xl font-bold sm:text-4xl',
+                currentItem.skill === 'recognition' ? pairColor.text : 'text-foreground',
+              )}
+            >
               {promptText}
             </p>
             {preferences.transcription && currentItem.skill === 'recognition' && (
@@ -437,14 +514,19 @@ export function DailyReviewPage() {
               />
             )}
           </div>
-          {preferences.transcription && currentItem.skill === 'recognition' && occurrence.wordEntry.transcription && (
-            <p className="mt-2 text-sm font-medium text-muted-foreground">
-              {occurrence.wordEntry.transcription}
-              {sourceLanguageCode === 'en' && (
-                <PronunciationLocaleBadge locale={occurrence.wordEntry.pronunciation_locale} className="ml-2 align-middle" />
-              )}
-            </p>
-          )}
+          {preferences.transcription &&
+            currentItem.skill === 'recognition' &&
+            occurrence.wordEntry.transcription && (
+              <p className="mt-2 text-sm font-medium text-muted-foreground">
+                {occurrence.wordEntry.transcription}
+                {sourceLanguageCode === 'en' && (
+                  <PronunciationLocaleBadge
+                    locale={occurrence.wordEntry.pronunciation_locale}
+                    className="ml-2 align-middle"
+                  />
+                )}
+              </p>
+            )}
 
           {!isRevealed ? (
             <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted-foreground">
@@ -452,9 +534,18 @@ export function DailyReviewPage() {
             </p>
           ) : (
             <div className="vocab-pop-in mt-6 border-t pt-5">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{answerLanguage}</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                {answerLanguage}
+              </p>
               <div className="mt-2 flex items-center justify-center gap-2">
-                <p className={cn('min-w-0 wrap-break-word text-2xl font-bold sm:text-3xl', pairColor.text)}>{answerText}</p>
+                <p
+                  className={cn(
+                    'min-w-0 wrap-break-word text-2xl font-bold sm:text-3xl',
+                    pairColor.text,
+                  )}
+                >
+                  {answerText}
+                </p>
                 {preferences.transcription && currentItem.skill === 'recall' && (
                   <PronunciationButton
                     text={occurrence.wordEntry.source_text}
@@ -465,14 +556,19 @@ export function DailyReviewPage() {
                   />
                 )}
               </div>
-              {preferences.transcription && currentItem.skill === 'recall' && occurrence.wordEntry.transcription && (
-                <p className="mt-2 text-sm font-medium text-muted-foreground">
-                  {occurrence.wordEntry.transcription}
-                  {sourceLanguageCode === 'en' && (
-                    <PronunciationLocaleBadge locale={occurrence.wordEntry.pronunciation_locale} className="ml-2 align-middle" />
-                  )}
-                </p>
-              )}
+              {preferences.transcription &&
+                currentItem.skill === 'recall' &&
+                occurrence.wordEntry.transcription && (
+                  <p className="mt-2 text-sm font-medium text-muted-foreground">
+                    {occurrence.wordEntry.transcription}
+                    {sourceLanguageCode === 'en' && (
+                      <PronunciationLocaleBadge
+                        locale={occurrence.wordEntry.pronunciation_locale}
+                        className="ml-2 align-middle"
+                      />
+                    )}
+                  </p>
+                )}
 
               {preferences.meaning && occurrence.wordEntry.meaning && (
                 <p className="mx-auto mt-4 max-w-lg wrap-break-word text-sm leading-6 text-foreground/80">
@@ -482,27 +578,47 @@ export function DailyReviewPage() {
               {preferences.languageDetails && occurrence.wordEntry.language_details.length > 0 && (
                 <div className="mx-auto mt-3 flex max-w-lg flex-wrap justify-center gap-2">
                   {occurrence.wordEntry.language_details.slice(0, 3).map((detail, index) => (
-                    <span key={`${detail.label}-${index}`} className="rounded-full border bg-background/70 px-2.5 py-1 text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">{detail.label}:</span> {detail.value}
+                    <span
+                      key={`${detail.label}-${index}`}
+                      className="rounded-full border bg-background/70 px-2.5 py-1 text-xs text-muted-foreground"
+                    >
+                      <span className="font-semibold text-foreground">{detail.label}:</span>{' '}
+                      {detail.value}
                     </span>
                   ))}
                 </div>
               )}
               {preferences.examples && occurrence.wordEntry.example_text && (
                 <div className="mx-auto mt-4 max-w-lg rounded-xl border bg-background/70 p-3 text-left">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t.smartAdd.example}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    {t.smartAdd.example}
+                  </p>
                   <div className="mt-1 flex items-start gap-2">
-                    <p className="min-w-0 flex-1 wrap-break-word text-sm leading-6"><HighlightedLearningText text={occurrence.wordEntry.example_text} learningText={occurrence.wordEntry.source_text} highlightClassName={pairColor.text} /></p>
+                    <p className="min-w-0 flex-1 wrap-break-word text-sm leading-6">
+                      <HighlightedLearningText
+                        text={occurrence.wordEntry.example_text}
+                        learningText={occurrence.wordEntry.source_text}
+                        highlightClassName={pairColor.text}
+                      />
+                    </p>
                     <PronunciationButton
                       text={occurrence.wordEntry.example_text}
                       languageCode={sourceLanguageCode}
-                      languageName={getPairLanguageName(occurrence.pair, 'source', languages, appLanguage, t.languagePairs.language1)}
+                      languageName={getPairLanguageName(
+                        occurrence.pair,
+                        'source',
+                        languages,
+                        appLanguage,
+                        t.languagePairs.language1,
+                      )}
                       preferredLocale={occurrence.wordEntry.pronunciation_locale}
                       className="shrink-0"
                     />
                   </div>
                   {occurrence.wordEntry.example_translation && (
-                    <p className="mt-1 wrap-break-word text-xs leading-5 text-muted-foreground">{occurrence.wordEntry.example_translation}</p>
+                    <p className="mt-1 wrap-break-word text-xs leading-5 text-muted-foreground">
+                      {occurrence.wordEntry.example_translation}
+                    </p>
                   )}
                 </div>
               )}
@@ -521,10 +637,17 @@ export function DailyReviewPage() {
           </Button>
         ) : (
           <section ref={ratingSectionRef} className="vocab-pop-in mt-4 scroll-mb-4 pb-2">
-            <p className="mb-3 text-center text-xs leading-5 text-muted-foreground">{t.review.ratingHelp}</p>
+            <p className="mb-3 text-center text-xs leading-5 text-muted-foreground">
+              {t.review.ratingHelp}
+            </p>
             <div className="grid grid-cols-2 gap-2.5">
               {ratings.map((rating) => {
-                const preview = calculateSrsSchedule(currentItem.progress, rating, currentItem.skill, new Date(referenceNowMs));
+                const preview = calculateSrsSchedule(
+                  currentItem.progress,
+                  rating,
+                  currentItem.skill,
+                  new Date(referenceNowMs),
+                );
 
                 return (
                   <Button
@@ -532,8 +655,13 @@ export function DailyReviewPage() {
                     type="button"
                     variant="outline"
                     disabled={isSaving}
-                    className={cn('h-auto min-h-14 flex-col gap-0.5 whitespace-normal border py-2.5', ratingClass(rating))}
-                    onClick={() => { void rateCurrent(rating); }}
+                    className={cn(
+                      'h-auto min-h-14 flex-col gap-0.5 whitespace-normal border py-2.5',
+                      ratingClass(rating),
+                    )}
+                    onClick={() => {
+                      void rateCurrent(rating);
+                    }}
                   >
                     <span className="font-bold">{t.review[rating]}</span>
                     <span className="text-[11px] font-normal opacity-80">

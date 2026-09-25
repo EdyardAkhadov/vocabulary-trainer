@@ -1,3 +1,5 @@
+import { ColorPalettePicker } from '@/features/collection-colors/ColorPalettePicker';
+import { type PairColorKey } from '@/entities/language-pair/colors';
 import { useState, type FormEvent } from 'react';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
@@ -44,6 +46,7 @@ export function CreateLanguagePairForm({
   const [targetChoice, setTargetChoice] = useState('');
   const [sourceCustomName, setSourceCustomName] = useState('');
   const [targetCustomName, setTargetCustomName] = useState('');
+  const [colorKey, setColorKey] = useState<PairColorKey | null>(null);
   const [name, setName] = useState('');
   const [isCreating, setIsCreating] = useState(false);
   const [duplicatePair, setDuplicatePair] = useState<LanguagePair | null>(null);
@@ -91,7 +94,8 @@ export function CreateLanguagePairForm({
     const sameCustom =
       source.customName &&
       target.customName &&
-      source.customName.localeCompare(target.customName, undefined, { sensitivity: 'accent' }) === 0;
+      source.customName.localeCompare(target.customName, undefined, { sensitivity: 'accent' }) ===
+        0;
 
     if (samePredefined || sameCustom) {
       onError(t.validation.differentLanguages);
@@ -102,9 +106,10 @@ export function CreateLanguagePairForm({
       setIsCreating(true);
 
       const trimmedName = name.trim();
-      const duplicateStillMatches = duplicatePair
-        && duplicatePair.name.trim().replace(/\s+/g, ' ').toLocaleLowerCase()
-          === trimmedName.replace(/\s+/g, ' ').toLocaleLowerCase();
+      const duplicateStillMatches =
+        duplicatePair &&
+        duplicatePair.name.trim().replace(/\s+/g, ' ').toLocaleLowerCase() ===
+          trimmedName.replace(/\s+/g, ' ').toLocaleLowerCase();
 
       if (!duplicateStillMatches) {
         const existingPair = await findLanguagePairNameDuplicate(trimmedName);
@@ -115,10 +120,11 @@ export function CreateLanguagePairForm({
         }
       }
 
-      const languagePair = await createLanguagePair(source, target, trimmedName);
+      const languagePair = await createLanguagePair(source, target, trimmedName, colorKey);
 
       onCreated(languagePair);
       setName('');
+      setColorKey(null);
       setSourceChoice('');
       setTargetChoice('');
       setSourceCustomName('');
@@ -135,9 +141,7 @@ export function CreateLanguagePairForm({
     <section className="vocab-form-card rounded-2xl border p-4 sm:p-6">
       <div className="mb-6">
         <h2 className="text-xl font-semibold">{t.languagePairs.createTitle}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {semantics.createDescription}
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">{semantics.createDescription}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -164,9 +168,7 @@ export function CreateLanguagePairForm({
                   {getLanguageName(language.code, appLanguage, language.name)}
                 </SelectItem>
               ))}
-              <SelectItem value={CUSTOM_LANGUAGE_VALUE}>
-                {t.languagePairs.otherLanguage}
-              </SelectItem>
+              <SelectItem value={CUSTOM_LANGUAGE_VALUE}>{t.languagePairs.otherLanguage}</SelectItem>
             </SelectContent>
           </Select>
 
@@ -208,9 +210,7 @@ export function CreateLanguagePairForm({
                   {getLanguageName(language.code, appLanguage, language.name)}
                 </SelectItem>
               ))}
-              <SelectItem value={CUSTOM_LANGUAGE_VALUE}>
-                {t.languagePairs.otherLanguage}
-              </SelectItem>
+              <SelectItem value={CUSTOM_LANGUAGE_VALUE}>{t.languagePairs.otherLanguage}</SelectItem>
             </SelectContent>
           </Select>
 
@@ -244,12 +244,22 @@ export function CreateLanguagePairForm({
 
           {duplicatePair && (
             <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-sm">
-              <p className="font-semibold text-amber-800 dark:text-amber-300">{duplicateCopy.pairTitle}</p>
+              <p className="font-semibold text-amber-800 dark:text-amber-300">
+                {duplicateCopy.pairTitle}
+              </p>
               <p className="mt-1 text-muted-foreground">{duplicateCopy.pairDescription}</p>
               <p className="mt-2 font-medium">{duplicatePair.name}</p>
             </div>
           )}
         </div>
+
+        <ColorPalettePicker
+          value={colorKey}
+          onChange={setColorKey}
+          defaultOption="automatic"
+          name={name}
+          disabled={isCreating}
+        />
 
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button

@@ -1,0 +1,12 @@
+people|siostra|brat|babcia|dziadek|córka|syn|mąż|żona|rodzice|niemowlę|mężczyzna|kobieta|chłopiec|dziewczynka|osoba|sąsiad|lekarz|pielęgniarka|kierowca|kelner
+body|głowa|twarz|oko|ucho|nos|usta|ząb|włosy|dłoń|ręka|noga|stopa|plecy|żołądek|palec u ręki|szyja|bark|kolano|serce|ciało
+clothes|koszula|koszulka|spodnie|dżinsy|sukienka|spódnica|płaszcz|kurtka|sweter|buty|skarpetki|kapelusz|czapka z daszkiem|szalik|rękawiczki|kozaki|szorty|garnitur|pasek|kieszeń
+animals|pies|kot|ptak|ryba|koń|krowa|świnia|owca|koza|kura|kaczka|królik|mysz|słoń|tygrys|lew|niedźwiedź|małpa|zwierzę domowe|zwierzę
+town|szkoła|szpital|sklep|supermarket|bank|park|ulica|droga|stacja kolejowa|lotnisko|hotel|restauracja|kawiarnia|biblioteka|kino|muzeum|urząd pocztowy|most|przystanek autobusowy|targ
+travel|samochód|autobus|pociąg|rower|taksówka|samolot|łódź|bilet|paszport|walizka|mapa|podróż|urlop|plaża|morze|kraj|miasto|wieś|adres|gość
+time|dzień|tydzień|miesiąc|rok|poranek|popołudnie|wieczór|noc|dzisiaj|jutro|wczoraj|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|godzina|minuta
+weather|słońce|deszcz|śnieg|wiatr|chmura|niebo|pogoda|wiosna|lato|jesień|zima|gorący|zimny|ciepły|chłodny|słoneczny|deszczowy|wietrzny|mokry|suchy
+descriptions|duży|mały|długi|krótki|stary|nowy|młody|dobry|zły|szczęśliwy|smutny|zmęczony|głodny|spragniony|łatwy|trudny|piękny|czysty|brudny|ważny
+actions1|jeść|pić|czytać|pisać|słuchać|oglądać|widzieć|słyszeć|patrzeć|chodzić|biegać|pływać|spać|budzić się|wstawać|siedzieć|stać|otwierać|zamykać|pracować
+actions2|mieszkać|lubić|kochać|chcieć|potrzebować|kupować|płacić|gotować|myć|sprzątać|grać|uczyć się|uczyć|rozumieć|wiedzieć|pamiętać|zapominać|zaczynać|kończyć|czekać
+study|książka|zeszyt|długopis|ołówek|papier|torba|telefon|komputer|ekran|klawiatura|biurko|lekcja|pytanie|odpowiedź|słowo|zdanie|język|liczba|obrazek|praca domowa

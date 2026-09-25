@@ -1,0 +1,12 @@
+people|irmã|irmão|avó|avô|filha|filho|marido|esposa|pais|bebé|homem|mulher|menino|menina|pessoa|vizinho|médico|enfermeiro|motorista|empregado de mesa
+body|cabeça|rosto|olho|orelha|nariz|boca|dente|cabelo|mão|braço|perna|pé|costas|estômago|dedo da mão|pescoço|ombro|joelho|coração|corpo
+clothes|camisa|t-shirt|calças|calças de ganga|vestido|saia|sobretudo|casaco|camisola|sapatos|meias|chapéu|boné|cachecol|luvas|botas|calções|fato|cinto|bolso
+animals|cão|gato|pássaro|peixe|cavalo|vaca|porco|ovelha|cabra|galinha|pato|coelho|rato|elefante|tigre|leão|urso|macaco|animal de estimação|animal
+town|escola|hospital|loja|supermercado|banco|parque|rua|estrada|estação de comboios|aeroporto|hotel|restaurante|café|biblioteca|cinema|museu|estação dos correios|ponte|paragem de autocarro|mercado
+travel|carro|autocarro|comboio|bicicleta|táxi|avião|barco|bilhete|passaporte|mala de viagem|mapa|viagem|férias|praia|mar|país|cidade|aldeia|morada|visitante
+time|dia|semana|mês|ano|manhã|tarde|início da noite|noite|hoje|amanhã|ontem|segunda-feira|terça-feira|quarta-feira|quinta-feira|sexta-feira|sábado|domingo|hora|minuto
+weather|sol|chuva|neve|vento|nuvem|céu|tempo|primavera|verão|outono|inverno|quente|frio|morno|fresco|soalheiro|chuvoso|ventoso|molhado|seco
+descriptions|grande|pequeno|comprido|curto|velho|novo|jovem|bom|mau|feliz|triste|cansado|com fome|com sede|fácil|difícil|bonito|limpo|sujo|importante
+actions1|comer|beber|ler|escrever|ouvir com atenção|ver|ver|ouvir|olhar|caminhar|correr|nadar|dormir|acordar|levantar-se|estar sentado|estar de pé|abrir|fechar|trabalhar
+actions2|morar|gostar de|amar|querer|precisar de|comprar|pagar|cozinhar|lavar|limpar|jogar|estudar|ensinar|compreender|saber|lembrar-se de|esquecer|começar|terminar|esperar
+study|livro|caderno|caneta|lápis|papel|saco|telefone|computador|ecrã|teclado|secretária|aula|pergunta|resposta|palavra|frase|língua|número|imagem|trabalhos de casa

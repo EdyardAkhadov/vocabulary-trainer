@@ -12,8 +12,38 @@ export type LearningStats = {
 };
 
 export async function getLearningStats(): Promise<LearningStats> {
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+  if (authError) throw authError;
+  if (!user) throw new Error('Not authenticated');
+  async function allProgress() {
+    const rows: {
+      word_entry_id: string;
+      times_seen: number;
+      times_correct: number;
+      times_wrong: number;
+    }[] = [];
+    let cursor = '';
+    for (;;) {
+      let query = supabase
+        .from('study_progress')
+        .select('id,word_entry_id,times_seen,times_correct,times_wrong')
+        .eq('user_id', user!.id)
+        .order('id')
+        .limit(400);
+      if (cursor) query = query.gt('id', cursor);
+      const { data, error } = await query;
+      if (error) throw error;
+      rows.push(...(data ?? []));
+      if (!data || data.length < 400) break;
+      cursor = data[data.length - 1].id;
+    }
+    return { data: rows, error: null };
+  }
   const [progressResult, pairsResult, topicsResult, wordsResult] = await Promise.all([
-    supabase.from('study_progress').select('word_entry_id, times_seen, times_correct, times_wrong'),
+    allProgress(),
 
     supabase.from('language_pairs').select('id', {
       count: 'exact',

@@ -1,0 +1,60 @@
+dia duit|Dia duit, Anna is ainm dom.
+slán|Slán, feicfidh mé amárach thú!
+le do thoil|Gloine uisce, le do thoil.
+go raibh maith agat|Go raibh maith agat as do chabhair.
+tá|Tá, tá mé réidh.
+níl|Níl, níl mé tuirseach.
+ainm|Anna is ainm di.
+cara|Tá mo chara ina chónaí in aice liom.
+teaghlach|Tá mo theaghlach ina chónaí i mbaile beag.
+máthair|Oibríonn mo mháthair i siopa.
+athair|Tá m’athair sa bhaile.
+páiste|Tá an páiste ag súgradh sa ghairdín.
+múinteoir|Labhraíonn ár múinteoir Béarla.
+mac léinn|Is mac léinn mé.
+a bheith|Ba mhaith liom a bheith i mo mhúinteoir.
+a bheith agat|Tá rothar agam.
+dul|Téim ar scoil gach lá.
+cuidiú|An féidir leat cuidiú liom, le do thoil?
+labhairt|Labhraímid Béarla ar scoil.
+foghlaim|Ba mhaith liom Béarla a fhoghlaim.
+úll|Ithim úll gach maidin.
+banana|Tá banana i mo mhála.
+oráiste|Ar mhaith leat oráiste?
+ubh|Ithim ubh don bhricfeasta.
+práta|Cuir práta san anraith.
+tráta|Gearr an tráta ina phíosaí beaga.
+ceapaire|Tugaim ceapaire liom chun na hoibre.
+uisce|Ól roinnt uisce, le do thoil.
+bainne|Tá bainne sa chuisneoir.
+arán|Tá arán ag teastáil uainn.
+rís|Ithimid rís le glasraí.
+cáis|Is maith liom cáis ar m’arán.
+tae|Ar mhaith leat roinnt tae?
+caife|Ólaim caife ar maidin.
+feoil|Ní itheann sé feoil.
+sú|Ólann na páistí sú úll.
+im|Cuir roinnt ime ar an arán.
+siúcra|Ní chuirim siúcra i mo thae.
+salann|Tá roinnt salainn ag teastáil san anraith seo.
+bia|Tá an bia réidh.
+teach|Tá siad ina gcónaí i dteach beag.
+árasán|Tá dhá sheomra leapa inár n-árasán.
+seomra|Tá an seomra seo an-te.
+cistin|Tá m’athair sa chistin.
+seomra folctha|Tá an seomra folctha thuas staighre.
+seomra leapa|Tá fuinneog mhór i mo sheomra leapa.
+doras|Dún an doras, le do thoil.
+fuinneog|Oscail an fhuinneog, le do thoil.
+balla|Tá pictiúr ar an mballa.
+urlár|Tá mo mhála ar an urlár.
+bord|Tá na plátaí ar an mbord.
+cathaoir|Suigh ar an gcathaoir seo.
+leaba|Tá an cat ar an leaba.
+tolg|Suímid ar an tolg tar éis an dinnéir.
+lampa|Tá an lampa in aice le mo leaba.
+eochair|Ní féidir liom m’eochair a aimsiú.
+gairdín|Tá bláthanna sa ghairdín.
+díon|Tá díon an tí dearg.
+seilf|Tá na leabhair ar an tseilf.
+cófra|Tá na cupáin sa chófra.

@@ -1,0 +1,60 @@
+cześć|Cześć, mam na imię Anna.
+do widzenia|Do widzenia, do jutra!
+proszę|Poproszę szklankę wody.
+dziękuję|Dziękuję za pomoc.
+tak|Tak, jestem gotowy.
+nie|Nie, nie jestem zmęczony.
+imię|Ona ma na imię Anna.
+przyjaciel|Mój przyjaciel mieszka blisko mnie.
+rodzina|Moja rodzina mieszka w małym mieście.
+matka|Moja matka pracuje w sklepie.
+ojciec|Mój ojciec jest w domu.
+dziecko|Dziecko bawi się w ogrodzie.
+nauczyciel|Nasz nauczyciel mówi po angielsku.
+student|Jestem studentem.
+być|Chcę być nauczycielem.
+mieć|Mam rower.
+iść|Codziennie chodzę do szkoły.
+pomagać|Czy możesz mi pomóc?
+mówić|W szkole mówimy po angielsku.
+uczyć się|Chcę uczyć się angielskiego.
+jabłko|Codziennie rano jem jabłko.
+banan|W mojej torbie jest banan.
+pomarańcza|Chcesz pomarańczę?
+jajko|Jem jajko na śniadanie.
+ziemniak|Włóż ziemniaka do zupy.
+pomidor|Pokrój pomidora na małe kawałki.
+kanapka|Biorę kanapkę do pracy.
+woda|Napij się trochę wody, proszę.
+mleko|W lodówce jest mleko.
+chleb|Potrzebujemy chleba.
+ryż|Jemy ryż z warzywami.
+ser|Lubię ser na chlebie.
+herbata|Chcesz trochę herbaty?
+kawa|Rano piję kawę.
+mięso|On nie je mięsa.
+sok|Dzieci piją sok jabłkowy.
+masło|Posmaruj chleb masłem.
+cukier|Nie dodaję cukru do herbaty.
+sól|Do tej zupy trzeba dodać trochę soli.
+jedzenie|Jedzenie jest gotowe.
+dom|Mieszkają w małym domu.
+mieszkanie|Nasze mieszkanie ma dwie sypialnie.
+pokój|W tym pokoju jest bardzo ciepło.
+kuchnia|Mój ojciec jest w kuchni.
+łazienka|Łazienka jest na górze.
+sypialnia|Moja sypialnia ma duże okno.
+drzwi|Zamknij drzwi, proszę.
+okno|Otwórz okno, proszę.
+ściana|Na ścianie wisi obraz.
+podłoga|Moja torba leży na podłodze.
+stół|Talerze stoją na stole.
+krzesło|Usiądź na tym krześle.
+łóżko|Kot jest na łóżku.
+sofa|Po kolacji siedzimy na sofie.
+lampa|Lampa stoi obok mojego łóżka.
+klucz|Nie mogę znaleźć klucza.
+ogród|W ogrodzie są kwiaty.
+dach|Dach domu jest czerwony.
+półka|Książki stoją na półce.
+szafka|Filiżanki są w szafce.

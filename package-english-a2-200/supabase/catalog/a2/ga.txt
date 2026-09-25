@@ -1,0 +1,10 @@
+booking|áirithint|eitilt|paisinéir|bagáiste|ardán|ticéad fillte|ticéad singil|deasc fáilte|aoi|seomra dúbailte|seomra singil|ardaitheoir|treoraí|turas treoraithe|cuir in áirithe|sroich|fág|fan|cuir ar ceal|cláraigh isteach
+shopping|praghas|méid|admháil|custaiméir|lascaine|díolachán|airgead tirim|sóinseáil|cárta creidmheasa|ciseán|scuaine|aisíocaíocht|saor|daor|cosain|caith airgead|díol|triail ort|tabhair ar ais|roghnaigh
+health|tinneas cinn|slaghdán|casacht|fiabhras|pian|leigheas|fiaclóir|cógaslann|coinne|timpiste|scíth|aclaíocht|sláintiúil|tinn|masmasach|folláin|gortaigh|mothaigh|lig do scíth|éirigh níos fearr
+worklife|post|oifig|comhlacht|bainisteoir|comhghleacaí|cruinniú|sos|tuarastal|éide|cócaire|innealtóir|meicneoir|fáilteoir|cúntóir siopa|gnóthach|lánaimseartha|páirtaimseartha|saothraigh|deisigh|freastail ar
+studyplans|scrúdú|cúrsa|ábhar scoile|amchlár|foclóir|botún|marc|plean|todhchaí|smaoineamh|réidh|indéanta|éirigh i scrúdú|teip i scrúdú|cleacht|mínigh|ullmhaigh|socraigh|bí ag súil le|pleanáil
+feelings|mothúchán|caidreamh|lánúin|déagóir|cairdiúil|cineálta|béasach|cúthail|buartha|feargach|ar bís|leamh|iontas ort|eaglach|uaigneach|pósta|tabhair cuireadh do|aontaigh|déan gáire|caoin
+household|cuisneoir|oigheann|meaisín níocháin|cithfholcadán|scáthán|tarraiceán|doirteal|cairpéad|blaincéad|tuáille|staighre|balcóin|bruscar|bosca bruscair|cuir slacht ar|scuab|bog teach|tóg ar cíos|cuir ar siúl|múch
+technology|teachtaireacht|ríomhphost|suíomh gréasáin|pasfhocal|aip|comhad|grianghraf|físeán|luchtóir|cadhnra|an t-idirlíon|ar líne|seol|faigh|íoslódáil|sábháil|cliceáil|cuardaigh|glaoigh ar|freagair
+experiences|breithlá|bainis|cóisir|féile|ceolchoirm|bronntanas|comórtas|duais|scéal|eispéireas|ádhúil|cáiliúil|speisialta|tarlaigh|ceiliúir|buaigh|caill|buail le|tabhair cuairt ar|bain taitneamh as
+outdoors|abhainn|loch|sliabh|cnoc|foraois|oileán|páirc|cosán|crann|duilleog|bláth|féar|aer|cloch|stoirm|campa|puball|fiáin|fás|dreap

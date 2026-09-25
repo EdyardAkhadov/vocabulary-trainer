@@ -1,0 +1,12 @@
+people|sorella|fratello|nonna|nonno|figlia|figlio|marito|moglie|genitori|neonato|uomo|donna|ragazzo|ragazza|persona|vicino|medico|infermiere|autista|cameriere
+body|testa|viso|occhio|orecchio|naso|bocca|dente|capelli|mano|braccio|gamba|piede|schiena|stomaco|dito della mano|collo|spalla|ginocchio|cuore|corpo
+clothes|camicia|maglietta|pantaloni|jeans|vestito|gonna|cappotto|giacca|maglione|scarpe|calzini|cappello|berretto|sciarpa|guanti|stivali|pantaloncini|completo|cintura|tasca
+animals|cane|gatto|uccello|pesce|cavallo|mucca|maiale|pecora|capra|gallina|anatra|coniglio|topo|elefante|tigre|leone|orso|scimmia|animale domestico|animale
+town|scuola|ospedale|negozio|supermercato|banca|parco|via|strada|stazione ferroviaria|aeroporto|albergo|ristorante|caffetteria|biblioteca|cinema|museo|ufficio postale|ponte|fermata dell'autobus|mercato
+travel|automobile|autobus|treno|bicicletta|taxi|aereo|barca|biglietto|passaporto|valigia|mappa|viaggio|vacanza|spiaggia|mare|paese|città|villaggio|indirizzo|visitatore
+time|giorno|settimana|mese|anno|mattina|pomeriggio|sera|notte|oggi|domani|ieri|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|ora|minuto
+weather|sole|pioggia|neve|vento|nuvola|cielo|tempo|primavera|estate|autunno|inverno|caldo|freddo|tiepido|fresco|soleggiato|piovoso|ventoso|bagnato|asciutto
+descriptions|grande|piccolo|lungo|corto|vecchio|nuovo|giovane|buono|cattivo|felice|triste|stanco|affamato|assetato|facile|difficile|bello|pulito|sporco|importante
+actions1|mangiare|bere|leggere|scrivere|ascoltare|guardare|vedere|sentire|guardare|camminare|correre|nuotare|dormire|svegliarsi|alzarsi|stare seduto|stare in piedi|aprire|chiudere|lavorare
+actions2|vivere|piacere|amare|volere|avere bisogno di|comprare|pagare|cucinare|lavare|pulire|giocare|studiare|insegnare|capire|sapere|ricordare|dimenticare|iniziare|finire|aspettare
+study|libro|quaderno|penna|matita|carta|borsa|telefono|computer|schermo|tastiera|scrivania|lezione|domanda|risposta|parola|frase|lingua|numero|immagine|compiti

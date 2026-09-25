@@ -1,0 +1,60 @@
+merhaba|Merhaba, benim adım Anna.
+hoşça kal|Hoşça kal, yarın görüşürüz!
+lütfen|Bir bardak su, lütfen.
+teşekkür ederim|Yardımın için teşekkür ederim.
+evet|Evet, hazırım.
+hayır|Hayır, yorgun değilim.
+isim|Onun adı Anna.
+arkadaş|Arkadaşım bana yakın oturuyor.
+aile|Ailem küçük bir şehirde yaşıyor.
+anne|Annem bir mağazada çalışıyor.
+baba|Babam evde.
+çocuk|Çocuk bahçede oynuyor.
+öğretmen|Öğretmenimiz İngilizce konuşuyor.
+öğrenci|Ben öğrenciyim.
+olmak|Öğretmen olmak istiyorum.
+sahip olmak|Bir bisikletim var.
+gitmek|Her gün okula giderim.
+yardım etmek|Bana yardım eder misin, lütfen?
+konuşmak|Okulda İngilizce konuşuyoruz.
+öğrenmek|İngilizce öğrenmek istiyorum.
+elma|Her sabah bir elma yerim.
+muz|Çantamda bir muz var.
+portakal|Bir portakal ister misin?
+yumurta|Kahvaltıda bir yumurta yerim.
+patates|Çorbaya bir patates koy.
+domates|Domatesi küçük parçalara kes.
+sandviç|İşe bir sandviç götürürüm.
+su|Lütfen biraz su iç.
+süt|Buzdolabında süt var.
+ekmek|Biraz ekmeğe ihtiyacımız var.
+pirinç|Sebzeli pilav yeriz.
+peynir|Ekmeğimin üzerinde peynir severim.
+çay|Biraz çay ister misin?
+kahve|Sabahları kahve içerim.
+et|O et yemez.
+meyve suyu|Çocuklar elma suyu içiyor.
+tereyağı|Ekmeğe biraz tereyağı sür.
+şeker|Çayıma şeker koymam.
+tuz|Bu çorbaya biraz tuz lazım.
+yemek|Yemek hazır.
+ev|Küçük bir evde yaşıyorlar.
+daire|Dairemizde iki yatak odası var.
+oda|Bu oda çok sıcak.
+mutfak|Babam mutfakta.
+banyo|Banyo üst katta.
+yatak odası|Yatak odamın büyük bir penceresi var.
+kapı|Lütfen kapıyı kapat.
+pencere|Lütfen pencereyi aç.
+duvar|Duvarda bir resim var.
+zemin|Çantam yerde.
+masa|Tabaklar masanın üzerinde.
+sandalye|Bu sandalyeye otur.
+yatak|Kedi yatağın üzerinde.
+kanepe|Akşam yemeğinden sonra kanepede otururuz.
+lamba|Lamba yatağımın yanında.
+anahtar|Anahtarımı bulamıyorum.
+bahçe|Bahçede çiçekler var.
+çatı|Evin çatısı kırmızı.
+raf|Kitaplar rafta.
+dolap|Fincanlar dolapta.

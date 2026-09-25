@@ -1,0 +1,240 @@
+people|a sister|noun|/ˈsɪstə/|a girl or woman who has the same parents as you|My sister is ten years old.
+people|a brother|noun|/ˈbrʌðə/|a boy or man who has the same parents as you|My brother plays football.
+people|a grandmother|noun|/ˈɡrænmʌðə/|the mother of your mother or father|My grandmother lives near us.
+people|a grandfather|noun|/ˈɡrænfɑːðə/|the father of your mother or father|My grandfather has a dog.
+people|a daughter|noun|/ˈdɔːtə/|a person's female child|Their daughter is at school.
+people|a son|noun|/sʌn/|a person's male child|Her son is five years old.
+people|a husband|noun|/ˈhʌzbənd/|a man someone is married to|Her husband works in a hospital.
+people|a wife|noun|/waɪf/|a woman someone is married to|His wife is a teacher.
+people|parents|noun|/ˈpeərənts/|a person's mother and father|My parents are at home.
+people|a baby|noun|/ˈbeɪbi/|a very young child|The baby is sleeping.
+people|a man|noun|/mæn/|an adult male person|That man is my father.
+people|a woman|noun|/ˈwʊmən/|an adult female person|The woman is reading a book.
+people|a boy|noun|/bɔɪ/|a male child|The boy has a red bicycle.
+people|a girl|noun|/ɡɜːl/|a female child|The girl is playing with her friend.
+people|a person|noun|/ˈpɜːsən/|one human being|There is one person in the room.
+people|a neighbour|noun|/ˈneɪbə/|a person who lives near you|Our neighbour has a small garden.
+people|a doctor|noun|/ˈdɒktə/|a person whose job is to help sick people|I need to see a doctor.
+people|a nurse|noun|/nɜːs/|a person trained to care for sick people|The nurse is helping a child.
+people|a driver|noun|/ˈdraɪvə/|a person who drives a vehicle|The driver stops the bus.
+people|a waiter|noun|/ˈweɪtə/|a man who serves food in a restaurant|The waiter brings our food.
+body|a head|noun|/hed/|the part of the body above the neck|Put your hat on your head.
+body|a face|noun|/feɪs/|the front of the head with the eyes and mouth|Wash your face in the morning.
+body|an eye|noun|/aɪ/|a body part used for seeing|Close one eye.
+body|an ear|noun|/ɪə/|a body part used for hearing|My left ear hurts.
+body|a nose|noun|/nəʊz/|the part of the face used for smelling|The dog has a wet nose.
+body|a mouth|noun|/maʊθ/|the opening in the face used for eating and speaking|Open your mouth, please.
+body|a tooth|noun|/tuːθ/|one of the hard white parts inside the mouth|This tooth hurts.
+body|hair|noun|/heə/|the thin strands that grow on the head|She has long hair.
+body|a hand|noun|/hænd/|the body part at the end of an arm|Raise your hand.
+body|an arm|noun|/ɑːm/|the body part between the shoulder and hand|My right arm hurts.
+body|a leg|noun|/leɡ/|a body part used for standing and walking|The dog has a sore leg.
+body|a foot|noun|/fʊt/|the body part at the end of a leg|My shoe is too small for my foot.
+body|a back|noun|/bæk/|the rear part of the body from the neck to the hips|My back hurts today.
+body|a stomach|noun|/ˈstʌmək/|the part inside the body where food goes after eating|My stomach is full.
+body|a finger|noun|/ˈfɪŋɡə/|one of the long parts of a hand|She has a ring on her finger.
+body|a neck|noun|/nek/|the part joining the head to the body|He has a scarf around his neck.
+body|a shoulder|noun|/ˈʃəʊldə/|the part of the body where an arm joins it|She carries her bag on one shoulder.
+body|a knee|noun|/niː/|the joint in the middle of a leg|There is a mark on my knee.
+body|a heart|noun|/hɑːt/|the organ that moves blood around the body|Your heart works all day and night.
+body|a body|noun|/ˈbɒdi/|the whole physical form of a person or animal|Exercise is good for your body.
+clothes|a shirt|noun|/ʃɜːt/|a piece of clothing for the upper body, usually with buttons|He wears a white shirt to work.
+clothes|a T-shirt|noun|/ˈtiː ʃɜːt/|a light top with short sleeves and no collar|This T-shirt is blue.
+clothes|trousers|noun|/ˈtraʊzəz/|clothing that covers each leg separately|My trousers are black.
+clothes|jeans|noun|/dʒiːnz/|trousers made from strong cotton cloth called denim|She wears jeans at the weekend.
+clothes|a dress|noun|/dres/|a piece of clothing with a top and a skirt joined together|She has a new dress.
+clothes|a skirt|noun|/skɜːt/|clothing that hangs from the waist without separate legs|This skirt is too long.
+clothes|a coat|noun|/kəʊt/|an outer piece of clothing that keeps you warm|Take your coat; it is cold.
+clothes|a jacket|noun|/ˈdʒækɪt/|a short outer piece of clothing for the upper body|My jacket has two pockets.
+clothes|a jumper|noun|/ˈdʒʌmpə/|a warm knitted top worn over the upper body|I need a warm jumper.
+clothes|shoes|noun|/ʃuːz/|things worn on the feet for walking outside|Take off your shoes, please.
+clothes|socks|noun|/sɒks/|soft clothing worn on the feet inside shoes|These socks are clean.
+clothes|a hat|noun|/hæt/|a covering worn on the head|Wear a hat in the sun.
+clothes|a cap|noun|/kæp/|a soft hat with a part sticking out at the front|He is wearing a red cap.
+clothes|a scarf|noun|/skɑːf/|a long piece of cloth worn around the neck|This scarf is very soft.
+clothes|gloves|noun|/ɡlʌvz/|clothing for the hands with separate parts for the fingers|I wear gloves in winter.
+clothes|boots|noun|/buːts/|shoes that cover the ankles or more of the legs|My boots are wet.
+clothes|shorts|noun|/ʃɔːts/|short trousers that do not cover the whole legs|He wears shorts in summer.
+clothes|a suit|noun|/suːt/|a matching jacket and trousers or skirt|He wears a suit to the meeting.
+clothes|a belt|noun|/belt/|a strip worn around the waist to hold clothing in place|I need a belt for these trousers.
+clothes|a pocket|noun|/ˈpɒkɪt/|a small space sewn into clothing for carrying things|My key is in my pocket.
+animals|a dog|noun|/dɒɡ/|a common animal often kept as a pet|Our dog likes long walks.
+animals|a cat|noun|/kæt/|a small animal often kept as a pet|The cat is under the table.
+animals|a bird|noun|/bɜːd/|an animal with feathers and wings|There is a bird in the tree.
+animals|a fish|noun|/fɪʃ/|an animal that lives and breathes in water|I can see a fish in the water.
+animals|a horse|noun|/hɔːs/|a large animal that people can ride|The horse is running.
+animals|a cow|noun|/kaʊ/|a large farm animal that gives milk|The cow is eating grass.
+animals|a pig|noun|/pɪɡ/|a farm animal with a flat nose|There is a pig on the farm.
+animals|a sheep|noun|/ʃiːp/|a farm animal with a thick wool coat|The sheep is in the field.
+animals|a goat|noun|/ɡəʊt/|a farm animal often kept for its milk|The goat is near the fence.
+animals|a chicken|noun|/ˈtʃɪkɪn/|a farm bird kept for eggs or meat|The chicken is in the garden.
+animals|a duck|noun|/dʌk/|a water bird with a wide flat beak|The duck is swimming.
+animals|a rabbit|noun|/ˈræbɪt/|a small animal with long ears|The rabbit is eating a carrot.
+animals|a mouse|noun|/maʊs/|a small animal with a long thin tail|There is a mouse behind the cupboard.
+animals|an elephant|noun|/ˈelɪfənt/|a very large animal with a long trunk|The elephant has large ears.
+animals|a tiger|noun|/ˈtaɪɡə/|a large wild cat with dark stripes|The tiger is sleeping under a tree.
+animals|a lion|noun|/ˈlaɪən/|a large wild cat whose males have hair around the head|The lion is resting.
+animals|a bear|noun|/beə/|a large wild animal with thick fur|The bear is looking for food.
+animals|a monkey|noun|/ˈmʌŋki/|an animal that can climb trees and has hands like a person's|The monkey is in the tree.
+animals|a pet|noun|/pet/|an animal kept at home for company|Do you have a pet?
+animals|an animal|noun|/ˈænɪməl/|a living creature such as a dog, bird or fish|What is your favourite animal?
+town|a school|noun|/skuːl/|a place where children learn|Our school is near the park.
+town|a hospital|noun|/ˈhɒspɪtəl/|a place where sick or injured people receive care|My father works in a hospital.
+town|a shop|noun|/ʃɒp/|a place where you can buy things|There is a shop on this street.
+town|a supermarket|noun|/ˈsuːpəmɑːkɪt/|a large shop selling food and other everyday things|We buy food at the supermarket.
+town|a bank|noun|/bæŋk/|a business where people keep or borrow money|The bank is next to the post office.
+town|a park|noun|/pɑːk/|an open public place with grass and trees|We walk in the park every day.
+town|a street|noun|/striːt/|a road in a town with buildings along it|Our street is very quiet.
+town|a road|noun|/rəʊd/|a route with a surface for vehicles to travel on|Do not play on the road.
+town|a station|noun|/ˈsteɪʃən/|a place where trains stop for passengers|The station is ten minutes away.
+town|an airport|noun|/ˈeəpɔːt/|a place where planes take off and land|We are going to the airport.
+town|a hotel|noun|/həʊˈtel/|a place where travellers pay to stay|Our hotel is near the beach.
+town|a restaurant|noun|/ˈrestrɒnt/|a place where you pay to eat a meal|This restaurant serves good food.
+town|a café|noun|/ˈkæfeɪ/|a small place where you can buy drinks and light meals|Let's have tea in this café.
+town|a library|noun|/ˈlaɪbrəri/|a place where you can read or borrow books|I study at the library.
+town|a cinema|noun|/ˈsɪnəmə/|a place where people watch films|We are going to the cinema tonight.
+town|a museum|noun|/mjuˈziːəm/|a building where interesting old or important objects are shown|The museum opens at ten.
+town|a post office|noun|/ˈpəʊst ɒfɪs/|a place where you can send letters and parcels|Where is the nearest post office?
+town|a bridge|noun|/brɪdʒ/|a structure that lets people cross a river or road|We walk across the bridge.
+town|a bus stop|noun|/ˈbʌs stɒp/|a place where you wait for a bus|The bus stop is outside the school.
+town|a market|noun|/ˈmɑːkɪt/|a place where people buy and sell things at stalls|We buy vegetables at the market.
+travel|a car|noun|/kɑː/|a small road vehicle with an engine|My car is outside the house.
+travel|a bus|noun|/bʌs/|a large road vehicle that carries passengers|I take the bus to work.
+travel|a train|noun|/treɪn/|a connected set of vehicles that travels on rails|The train leaves at nine.
+travel|a bicycle|noun|/ˈbaɪsɪkəl/|a vehicle with two wheels that you move with your feet|I ride my bicycle to school.
+travel|a taxi|noun|/ˈtæksi/|a car with a driver that you pay to take you somewhere|We need a taxi to the hotel.
+travel|a plane|noun|/pleɪn/|a vehicle that flies through the air|Our plane leaves tomorrow.
+travel|a boat|noun|/bəʊt/|a vehicle that travels on water|There is a small boat on the lake.
+travel|a ticket|noun|/ˈtɪkɪt/|a document that lets you travel or enter a place|I need a ticket to Dublin.
+travel|a passport|noun|/ˈpɑːspɔːt/|an official document used when travelling to another country|Keep your passport in a safe place.
+travel|a suitcase|noun|/ˈsuːtkeɪs/|a case for carrying clothes when travelling|My suitcase is heavy.
+travel|a map|noun|/mæp/|a picture showing where places are|Look at the map.
+travel|a journey|noun|/ˈdʒɜːni/|travel from one place to another|The journey takes two hours.
+travel|a holiday|noun|/ˈhɒlədeɪ/|time away from work or school for rest or travel|We are going on holiday in July.
+travel|a beach|noun|/biːtʃ/|land with sand or stones beside the sea|The children are on the beach.
+travel|a sea|noun|/siː/|a large area of salt water|The sea is warm today.
+travel|a country|noun|/ˈkʌntri/|an area of land with its own government|Which country do you come from?
+travel|a city|noun|/ˈsɪti/|a large town|Dublin is a beautiful city.
+travel|a village|noun|/ˈvɪlɪdʒ/|a small place where people live in the countryside|My grandparents live in a village.
+travel|an address|noun|/əˈdres/|the details of where someone lives|Write your address here.
+travel|a visitor|noun|/ˈvɪzɪtə/|a person who comes to see a person or place|We have a visitor today.
+time|a day|noun|/deɪ/|a period of twenty-four hours|There are twenty-four hours in a day.
+time|a week|noun|/wiːk/|a period of seven days|I work five days a week.
+time|a month|noun|/mʌnθ/|one of the twelve parts of a year|We visit them every month.
+time|a year|noun|/jɪə/|a period of twelve months|There are twelve months in a year.
+time|a morning|noun|/ˈmɔːnɪŋ/|the first part of the day before noon|I drink tea in the morning.
+time|an afternoon|noun|/ˌɑːftəˈnuːn/|the part of the day between noon and evening|We play football in the afternoon.
+time|an evening|noun|/ˈiːvnɪŋ/|the part of the day between afternoon and night|I read in the evening.
+time|a night|noun|/naɪt/|the time when it is dark outside|The baby sleeps at night.
+time|today|adverb|/təˈdeɪ/|on this day|I am at home today.
+time|tomorrow|adverb|/təˈmɒrəʊ/|on the day after today|See you tomorrow.
+time|yesterday|adverb|/ˈjestədeɪ/|on the day before today|It was cold yesterday.
+time|Monday|noun|/ˈmʌndeɪ/|the day between Sunday and Tuesday|My lesson is on Monday.
+time|Tuesday|noun|/ˈtjuːzdeɪ/|the day between Monday and Wednesday|We go swimming on Tuesday.
+time|Wednesday|noun|/ˈwenzdeɪ/|the day between Tuesday and Thursday|The shop is closed on Wednesday.
+time|Thursday|noun|/ˈθɜːzdeɪ/|the day between Wednesday and Friday|I work on Thursday.
+time|Friday|noun|/ˈfraɪdeɪ/|the day between Thursday and Saturday|We watch a film on Friday.
+time|Saturday|noun|/ˈsætədeɪ/|the day between Friday and Sunday|I visit my family on Saturday.
+time|Sunday|noun|/ˈsʌndeɪ/|the day between Saturday and Monday|We are at home on Sunday.
+time|an hour|noun|/aʊə/|a period of sixty minutes|The lesson lasts an hour.
+time|a minute|noun|/ˈmɪnɪt/|a period of sixty seconds|Wait a minute, please.
+weather|the sun|noun|/sʌn/|the star that gives Earth light and heat|The sun is shining.
+weather|rain|noun|/reɪn/|water that falls from clouds|There is a lot of rain today.
+weather|snow|noun|/snəʊ/|soft white frozen water that falls from the sky|There is snow on the road.
+weather|wind|noun|/wɪnd/|air moving outside|The wind is very strong.
+weather|a cloud|noun|/klaʊd/|a white or grey mass of tiny drops in the sky|There is a dark cloud above us.
+weather|the sky|noun|/skaɪ/|the space above us where we see clouds and stars|The sky is blue.
+weather|weather|noun|/ˈweðə/|the conditions outside, such as rain or sunshine|The weather is nice today.
+weather|spring|noun|/sprɪŋ/|the season between winter and summer|Flowers grow in spring.
+weather|summer|noun|/ˈsʌmə/|the warmest season of the year|We go to the beach in summer.
+weather|autumn|noun|/ˈɔːtəm/|the season between summer and winter|The leaves change colour in autumn.
+weather|winter|noun|/ˈwɪntə/|the coldest season of the year|It often snows in winter.
+weather|hot|adjective|/hɒt/|having a high temperature|It is hot today.
+weather|cold|adjective|/kəʊld/|having a low temperature|The water is cold.
+weather|warm|adjective|/wɔːm/|having a comfortable temperature that is not cold|This room is warm.
+weather|cool|adjective|/kuːl/|slightly cold|The evening air is cool.
+weather|sunny|adjective|/ˈsʌni/|having a lot of sunshine|It is a sunny day.
+weather|rainy|adjective|/ˈreɪni/|having a lot of rain|We stay inside on rainy days.
+weather|windy|adjective|/ˈwɪndi/|having a lot of wind|It is windy by the sea.
+weather|wet|adjective|/wet/|covered with water|My shoes are wet.
+weather|dry|adjective|/draɪ/|not wet|These clothes are dry.
+descriptions|big|adjective|/bɪɡ/|large in size|They live in a big house.
+descriptions|small|adjective|/smɔːl/|not large in size|I have a small bag.
+descriptions|long|adjective|/lɒŋ/|having a large length|This street is very long.
+descriptions|short|adjective|/ʃɔːt/|having a small length|Her hair is short.
+descriptions|old|adjective|/əʊld/|having existed for a long time|This is an old house.
+descriptions|new|adjective|/njuː/|made or bought recently|I have a new phone.
+descriptions|young|adjective|/jʌŋ/|not having lived for a long time|The children are very young.
+descriptions|good|adjective|/ɡʊd/|of a high or pleasing standard|This is a good book.
+descriptions|bad|adjective|/bæd/|not good or pleasant|We had bad weather yesterday.
+descriptions|happy|adjective|/ˈhæpi/|feeling pleased or glad|I am happy to see you.
+descriptions|sad|adjective|/sæd/|feeling unhappy|She is sad today.
+descriptions|tired|adjective|/ˈtaɪəd/|needing rest or sleep|I am tired after work.
+descriptions|hungry|adjective|/ˈhʌŋɡri/|wanting or needing food|Are you hungry?
+descriptions|thirsty|adjective|/ˈθɜːsti/|wanting or needing a drink|I am thirsty after my walk.
+descriptions|easy|adjective|/ˈiːzi/|not difficult to do or understand|This question is easy.
+descriptions|difficult|adjective|/ˈdɪfɪkəlt/|not easy to do or understand|This word is difficult to say.
+descriptions|beautiful|adjective|/ˈbjuːtɪfəl/|very pleasant to look at|What a beautiful garden!
+descriptions|clean|adjective|/kliːn/|not dirty|The kitchen is clean.
+descriptions|dirty|adjective|/ˈdɜːti/|not clean|Your hands are dirty.
+descriptions|important|adjective|/ɪmˈpɔːtənt/|having a lot of value or meaning|This is an important question.
+actions1|to eat|verb|/iːt/|to put food in your mouth and swallow it|I eat breakfast at seven.
+actions1|to drink|verb|/drɪŋk/|to take liquid into your mouth and swallow it|I drink water with my lunch.
+actions1|to read|verb|/riːd/|to look at and understand written words|I read a book every evening.
+actions1|to write|verb|/raɪt/|to form words with a pen or keyboard|Please write your name here.
+actions1|to listen|verb|/ˈlɪsən/|to pay attention to a sound|I listen to music on the bus.
+actions1|to watch|verb|/wɒtʃ/|to look at something for a period of time|We watch a film on Friday.
+actions1|to see|verb|/siː/|to notice something with your eyes|I can see the sea from here.
+actions1|to hear|verb|/hɪə/|to notice a sound with your ears|Can you hear the birds?
+actions1|to look|verb|/lʊk/|to turn your eyes towards something|Look at this picture.
+actions1|to walk|verb|/wɔːk/|to move on your feet at a normal speed|We walk to school.
+actions1|to run|verb|/rʌn/|to move on your feet faster than walking|I run in the park.
+actions1|to swim|verb|/swɪm/|to move through water using your body|I can swim in the sea.
+actions1|to sleep|verb|/sliːp/|to rest with your eyes closed and mind not awake|I sleep for eight hours.
+actions1|to wake up|verb|/weɪk ˈʌp/|to stop sleeping|I wake up at seven.
+actions1|to get up|verb|/ɡet ˈʌp/|to leave your bed after sleeping|I get up at half past seven.
+actions1|to sit|verb|/sɪt/|to rest your body on a chair or similar place|Please sit here.
+actions1|to stand|verb|/stænd/|to be on your feet in an upright position|Please stand near the door.
+actions1|to open|verb|/ˈəʊpən/|to move something so it is no longer closed|Please open the window.
+actions1|to close|verb|/kləʊz/|to move something so it is no longer open|Close the door, please.
+actions1|to work|verb|/wɜːk/|to do a job or tasks|I work in a shop.
+actions2|to live|verb|/lɪv/|to have your home in a place|I live in Ireland.
+actions2|to like|verb|/laɪk/|to find something pleasant|I like this song.
+actions2|to love|verb|/lʌv/|to feel strong affection for someone or something|I love my family.
+actions2|to want|verb|/wɒnt/|to wish to have or do something|I want a glass of water.
+actions2|to need|verb|/niːd/|to require something|We need more bread.
+actions2|to buy|verb|/baɪ/|to get something by paying money|I buy fruit at the market.
+actions2|to pay|verb|/peɪ/|to give money for something|Can I pay by card?
+actions2|to cook|verb|/kʊk/|to prepare food using heat|I cook dinner at home.
+actions2|to wash|verb|/wɒʃ/|to clean something with water|Wash your hands before you eat.
+actions2|to clean|verb|/kliːn/|to remove dirt from something|I clean the kitchen on Saturday.
+actions2|to play|verb|/pleɪ/|to take part in a game or activity for fun|We play football after school.
+actions2|to study|verb|/ˈstʌdi/|to spend time learning about a subject|I study English every day.
+actions2|to teach|verb|/tiːtʃ/|to help someone learn a subject or skill|I teach English at a school.
+actions2|to understand|verb|/ˌʌndəˈstænd/|to know what something means|I understand this question.
+actions2|to know|verb|/nəʊ/|to have information in your mind|Do you know her name?
+actions2|to remember|verb|/rɪˈmembə/|to keep or bring information back into your mind|I remember your name.
+actions2|to forget|verb|/fəˈɡet/|to be unable to remember something|Do not forget your keys.
+actions2|to start|verb|/stɑːt/|to begin doing something|We start work at nine.
+actions2|to finish|verb|/ˈfɪnɪʃ/|to complete something|I finish work at five.
+actions2|to wait|verb|/weɪt/|to stay until something happens or someone arrives|Please wait for me.
+study|a book|noun|/bʊk/|pages joined together with a cover for reading|This book is about animals.
+study|a notebook|noun|/ˈnəʊtbʊk/|a book of empty pages for writing in|Write the word in your notebook.
+study|a pen|noun|/pen/|a tool that writes with ink|Can I use your pen?
+study|a pencil|noun|/ˈpensəl/|a tool that writes with a thin stick of graphite|Draw a line with a pencil.
+study|paper|noun|/ˈpeɪpə/|thin material used for writing or printing|I need some paper.
+study|a bag|noun|/bæɡ/|a container for carrying things|My books are in my bag.
+study|a phone|noun|/fəʊn/|a device used to talk to people who are far away|My phone is on the table.
+study|a computer|noun|/kəmˈpjuːtə/|an electronic machine for working with information|I use a computer at work.
+study|a screen|noun|/skriːn/|the surface on which a device shows pictures or text|Look at the screen.
+study|a keyboard|noun|/ˈkiːbɔːd/|a set of keys used to type on a computer|This keyboard is new.
+study|a desk|noun|/desk/|a table used for writing or working|My notebook is on the desk.
+study|a lesson|noun|/ˈlesən/|a period of time spent learning with a teacher|Our English lesson starts at ten.
+study|a question|noun|/ˈkwestʃən/|something you ask to get information|Can I ask a question?
+study|an answer|noun|/ˈɑːnsə/|something you say or write in response to a question|Write your answer here.
+study|a word|noun|/wɜːd/|a unit of language with a meaning|What does this word mean?
+study|a sentence|noun|/ˈsentəns/|a group of words that expresses a complete idea|Write a sentence about your family.
+study|a language|noun|/ˈlæŋɡwɪdʒ/|a system of words used by people to communicate|English is an international language.
+study|a number|noun|/ˈnʌmbə/|a word or symbol used to count or show an amount|Write the number ten.
+study|a picture|noun|/ˈpɪktʃə/|an image such as a drawing or photograph|This picture shows my family.
+study|homework|noun|/ˈhəʊmwɜːk/|school work that you do at home|I do my homework after dinner.

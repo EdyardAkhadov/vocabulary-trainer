@@ -1,10 +1,10 @@
 import type {AnimalArt,Furnishing,Pet} from './api';
 /** Small vector illustrations, crisp on mobile and independent of external image services. */
-export function AnimalIllustration({art,status='happy',furnishings=[]}:{art:AnimalArt;status?:Pet['status'];furnishings?:Furnishing[]}){
+export function AnimalIllustration({art,status='happy',furnishings=[],portrait=false}:{portrait?:boolean;art:AnimalArt;status?:Pet['status'];furnishings?:Furnishing[]}){
  const resting=status==='shelter',hungry=status==='hungry';
  const elephant=art==='elephant', penguin=art==='penguin', panda=art==='panda', fox=art==='fox';
  const orange=art==='tiger'||art==='red-panda';const fur=elephant?'#9fb7d0':penguin?'#244760':panda||fox?'#fff7e8':art==='tiger'?'#efb45d':'#c97450';
- return <svg viewBox="0 0 320 210" className={`w-full ${resting?'opacity-70':''}`} aria-hidden="true">
+ return <svg viewBox={portrait ? "78 12 164 164" : "0 0 320 210"} className={`w-full ${resting?'opacity-70':''}`} aria-hidden="true">
   <Habitat art={art}/>
   {furnishings.includes('house')&&<g><path d={fox||penguin?'M12 142A35 35 0 0 1 82 142Z':'M12 107H80V149H12Z'} fill={fox||penguin?'#f8fcff':'#b88b5b'} stroke="#65827a" strokeWidth="2"/>{!fox&&!penguin&&<path d="M5 108L45 76L88 108Z" fill={elephant?'#b4a65a':'#498273'}/>}<path d="M34 149V130A12 12 0 0 1 58 130V149" fill="#405d5c"/></g>}
   <g transform={resting?'translate(32 48) scale(.8)':hungry?'translate(0 12) scale(1 .93)':undefined}>

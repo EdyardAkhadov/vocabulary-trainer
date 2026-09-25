@@ -1,0 +1,60 @@
+bonjour|Bonjour, je m’appelle Anna.
+au revoir|Au revoir, à demain !
+s’il vous plaît|Un verre d’eau, s’il vous plaît.
+merci|Merci pour votre aide.
+oui|Oui, je suis prêt.
+non|Non, je ne suis pas fatigué.
+nom|Elle s’appelle Anna.
+ami|Mon ami habite près de chez moi.
+famille|Ma famille habite dans une petite ville.
+mère|Ma mère travaille dans un magasin.
+père|Mon père est à la maison.
+enfant|L’enfant joue dans le jardin.
+enseignant|Notre enseignant parle anglais.
+étudiant|Je suis étudiant.
+être|Je veux être enseignant.
+avoir|J’ai un vélo.
+aller|Je vais à l’école tous les jours.
+aider|Peux-tu m’aider, s’il te plaît ?
+parler|Nous parlons anglais à l’école.
+apprendre|Je veux apprendre l’anglais.
+pomme|Je mange une pomme chaque matin.
+banane|Il y a une banane dans mon sac.
+orange|Veux-tu une orange ?
+œuf|Je mange un œuf au petit-déjeuner.
+pomme de terre|Mets une pomme de terre dans la soupe.
+tomate|Coupe la tomate en petits morceaux.
+sandwich|J’emporte un sandwich au travail.
+eau|Bois un peu d’eau, s’il te plaît.
+lait|Il y a du lait dans le réfrigérateur.
+pain|Nous avons besoin de pain.
+riz|Nous mangeons du riz avec des légumes.
+fromage|J’aime le fromage sur mon pain.
+thé|Veux-tu du thé ?
+café|Je bois du café le matin.
+viande|Il ne mange pas de viande.
+jus|Les enfants boivent du jus de pomme.
+beurre|Mets du beurre sur le pain.
+sucre|Je ne mets pas de sucre dans mon thé.
+sel|Il faut ajouter un peu de sel à cette soupe.
+nourriture|Le repas est prêt.
+maison|Ils habitent dans une petite maison.
+appartement|Notre appartement a deux chambres.
+pièce|Il fait très chaud dans cette pièce.
+cuisine|Mon père est dans la cuisine.
+salle de bains|La salle de bains est à l’étage.
+chambre|Ma chambre a une grande fenêtre.
+porte|Ferme la porte, s’il te plaît.
+fenêtre|Ouvre la fenêtre, s’il te plaît.
+mur|Il y a un tableau au mur.
+sol|Mon sac est sur le sol.
+table|Les assiettes sont sur la table.
+chaise|Assieds-toi sur cette chaise.
+lit|Le chat est sur le lit.
+canapé|Nous nous asseyons sur le canapé après le dîner.
+lampe|La lampe est à côté de mon lit.
+clé|Je ne trouve pas ma clé.
+jardin|Il y a des fleurs dans le jardin.
+toit|Le toit de la maison est rouge.
+étagère|Les livres sont sur l’étagère.
+placard|Les tasses sont dans le placard.

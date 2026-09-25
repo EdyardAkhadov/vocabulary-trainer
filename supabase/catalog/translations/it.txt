@@ -1,0 +1,60 @@
+ciao|Ciao, mi chiamo Anna.
+arrivederci|Arrivederci, a domani!
+per favore|Un bicchiere d’acqua, per favore.
+grazie|Grazie per il tuo aiuto.
+sì|Sì, sono pronto.
+no|No, non sono stanco.
+nome|Si chiama Anna.
+amico|Il mio amico abita vicino a me.
+famiglia|La mia famiglia vive in una piccola città.
+madre|Mia madre lavora in un negozio.
+padre|Mio padre è a casa.
+bambino|Il bambino gioca in giardino.
+insegnante|Il nostro insegnante parla inglese.
+studente|Sono uno studente.
+essere|Voglio essere un insegnante.
+avere|Ho una bicicletta.
+andare|Vado a scuola ogni giorno.
+aiutare|Puoi aiutarmi, per favore?
+parlare|Parliamo inglese a scuola.
+imparare|Voglio imparare l’inglese.
+mela|Mangio una mela ogni mattina.
+banana|C’è una banana nella mia borsa.
+arancia|Vuoi un’arancia?
+uovo|Mangio un uovo a colazione.
+patata|Metti una patata nella zuppa.
+pomodoro|Taglia il pomodoro a pezzetti.
+panino|Porto un panino al lavoro.
+acqua|Bevi un po’ d’acqua, per favore.
+latte|C’è del latte in frigorifero.
+pane|Ci serve del pane.
+riso|Mangiamo riso con le verdure.
+formaggio|Mi piace il formaggio sul pane.
+tè|Vuoi un po’ di tè?
+caffè|Bevo caffè al mattino.
+carne|Lui non mangia carne.
+succo|I bambini bevono succo di mela.
+burro|Metti un po’ di burro sul pane.
+zucchero|Non metto zucchero nel tè.
+sale|Questa zuppa ha bisogno di un po’ di sale.
+cibo|Il cibo è pronto.
+casa|Vivono in una piccola casa.
+appartamento|Il nostro appartamento ha due camere da letto.
+stanza|Questa stanza è molto calda.
+cucina|Mio padre è in cucina.
+bagno|Il bagno è al piano di sopra.
+camera da letto|La mia camera da letto ha una grande finestra.
+porta|Chiudi la porta, per favore.
+finestra|Apri la finestra, per favore.
+parete|C’è un quadro sulla parete.
+pavimento|La mia borsa è sul pavimento.
+tavolo|I piatti sono sul tavolo.
+sedia|Siediti su questa sedia.
+letto|Il gatto è sul letto.
+divano|Ci sediamo sul divano dopo cena.
+lampada|La lampada è accanto al mio letto.
+chiave|Non riesco a trovare la mia chiave.
+giardino|Ci sono fiori in giardino.
+tetto|Il tetto della casa è rosso.
+mensola|I libri sono sulla mensola.
+credenza|Le tazze sono nella credenza.

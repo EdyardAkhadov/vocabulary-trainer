@@ -1,0 +1,200 @@
+booking|a booking|noun|/ˈbʊkɪŋ/|an arrangement to use a room or service later|I have a booking for two nights.
+booking|a flight|noun|/flaɪt/|a journey by plane|Our flight leaves at six.
+booking|a passenger|noun|/ˈpæsɪndʒə/|a person travelling in a vehicle who is not driving|Each passenger needs a ticket.
+booking|luggage|noun|/ˈlʌɡɪdʒ/|bags that you take when travelling|Please leave your luggage here.
+booking|a platform|noun|/ˈplætfɔːm/|the area beside a railway track where passengers wait|The train leaves from platform three.
+booking|a return ticket|noun|/rɪˈtɜːn ˌtɪkɪt/|a ticket for a journey to a place and back|I need a return ticket to Dublin.
+booking|a single ticket|noun|/ˈsɪŋɡəl ˌtɪkɪt/|a ticket for a journey in one direction|A single ticket costs ten euros.
+booking|a reception desk|noun|/rɪˈsepʃən ˌdesk/|the desk in a hotel where guests get help|Ask at the reception desk for a map.
+booking|a guest|noun|/ɡest/|a person staying at a hotel or visiting someone|Each guest gets a key.
+booking|a double room|noun|/ˌdʌbəl ˈruːm/|a hotel room with a bed for two people|We would like a double room.
+booking|a single room|noun|/ˌsɪŋɡəl ˈruːm/|a hotel room for one person|Is a single room available?
+booking|a lift|noun|/lɪft/|a machine that carries people between floors|Take the lift to the third floor.
+booking|a guide|noun|/ɡaɪd/|a person who shows visitors a place|Our guide knows the city well.
+booking|a tour|noun|/tʊə/|a visit around a place to see interesting things|The museum tour takes an hour.
+booking|to book|verb|/bʊk/|to arrange to use a room or service later|We need to book a room.
+booking|to arrive|verb|/əˈraɪv/|to reach a place|We arrive in London at noon.
+booking|to leave|verb|/liːv/|to go away from a place|What time do we leave the hotel?
+booking|to stay|verb|/steɪ/|to spend time living somewhere temporarily|We plan to stay for a week.
+booking|to cancel|verb|/ˈkænsəl/|to decide that an arrangement will not happen|I need to cancel my booking.
+booking|to check in|verb|/ˌtʃek ˈɪn/|to register when arriving at a hotel or airport|You can check in after three.
+shopping|a price|noun|/praɪs/|the amount of money something costs|What is the price of this coat?
+shopping|a size|noun|/saɪz/|a measurement used for clothes or shoes|Do you have this in my size?
+shopping|a receipt|noun|/rɪˈsiːt/|a document showing that you have paid|Keep your receipt after you pay.
+shopping|a customer|noun|/ˈkʌstəmə/|a person buying goods or services|The customer wants a blue shirt.
+shopping|a discount|noun|/ˈdɪskaʊnt/|a reduction in the usual price|Students get a discount here.
+shopping|a sale|noun|/seɪl/|a period when a shop sells things at lower prices|I bought these shoes in the sale.
+shopping|cash|noun|/kæʃ/|money in the form of notes and coins|Can I pay in cash?
+shopping|change|noun|/tʃeɪndʒ/|money returned when you pay more than the price|Here is your change.
+shopping|a credit card|noun|/ˈkredɪt ˌkɑːd/|a card used to buy things and pay for them later|Can I use a credit card?
+shopping|a basket|noun|/ˈbɑːskɪt/|a container used to carry shopping|Put the apples in the basket.
+shopping|a queue|noun|/kjuː/|a line of people waiting for something|There is a long queue at the till.
+shopping|a refund|noun|/ˈriːfʌnd/|money returned after you give something back|I would like a refund, please.
+shopping|cheap|adjective|/tʃiːp/|costing little money|This shop sells cheap notebooks.
+shopping|expensive|adjective|/ɪkˈspensɪv/|costing a lot of money|That jacket is too expensive.
+shopping|to cost|verb|/kɒst/|to have a particular price|How much does it cost?
+shopping|to spend|verb|/spend/|to use money to pay for something|I spend ten euros on lunch.
+shopping|to sell|verb|/sel/|to give something to someone for money|They sell fresh bread here.
+shopping|to try on|verb|/ˌtraɪ ˈɒn/|to put on clothes to see if they fit|Can I try on this jacket?
+shopping|to return|verb|/rɪˈtɜːn/|to take a bought item back to a shop|I want to return these shoes.
+shopping|to choose|verb|/tʃuːz/|to decide which thing you want|You can choose any colour.
+health|a headache|noun|/ˈhedeɪk/|pain in your head|I have a headache today.
+health|a cold|noun|/kəʊld/|a common illness that affects the nose and throat|She has a cold.
+health|a cough|noun|/kɒf/|a sudden noisy push of air from the throat|This cough keeps me awake.
+health|a temperature|noun|/ˈtemprətʃə/|a body temperature above normal because of illness|The child has a temperature.
+health|a pain|noun|/peɪn/|an unpleasant feeling in a part of the body|I have a pain in my arm.
+health|medicine|noun|/ˈmedsən/|something used to treat an illness|Take your medicine with water.
+health|a dentist|noun|/ˈdentɪst/|a person who treats teeth|I need to see a dentist.
+health|a pharmacy|noun|/ˈfɑːməsi/|a shop where you can get medicine|The pharmacy is next to the bank.
+health|an appointment|noun|/əˈpɔɪntmənt/|an arranged time to see someone|My appointment is at ten.
+health|an accident|noun|/ˈæksɪdənt/|an unexpected event that causes harm|There was an accident on the road.
+health|a rest|noun|/rest/|a time when you stop working to relax|You need a rest after work.
+health|exercise|noun|/ˈeksəsaɪz/|physical activity to keep your body healthy|Regular exercise is good for you.
+health|healthy|adjective|/ˈhelθi/|well and not ill|The baby is healthy.
+health|ill|adjective|/ɪl/|not feeling well because of illness|I feel ill today.
+health|sick|adjective|/sɪk/|feeling as if you might vomit|I feel sick on the bus.
+health|well|adjective|/wel/|in good health|Are you feeling well now?
+health|to hurt|verb|/hɜːt/|to cause physical pain|These shoes hurt my feet.
+health|to feel|verb|/fiːl/|to experience a physical or emotional state|I feel better this morning.
+health|to rest|verb|/rest/|to relax and stop working for a while|You should rest today.
+health|to get better|verb|/ˌɡet ˈbetə/|to become less ill|I hope you get better soon.
+worklife|a job|noun|/dʒɒb/|regular work that you do for money|She has a new job.
+worklife|an office|noun|/ˈɒfɪs/|a place where people do desk work|My office is near the station.
+worklife|a company|noun|/ˈkʌmpəni/|a business that sells goods or services|He works for a small company.
+worklife|a manager|noun|/ˈmænɪdʒə/|a person who is responsible for a business or team|Ask the manager for help.
+worklife|a colleague|noun|/ˈkɒliːɡ/|a person you work with|My colleague starts at nine.
+worklife|a meeting|noun|/ˈmiːtɪŋ/|an arranged time when people discuss something|The meeting is on Monday.
+worklife|a break|noun|/breɪk/|a short period when you stop working|Let's take a break.
+worklife|a salary|noun|/ˈsæləri/|regular money you receive for your job|The job offers a good salary.
+worklife|a uniform|noun|/ˈjuːnɪfɔːm/|special clothes worn by people doing the same job|I wear a uniform at work.
+worklife|a chef|noun|/ʃef/|a professional cook|The chef makes fresh soup.
+worklife|an engineer|noun|/ˌendʒɪˈnɪə/|a person who designs or builds machines or structures|My brother is an engineer.
+worklife|a mechanic|noun|/məˈkænɪk/|a person who repairs vehicles or machines|The mechanic checked my car.
+worklife|a receptionist|noun|/rɪˈsepʃənɪst/|a person who welcomes visitors and answers calls|The receptionist gave us a key.
+worklife|a shop assistant|noun|/ˈʃɒp əˌsɪstənt/|a person who serves customers in a shop|The shop assistant found my size.
+worklife|busy|adjective|/ˈbɪzi/|having a lot of things to do|We are busy this morning.
+worklife|full-time|adjective|/ˌfʊl ˈtaɪm/|working the usual number of hours each week|She has a full-time job.
+worklife|part-time|adjective|/ˌpɑːt ˈtaɪm/|working fewer than the usual number of hours|He wants a part-time job.
+worklife|to earn|verb|/ɜːn/|to receive money for work|I earn money at the weekend.
+worklife|to repair|verb|/rɪˈpeə/|to make a broken thing work again|Can you repair my bicycle?
+worklife|to serve|verb|/sɜːv/|to give customers food or other things they need|We serve lunch until two.
+studyplans|an exam|noun|/ɪɡˈzæm/|a formal test of knowledge or skill|I have an exam tomorrow.
+studyplans|a course|noun|/kɔːs/|a series of lessons in a subject|I am taking an English course.
+studyplans|a subject|noun|/ˈsʌbdʒɪkt/|an area of knowledge studied at school|Science is my favourite subject.
+studyplans|a timetable|noun|/ˈtaɪmˌteɪbəl/|a list showing when lessons or events happen|Check the timetable for your next lesson.
+studyplans|a dictionary|noun|/ˈdɪkʃənəri/|a book or tool that explains words|Look up the word in a dictionary.
+studyplans|a mistake|noun|/mɪˈsteɪk/|something that is not correct|There is a mistake in this sentence.
+studyplans|a mark|noun|/mɑːk/|a number or grade showing how well you did|She got a good mark in the test.
+studyplans|a plan|noun|/plæn/|an idea about what you will do|What is your plan for tomorrow?
+studyplans|a future|noun|/ˈfjuːtʃə/|a person's life or situation in the time ahead|He wants a future in teaching.
+studyplans|an idea|noun|/aɪˈdɪə/|a thought or suggestion|That is a useful idea.
+studyplans|ready|adjective|/ˈredi/|prepared to do something|Are you ready for the exam?
+studyplans|possible|adjective|/ˈpɒsəbəl/|able to happen or be done|Is it possible to study here?
+studyplans|to pass|verb|/pɑːs/|to succeed in a test or exam|I hope to pass my exam.
+studyplans|to fail|verb|/feɪl/|to be unsuccessful in a test or exam|I do not want to fail the test.
+studyplans|to practise|verb|/ˈpræktɪs/|to do something regularly to improve your skill|We practise English every day.
+studyplans|to explain|verb|/ɪkˈspleɪn/|to make something clear or easy to understand|Can you explain this word?
+studyplans|to prepare|verb|/prɪˈpeə/|to get ready for something|I need to prepare for the lesson.
+studyplans|to decide|verb|/dɪˈsaɪd/|to choose what you will do|We must decide today.
+studyplans|to hope|verb|/həʊp/|to want something good to happen|I hope to visit Spain.
+studyplans|to plan|verb|/plæn/|to decide how you will do something|We need to plan our trip.
+feelings|a feeling|noun|/ˈfiːlɪŋ/|an emotion such as happiness or sadness|It is a wonderful feeling.
+feelings|a relationship|noun|/rɪˈleɪʃənʃɪp/|the way two people are connected to each other|They have a good relationship.
+feelings|a couple|noun|/ˈkʌpəl/|two people in a romantic relationship|They are a happy couple.
+feelings|a teenager|noun|/ˈtiːnˌeɪdʒə/|a person aged between thirteen and nineteen|My sister is a teenager.
+feelings|friendly|adjective|/ˈfrendli/|kind and pleasant towards other people|Our new teacher is friendly.
+feelings|kind|adjective|/kaɪnd/|caring about other people and helping them|That was very kind of you.
+feelings|polite|adjective|/pəˈlaɪt/|showing good manners and respect|The children were very polite.
+feelings|shy|adjective|/ʃaɪ/|nervous about meeting or talking to people|He is shy with new people.
+feelings|worried|adjective|/ˈwʌrid/|unhappy because you think something bad may happen|I am worried about the exam.
+feelings|angry|adjective|/ˈæŋɡri/|feeling strongly annoyed|She was angry about the noise.
+feelings|excited|adjective|/ɪkˈsaɪtɪd/|very happy about something that will happen|We are excited about our holiday.
+feelings|bored|adjective|/bɔːd/|uninterested because there is nothing enjoyable to do|I feel bored at home.
+feelings|surprised|adjective|/səˈpraɪzd/|feeling that something unexpected has happened|He was surprised by the gift.
+feelings|afraid|adjective|/əˈfreɪd/|feeling fear|I am afraid of spiders.
+feelings|lonely|adjective|/ˈləʊnli/|unhappy because you feel alone|She feels lonely in the new city.
+feelings|married|adjective|/ˈmærid/|having a husband or wife|They have been married for a year.
+feelings|to invite|verb|/ɪnˈvaɪt/|to ask someone to come to an event|Let's invite Anna to dinner.
+feelings|to agree|verb|/əˈɡriː/|to have the same opinion as someone|I agree with you.
+feelings|to laugh|verb|/lɑːf/|to make sounds because something is funny|His stories make us laugh.
+feelings|to cry|verb|/kraɪ/|to produce tears because of a strong feeling|The sad film made me cry.
+household|a fridge|noun|/frɪdʒ/|a machine that keeps food cold|Put the milk in the fridge.
+household|an oven|noun|/ˈʌvən/|a machine or enclosed space used for baking food|The bread is in the oven.
+household|a washing machine|noun|/ˈwɒʃɪŋ məˌʃiːn/|a machine that washes clothes|The washing machine is in the kitchen.
+household|a shower|noun|/ˈʃaʊə/|a device that sprays water for washing your body|There is a shower in the bathroom.
+household|a mirror|noun|/ˈmɪrə/|a surface in which you can see yourself|Look in the mirror.
+household|a drawer|noun|/drɔː/|a sliding part of furniture used to store things|The socks are in the drawer.
+household|a sink|noun|/sɪŋk/|a bowl with taps used for washing dishes|Put the plates in the sink.
+household|a carpet|noun|/ˈkɑːpɪt/|a thick covering for a floor|We need to clean the carpet.
+household|a blanket|noun|/ˈblæŋkɪt/|a warm covering used on a bed|Take a blanket if you are cold.
+household|a towel|noun|/ˈtaʊəl/|a piece of cloth used for drying yourself|Here is a clean towel.
+household|stairs|noun|/steəz/|steps that connect different floors of a building|Take the stairs to the first floor.
+household|a balcony|noun|/ˈbælkəni/|an outside area above ground level attached to a building|We have breakfast on the balcony.
+household|rubbish|noun|/ˈrʌbɪʃ/|things that you throw away|Please take the rubbish outside.
+household|a bin|noun|/bɪn/|a container for rubbish|Put the paper in the bin.
+household|to tidy|verb|/ˈtaɪdi/|to put things in their proper places|I need to tidy my room.
+household|to sweep|verb|/swiːp/|to clean a floor with a brush|Please sweep the kitchen floor.
+household|to move|verb|/muːv/|to start living in a different home|We plan to move next month.
+household|to rent|verb|/rent/|to pay to use a home that belongs to someone else|We rent a flat near work.
+household|to turn on|verb|/ˌtɜːn ˈɒn/|to start a machine or light working|Please turn on the lamp.
+household|to turn off|verb|/ˌtɜːn ˈɒf/|to stop a machine or light working|Remember to turn off the oven.
+technology|a message|noun|/ˈmesɪdʒ/|a short piece of information sent to someone|I sent you a message.
+technology|an email|noun|/ˈiːmeɪl/|a message sent electronically|I received an email from school.
+technology|a website|noun|/ˈwebsaɪt/|a set of pages on the internet|Visit our website for more information.
+technology|a password|noun|/ˈpɑːswɜːd/|a secret word or code used to access an account|Do not share your password.
+technology|an app|noun|/æp/|a program used on a phone or computer|This app helps me learn words.
+technology|a file|noun|/faɪl/|information stored together on a computer|Save the file before you leave.
+technology|a photo|noun|/ˈfəʊtəʊ/|a picture taken with a camera|Can you send me the photo?
+technology|a video|noun|/ˈvɪdiəʊ/|a recording of moving pictures|We watched a short video.
+technology|a charger|noun|/ˈtʃɑːdʒə/|a device that supplies power to a battery|I forgot my phone charger.
+technology|a battery|noun|/ˈbætəri/|a device that stores electrical power|The battery is almost empty.
+technology|the internet|noun|/ˈɪntənet/|the worldwide network connecting computers|I use the internet to study.
+technology|online|adjective|/ˌɒnˈlaɪn/|available or done using the internet|We have an online lesson today.
+technology|to send|verb|/send/|to make a message reach someone|Please send me your address.
+technology|to receive|verb|/rɪˈsiːv/|to get something that someone sends|Did you receive my message?
+technology|to download|verb|/ˌdaʊnˈləʊd/|to copy something from the internet to your device|You can download the file here.
+technology|to save|verb|/seɪv/|to store information on a computer|Remember to save your work.
+technology|to click|verb|/klɪk/|to press a mouse button or screen control|Please click the blue button.
+technology|to search|verb|/sɜːtʃ/|to look for information|You can search for words here.
+technology|to call|verb|/kɔːl/|to contact someone by phone|I will call you tonight.
+technology|to reply|verb|/rɪˈplaɪ/|to answer a message or question|Please reply to my email.
+experiences|a birthday|noun|/ˈbɜːθdeɪ/|the day each year when you were born|My birthday is in May.
+experiences|a wedding|noun|/ˈwedɪŋ/|a ceremony in which two people get married|We went to a wedding on Saturday.
+experiences|a party|noun|/ˈpɑːti/|a social event where people celebrate|There is a party at Anna's house.
+experiences|a festival|noun|/ˈfestɪvəl/|an organised event with music or other activities|The music festival starts tomorrow.
+experiences|a concert|noun|/ˈkɒnsət/|a performance of music|We have tickets for the concert.
+experiences|a present|noun|/ˈprezənt/|something you give to another person as a gift|I bought a present for my sister.
+experiences|a competition|noun|/ˌkɒmpəˈtɪʃən/|an event in which people try to win|She won a swimming competition.
+experiences|a prize|noun|/praɪz/|something given to the winner of a competition|The first prize is a bicycle.
+experiences|a story|noun|/ˈstɔːri/|a description of real or imagined events|Tell me a story about your trip.
+experiences|an experience|noun|/ɪkˈspɪəriəns/|something that happens to you and affects you|My first flight was an exciting experience.
+experiences|lucky|adjective|/ˈlʌki/|having good things happen by chance|We were lucky with the weather.
+experiences|famous|adjective|/ˈfeɪməs/|known by many people|A famous singer lives here.
+experiences|special|adjective|/ˈspeʃəl/|different from usual and important to someone|Today is a special day.
+experiences|to happen|verb|/ˈhæpən/|to take place|When did the accident happen?
+experiences|to celebrate|verb|/ˈselɪbreɪt/|to do something enjoyable for a special event|We celebrate her birthday in June.
+experiences|to win|verb|/wɪn/|to be the best in a competition|Our team wants to win the match.
+experiences|to lose|verb|/luːz/|to be defeated in a competition|I do not want to lose the game.
+experiences|to meet|verb|/miːt/|to see and speak to someone for the first time|I would like to meet your family.
+experiences|to visit|verb|/ˈvɪzɪt/|to go to a place or person for a short time|We visit our grandparents on Sundays.
+experiences|to enjoy|verb|/ɪnˈdʒɔɪ/|to get pleasure from something|I enjoy learning new things.
+outdoors|a river|noun|/ˈrɪvə/|a large natural flow of water|There is a river near our town.
+outdoors|a lake|noun|/leɪk/|a large area of water surrounded by land|We walked around the lake.
+outdoors|a mountain|noun|/ˈmaʊntɪn/|a very high area of land|We can see a mountain from here.
+outdoors|a hill|noun|/hɪl/|a raised area of land lower than a mountain|The house is on a hill.
+outdoors|a forest|noun|/ˈfɒrɪst/|a large area covered with trees|We went for a walk in the forest.
+outdoors|an island|noun|/ˈaɪlənd/|land surrounded by water|They live on a small island.
+outdoors|a field|noun|/fiːld/|an area of land used for crops or animals|There are cows in the field.
+outdoors|a path|noun|/pɑːθ/|a narrow route for walking|Follow the path to the beach.
+outdoors|a tree|noun|/triː/|a tall plant with a wooden trunk and branches|There is a tree outside my window.
+outdoors|a leaf|noun|/liːf/|a flat part of a plant that is usually green|A leaf fell from the tree.
+outdoors|a flower|noun|/ˈflaʊə/|the colourful part of a plant|This flower smells nice.
+outdoors|grass|noun|/ɡrɑːs/|small green plants covering the ground|The grass is wet today.
+outdoors|air|noun|/eə/|the mixture of gases that we breathe|Let's go outside for some fresh air.
+outdoors|a stone|noun|/stəʊn/|a small piece of rock|There is a stone in my shoe.
+outdoors|a storm|noun|/stɔːm/|very bad weather with strong wind and rain|A storm is coming tonight.
+outdoors|a camp|noun|/kæmp/|a place where people stay in tents|Our camp is beside the lake.
+outdoors|a tent|noun|/tent/|a shelter made of cloth used when camping|Two people can sleep in this tent.
+outdoors|wild|adjective|/waɪld/|living freely in nature|We saw a wild rabbit.
+outdoors|to grow|verb|/ɡrəʊ/|to become bigger over time|These plants grow quickly.
+outdoors|to climb|verb|/klaɪm/|to go up something using your feet and often hands|We want to climb the hill.

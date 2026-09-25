@@ -1,4 +1,8 @@
 import { SenseChoice } from '@/entities/ai-enrichment/SenseChoice';
+import { CatalogLookup } from '@/features/catalog/CatalogLookup';
+import { useCatalogDraft } from '@/features/catalog/useCatalogDraft';
+import type { CatalogWord } from '@/features/catalog/api';
+import { getCatalogLookupCopy } from '@/shared/i18n/catalog-lookup';
 import { getAiChoices } from '@/shared/i18n/ai-choices';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
@@ -11,7 +15,7 @@ import { AiEnrichmentError, enrichWord, type WordEnrichmentSuggestion } from '@/
 import { PartOfSpeechChoice } from '@/entities/ai-enrichment/PartOfSpeechChoice';
 import { findLearningWordDuplicates, type DictionaryOccurrence } from '@/entities/dictionary/api';
 import { getPairColorStyles } from '@/entities/language-pair/colors';
-import { areLanguageDetailsEqual, createWordEntryWithInput, type LanguageDetail, type WordEntry } from '@/entities/word-entry/api';
+import { areLanguageDetailsEqual, type LanguageDetail, type WordEntry } from '@/entities/word-entry/api';
 import { OptionalWordFields } from '@/features/word-entry/form/OptionalWordFields';
 import { vocabularySemantics } from '@/shared/i18n/vocabulary-semantics';
 import { WordFieldPreferencesPanel } from '@/shared/preferences/WordFieldPreferencesPanel';
@@ -48,6 +52,7 @@ export function CreateWordEntryForm({
   onCancel,
 }: CreateWordEntryFormProps) {
   const { language: appLanguage, t } = useAppLanguage();
+  const catalog = useCatalogDraft();
   const { preferences } = useWordFieldPreferences('form');
   const semanticCopy = vocabularySemantics[appLanguage];
   const [sourceText, setSourceText] = useState('');
@@ -71,6 +76,22 @@ export function CreateWordEntryForm({
 
   const isBusy = isCreating || isEnriching;
   const isEnglishSource = isEnglishPronunciationLanguage(sourceLanguageCode, sourceLanguageAiName);
+
+  function applyCatalog(word: CatalogWord) {
+    catalog.select(word.id);
+    setSourceText(word.source_text);
+    setTargetText(word.target_text);
+    setMeaning(word.meaning);
+    setPartOfSpeech(word.part_of_speech);
+    setTranscription(word.transcription ?? '');
+    if (word.pronunciation_locale === 'en-GB' || word.pronunciation_locale === 'en-US') setPronunciationLocale(word.pronunciation_locale);
+    setExampleText(word.example_text);
+    setExampleTranslation(word.example_translation);
+    setLanguageDetails([]);
+    setAiSuggestion(null);
+    setAiError(null);
+    setDuplicates([]);
+  }
 
   function applySuggestion(suggestion: WordEnrichmentSuggestion, overwrite: boolean) {
     if (suggestion.availableParts.length > 1 || suggestion.senses.length > 1) return;
@@ -155,6 +176,7 @@ export function CreateWordEntryForm({
   }
 
   function resetForm() {
+    catalog.select(null);
     setSourceText('');
     setTargetText('');
     setMeaning('');
@@ -191,7 +213,7 @@ export function CreateWordEntryForm({
         }
       }
 
-      const wordEntry = await createWordEntryWithInput(topicId, {
+      const wordEntry = await catalog.save(topicId, {
         sourceText,
         targetText,
         meaning,
@@ -253,6 +275,9 @@ export function CreateWordEntryForm({
           />
         )}
 
+        <CatalogLookup pairId={pairId} query={sourceText} disabled={isBusy} onChoose={applyCatalog} />
+        {catalog.entryId && <p role="status" className="rounded-xl bg-brand/5 p-3 text-sm">{getCatalogLookupCopy(appLanguage).applied}</p>}
+
         <div className="rounded-xl border border-brand/20 bg-brand/5 p-3.5 sm:p-4">
           <Button
             type="button"
@@ -302,15 +327,15 @@ export function CreateWordEntryForm({
           </section>
         )}
 
-        {preferences.meaning && <div className="space-y-2">
+        <div className="space-y-2">
           <Label htmlFor="target-word">{targetLanguageName}</Label>
           <Input id="target-word" value={targetText} onChange={(event) => setTargetText(event.target.value)} placeholder={t.placeholders.targetWord} disabled={isBusy} />
-        </div>}
+        </div>
 
-        <div className="space-y-2">
+        {preferences.meaning && <div className="space-y-2">
           <Label htmlFor="word-meaning">{t.words.meaning}<span className="ml-1 text-muted-foreground">({t.common.optional})</span></Label>
           <Input id="word-meaning" value={meaning} onChange={(event) => setMeaning(event.target.value)} placeholder={t.placeholders.meaning} disabled={isBusy} />
-        </div>
+        </div>}
 
         <OptionalWordFields
           idPrefix="word-create"

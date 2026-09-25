@@ -1,0 +1,60 @@
+hallo|Hallo, ich heiße Anna.
+auf Wiedersehen|Auf Wiedersehen, bis morgen!
+bitte|Ein Glas Wasser, bitte.
+danke|Danke für deine Hilfe.
+ja|Ja, ich bin bereit.
+nein|Nein, ich bin nicht müde.
+Name|Sie heißt Anna.
+Freund|Mein Freund wohnt in meiner Nähe.
+Familie|Meine Familie wohnt in einer kleinen Stadt.
+Mutter|Meine Mutter arbeitet in einem Geschäft.
+Vater|Mein Vater ist zu Hause.
+Kind|Das Kind spielt im Garten.
+Lehrer|Unser Lehrer spricht Englisch.
+Student|Ich bin Student.
+sein|Ich möchte Lehrer sein.
+haben|Ich habe ein Fahrrad.
+gehen|Ich gehe jeden Tag zur Schule.
+helfen|Kannst du mir bitte helfen?
+sprechen|Wir sprechen in der Schule Englisch.
+lernen|Ich möchte Englisch lernen.
+Apfel|Ich esse jeden Morgen einen Apfel.
+Banane|In meiner Tasche ist eine Banane.
+Orange|Möchtest du eine Orange?
+Ei|Ich esse ein Ei zum Frühstück.
+Kartoffel|Gib eine Kartoffel in die Suppe.
+Tomate|Schneide die Tomate in kleine Stücke.
+Sandwich|Ich nehme ein Sandwich mit zur Arbeit.
+Wasser|Trink bitte etwas Wasser.
+Milch|Im Kühlschrank ist Milch.
+Brot|Wir brauchen Brot.
+Reis|Wir essen Reis mit Gemüse.
+Käse|Ich mag Käse auf meinem Brot.
+Tee|Möchtest du etwas Tee?
+Kaffee|Ich trinke morgens Kaffee.
+Fleisch|Er isst kein Fleisch.
+Saft|Die Kinder trinken Apfelsaft.
+Butter|Streich etwas Butter auf das Brot.
+Zucker|Ich gebe keinen Zucker in meinen Tee.
+Salz|Diese Suppe braucht etwas Salz.
+Essen|Das Essen ist fertig.
+Haus|Sie wohnen in einem kleinen Haus.
+Wohnung|Unsere Wohnung hat zwei Schlafzimmer.
+Zimmer|Dieses Zimmer ist sehr warm.
+Küche|Mein Vater ist in der Küche.
+Badezimmer|Das Badezimmer ist oben.
+Schlafzimmer|Mein Schlafzimmer hat ein großes Fenster.
+Tür|Mach bitte die Tür zu.
+Fenster|Mach bitte das Fenster auf.
+Wand|An der Wand hängt ein Bild.
+Fußboden|Meine Tasche liegt auf dem Fußboden.
+Tisch|Die Teller stehen auf dem Tisch.
+Stuhl|Setz dich auf diesen Stuhl.
+Bett|Die Katze liegt auf dem Bett.
+Sofa|Nach dem Abendessen sitzen wir auf dem Sofa.
+Lampe|Die Lampe steht neben meinem Bett.
+Schlüssel|Ich kann meinen Schlüssel nicht finden.
+Garten|Im Garten wachsen Blumen.
+Dach|Das Dach des Hauses ist rot.
+Regalbrett|Die Bücher stehen auf dem Regalbrett.
+Schrank|Die Tassen sind im Schrank.

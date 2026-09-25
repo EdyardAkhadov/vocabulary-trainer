@@ -1,0 +1,422 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
+import { useAppLanguage } from '@/app/providers/LanguageProvider';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { getLanguagePairs, type LanguagePair } from '@/entities/language-pair/api';
+import { getLanguages, type Language } from '@/entities/language/api';
+import { getPairLanguageName } from '@/entities/language-pair/display';
+import { getTestCollection } from '@/features/pair-tests/api';
+import { buildQuestions, type TestQuestion } from '@/features/difficult-words/questions';
+import { selectSession } from '@/features/quick-session/model';
+import { startRewardTest, answerRewardTest } from '@/entities/rewards/api';
+import { recordStudyResult } from '@/entities/study-progress/api';
+import { recordSrsReview } from '@/entities/srs/api';
+import { getQuickCopy } from '@/shared/i18n/quick-session';
+import { getWrittenCopy } from '@/shared/i18n/written-tests';
+import { getRewardsCopy } from '@/shared/i18n/rewards';
+type Answer = { question: TestQuestion; answer: string; correct: boolean };
+export function QuickSessionPage() {
+  const { language, t } = useAppLanguage(),
+    copy = getQuickCopy(language),
+    writtenCopy = getWrittenCopy(language);
+  const [pairs, setPairs] = useState<LanguagePair[] | null>(null),
+    [languages, setLanguages] = useState<Language[]>([]),
+    [chosen, setChosen] = useState(''),
+    [size, setSize] = useState(10),
+    [format, setFormat] = useState<'choice' | 'written'>('choice');
+  const [questions, setQuestions] = useState<TestQuestion[] | null>(null),
+    [topics, setTopics] = useState<Record<string, string>>({}),
+    [session, setSession] = useState(''),
+    [index, setIndex] = useState(0),
+    [answers, setAnswers] = useState<Answer[]>([]),
+    [typed, setTyped] = useState(''),
+    [earned, setEarned] = useState(0),
+    [resolved, setResolved] = useState<number | null>(null),
+    [finished, setFinished] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(false),
+    [progressFailed, setProgressFailed] = useState(false),
+    [empty, setEmpty] = useState(false),
+    [revision, setRevision] = useState(0);
+  const initialHard = useRef(new Set<string>()),
+    lock = useRef(false),
+    input = useRef<HTMLInputElement>(null);
+  const pair = chosen || pairs?.[0]?.id || '';
+  useEffect(() => {
+    let live = true;
+    Promise.all([getLanguagePairs(), getLanguages()])
+      .then(([p, l]) => {
+        if (live) {
+          setPairs(p);
+          setLanguages(l);
+          setError(false);
+        }
+      })
+      .catch(() => {
+        if (live) setError(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [revision]);
+  async function start() {
+    if (lock.current || !pair) return;
+    lock.current = true;
+    setBusy(true);
+    setError(false);
+    setEmpty(false);
+    try {
+      const data = await getTestCollection(pair),
+        selected = selectSession(data.words, data.priorities, data.difficult, size);
+      if (!selected.length) {
+        setEmpty(true);
+        return;
+      }
+      // Small dictionaries still support a session by falling back to written answers.
+      const actualFormat =
+        format === 'written' || new Set(data.words.map((w) => w.target_text)).size < 4
+          ? 'written'
+          : 'choice';
+      const generated = buildQuestions(
+        selected,
+        'source-to-target',
+        data.words,
+        actualFormat === 'written',
+      );
+      const order = new Map(selected.map((word, index) => [word.id, index]));
+      generated.sort((a, b) => order.get(a.wordEntry.id)! - order.get(b.wordEntry.id)!);
+      if (!generated.length) {
+        setEmpty(true);
+        return;
+      }
+      const id = await startRewardTest(
+        generated.map((q) => q.wordEntry.id),
+        'source-to-target',
+        actualFormat,
+      );
+      initialHard.current = new Set(
+        selected.filter((w) => data.difficult.has(w.id)).map((w) => w.id),
+      );
+      setFormat(actualFormat);
+      setSession(id);
+      setQuestions(generated);
+      setTopics(data.topics);
+      setIndex(0);
+      setAnswers([]);
+      setTyped('');
+      setEarned(0);
+      setResolved(null);
+      setFinished(false);
+      setProgressFailed(false);
+    } catch {
+      setError(true);
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  async function answer(value: string) {
+    if (lock.current || !questions || answers[index] || !value.trim()) return;
+    lock.current = true;
+    setBusy(true);
+    setError(false);
+    try {
+      const question = questions[index],
+        result = await answerRewardTest(session, question.wordEntry.id, value);
+      input.current?.blur();
+      setAnswers((old) => [...old, { question, answer: value, correct: result.correct }]);
+      setEarned((old) => old + result.earned);
+      const saved = await Promise.allSettled([
+        recordStudyResult(question.wordEntry.id, result.correct),
+        recordSrsReview(question.wordEntry.id, 'recognition', result.correct ? 'good' : 'again'),
+      ]);
+      if (saved.some((r) => r.status === 'rejected')) setProgressFailed(true);
+    } catch {
+      setError(true);
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  async function next() {
+    if (lock.current || !questions) return;
+    if (index < questions.length - 1) {
+      setIndex((n) => n + 1);
+      setTyped('');
+      return;
+    }
+    lock.current = true;
+    setBusy(true);
+    setError(false);
+    try {
+      const data = await getTestCollection(pair);
+      setResolved([...initialHard.current].filter((id) => !data.difficult.has(id)).length);
+    } catch {
+      setError(true);
+    } finally {
+      setFinished(true);
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  const question = questions?.[index],
+    current = answers[index];
+  return (
+    <main
+      dir={language === 'ar' ? 'rtl' : undefined}
+      className="min-h-0 flex-1 overflow-y-auto bg-background"
+    >
+      <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-4 sm:py-8">
+        <Link to="/app" className="inline-flex min-h-10 items-center text-sm text-brand">
+          ← {t.common.back}
+        </Link>
+        <h1 className="text-xl font-bold">{copy.title}</h1>
+        {(error || progressFailed) && (
+          <div role="alert" className="rounded-xl border border-destructive/30 p-3 text-sm">
+            {progressFailed ? t.errors.saveProgress : t.errors.loadData}
+            {!questions && (
+              <Button variant="ghost" onClick={() => setRevision((n) => n + 1)}>
+                {t.test.tryAgain}
+              </Button>
+            )}
+          </div>
+        )}
+        {!questions ? (
+          <section className="space-y-4 rounded-3xl border border-brand/15 bg-card p-4">
+            <p className="text-sm text-muted-foreground">{copy.hint}</p>
+            {!pairs && !error && <p>{t.common.loading}</p>}
+            {pairs && pairs.length === 0 && (
+              <Link to="/app/library" className="text-brand">
+                {t.languagePairs.pageTitle} →
+              </Link>
+            )}
+            {pairs && pairs.length > 0 && (
+              <>
+                <Select
+                  value={pair}
+                  disabled={busy}
+                  items={pairs.map((p) => ({
+                    value: p.id,
+                    label: `${getPairLanguageName(p, 'source', languages, language, t.common.unknown)} → ${getPairLanguageName(p, 'target', languages, language, t.common.unknown)} · ${p.name}`,
+                  }))}
+                  onValueChange={(value) => {
+                    if (value) {
+                      setChosen(value);
+                      setEmpty(false);
+                    }
+                  }}
+                >
+                  <SelectTrigger aria-label={t.languagePairs.pageTitle} className="min-h-12 w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {pairs.map((p) => (
+                      <SelectItem key={p.id} value={p.id}>
+                        {getPairLanguageName(p, 'source', languages, language, t.common.unknown)} →{' '}
+                        {getPairLanguageName(p, 'target', languages, language, t.common.unknown)} ·{' '}
+                        {p.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <fieldset>
+                  <legend className="mb-2 text-sm font-semibold">{copy.size}</legend>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[5, 10, 20].map((n) => (
+                      <Button
+                        key={n}
+                        variant="choice"
+                        disabled={busy}
+                        aria-pressed={size === n}
+                        onClick={() => setSize(n)}
+                      >
+                        {n}
+                      </Button>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    variant="choice"
+                    disabled={busy}
+                    aria-pressed={format === 'choice'}
+                    onClick={() => setFormat('choice')}
+                    className="whitespace-normal"
+                  >
+                    {writtenCopy.choice}
+                  </Button>
+                  <Button
+                    variant="choice"
+                    disabled={busy}
+                    aria-pressed={format === 'written'}
+                    onClick={() => setFormat('written')}
+                    className="whitespace-normal"
+                  >
+                    {writtenCopy.written}
+                  </Button>
+                </div>
+                {empty && (
+                  <p role="status" className="text-sm">
+                    {copy.empty}
+                  </p>
+                )}
+                <Button className="min-h-12 w-full" disabled={busy} onClick={() => void start()}>
+                  {busy ? t.common.loading : t.test.start}
+                </Button>
+              </>
+            )}
+          </section>
+        ) : finished ? (
+          <section className="space-y-4 rounded-3xl border border-brand/15 bg-card p-5">
+            <h2 className="text-xl font-bold">{t.test.complete}</h2>
+            <p className="text-3xl font-bold">
+              {answers.filter((a) => a.correct).length} / {answers.length}
+            </p>
+            <p>{t.test.correctCount}</p>
+            <p>
+              {t.progress.wordsStudied}: {answers.length}
+            </p>
+            <p>
+              {copy.resolved}: {resolved ?? '—'}
+            </p>
+            {earned > 0 && (
+              <p className="font-semibold text-emerald-700">
+                +{earned} {getRewardsCopy(language).points}
+              </p>
+            )}
+            {answers.some((a) => !a.correct) && (
+              <div>
+                <h3 className="mb-2 font-semibold">{copy.later}</h3>
+                <ul className="space-y-2">
+                  {answers
+                    .filter((a) => !a.correct)
+                    .map((a) => (
+                      <li
+                        key={a.question.wordEntry.id}
+                        className="rounded-xl bg-brand/5 p-3 text-sm"
+                      >
+                        <Link
+                          to={`/app/word/${a.question.wordEntry.id}`}
+                          className="font-semibold text-brand"
+                        >
+                          {a.question.wordEntry.source_text}
+                        </Link>
+                        <p>
+                          {t.test.yourAnswer}: {a.answer}
+                        </p>
+                        <p>
+                          {t.test.correctAnswer}: {a.question.correctAnswer}
+                        </p>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
+            <Link to="/app/practice" className="inline-flex min-h-11 items-center text-brand">
+              {t.study.takeTest} →
+            </Link>
+            <Button
+              className="w-full"
+              variant="outline"
+              onClick={() => {
+                setQuestions(null);
+                setFinished(false);
+                setError(false);
+                setProgressFailed(false);
+              }}
+            >
+              {t.test.tryAgain}
+            </Button>
+          </section>
+        ) : (
+          question && (
+            <section className="space-y-3 rounded-3xl border border-brand/15 bg-card p-4 sm:p-6">
+              <p className="text-xs text-muted-foreground">
+                {t.test.question} {index + 1}/{questions.length} ·{' '}
+                {topics[question.wordEntry.topic_id]}
+              </p>
+              <h2 className="break-words text-center text-2xl font-bold">{question.question}</h2>
+              {question.wordEntry.meaning && (
+                <p className="text-center text-xs text-muted-foreground">
+                  {question.wordEntry.meaning}
+                </p>
+              )}
+              {format === 'written' ? (
+                <form
+                  className="space-y-2"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void answer(typed);
+                  }}
+                >
+                  <Input
+                    ref={input}
+                    aria-label={writtenCopy.prompt}
+                    placeholder={writtenCopy.prompt}
+                    value={typed}
+                    onChange={(e) => setTyped(e.target.value)}
+                    disabled={busy || !!current}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    maxLength={2000}
+                    enterKeyHint="done"
+                    className="min-h-12 text-base"
+                  />
+                  <Button className="min-h-11 w-full" disabled={busy || !!current || !typed.trim()}>
+                    {writtenCopy.check}
+                  </Button>
+                  <p className="text-xs text-muted-foreground">{writtenCopy.hint}</p>
+                </form>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  {question.options.map((option) => (
+                    <Button
+                      key={option}
+                      variant="outline"
+                      disabled={busy || !!current}
+                      onClick={() => void answer(option)}
+                      className={`min-h-14 h-auto whitespace-normal break-words px-2 py-3 ${current && option === question.correctAnswer ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700' : current && !current.correct && option === current.answer ? 'border-destructive bg-destructive/10 text-destructive' : ''}`}
+                    >
+                      {option}
+                    </Button>
+                  ))}
+                </div>
+              )}
+              {current && (
+                <div className="border-t pt-3">
+                  <p
+                    className={`font-semibold ${current.correct ? 'text-emerald-700' : 'text-destructive'}`}
+                  >
+                    {current.correct ? t.test.correct : t.test.wrong}
+                  </p>
+                  {!current.correct && (
+                    <p className="mt-1 break-words text-sm">
+                      {t.test.correctAnswer}: {question.correctAnswer}
+                    </p>
+                  )}
+                  <Button
+                    disabled={busy}
+                    className="mt-3 min-h-11 w-full"
+                    onClick={() => void next()}
+                  >
+                    {index === questions.length - 1 ? t.test.seeResults : t.test.nextQuestion}
+                  </Button>
+                </div>
+              )}
+            </section>
+          )
+        )}
+      </div>
+    </main>
+  );
+}

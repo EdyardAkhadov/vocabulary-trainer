@@ -1,0 +1,12 @@
+people|Schwester|Bruder|Großmutter|Großvater|Tochter|Sohn|Ehemann|Ehefrau|Eltern|Baby|Mann|Frau|Junge|Mädchen|Person|Nachbar|Arzt|Pflegekraft|Fahrer|Kellner
+body|Kopf|Gesicht|Auge|Ohr|Nase|Mund|Zahn|Haare|Hand|Arm|Bein|Fuß|Rücken|Magen|Finger|Hals|Schulter|Knie|Herz|Körper
+clothes|Hemd|T-Shirt|Hose|Jeans|Kleid|Rock|Mantel|Jacke|Pullover|Schuhe|Socken|Hut|Kappe|Schal|Handschuhe|Stiefel|Shorts|Anzug|Gürtel|Tasche
+animals|Hund|Katze|Vogel|Fisch|Pferd|Kuh|Schwein|Schaf|Ziege|Huhn|Ente|Kaninchen|Maus|Elefant|Tiger|Löwe|Bär|Affe|Haustier|Tier
+town|Schule|Krankenhaus|Geschäft|Supermarkt|Bank|Park|Straße|Straße|Bahnhof|Flughafen|Hotel|Restaurant|Café|Bibliothek|Kino|Museum|Postamt|Brücke|Bushaltestelle|Markt
+travel|Auto|Bus|Zug|Fahrrad|Taxi|Flugzeug|Boot|Fahrkarte|Reisepass|Koffer|Landkarte|Reise|Urlaub|Strand|Meer|Land|Stadt|Dorf|Adresse|Besucher
+time|Tag|Woche|Monat|Jahr|Morgen|Nachmittag|Abend|Nacht|heute|morgen|gestern|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Stunde|Minute
+weather|Sonne|Regen|Schnee|Wind|Wolke|Himmel|Wetter|Frühling|Sommer|Herbst|Winter|heiß|kalt|warm|kühl|sonnig|regnerisch|windig|nass|trocken
+descriptions|groß|klein|lang|kurz|alt|neu|jung|gut|schlecht|glücklich|traurig|müde|hungrig|durstig|einfach|schwierig|schön|sauber|schmutzig|wichtig
+actions1|essen|trinken|lesen|schreiben|zuhören|anschauen|sehen|hören|schauen|gehen|rennen|schwimmen|schlafen|aufwachen|aufstehen|sitzen|stehen|öffnen|schließen|arbeiten
+actions2|wohnen|mögen|lieben|wollen|brauchen|kaufen|bezahlen|kochen|waschen|putzen|spielen|lernen|unterrichten|verstehen|wissen|sich erinnern|vergessen|anfangen|beenden|warten
+study|Buch|Notizbuch|Kugelschreiber|Bleistift|Papier|Tasche|Telefon|Computer|Bildschirm|Tastatur|Schreibtisch|Unterrichtsstunde|Frage|Antwort|Wort|Satz|Sprache|Zahl|Bild|Hausaufgaben

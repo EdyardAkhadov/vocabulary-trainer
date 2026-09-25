@@ -5,7 +5,7 @@ import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { rememberLastTopic } from '@/shared/preferences/last-topic';
 import { getLanguagePair, type LanguagePair } from '@/entities/language-pair/api';
-import { getPairColorStyles } from '@/entities/language-pair/colors';
+import { getPairColorStyles, getTopicColorKey } from '@/entities/language-pair/colors';
 import { getLanguages, type Language } from '@/entities/language/api';
 import { getLearnedWordIds, setWordLearned } from '@/entities/study-progress/api';
 import { getTopic, type Topic } from '@/entities/topic/api';
@@ -99,7 +99,10 @@ export function TopicPage() {
     return (
       <main className="bg-background py-6 sm:py-8">
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-          <Link to={`/app/pair/${pairId}`} className="text-sm text-muted-foreground hover:text-foreground">
+          <Link
+            to={`/app/pair/${pairId}`}
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
             ← {t.common.back}
           </Link>
           <p className="mt-6 text-destructive">{error}</p>
@@ -123,19 +126,23 @@ export function TopicPage() {
     (language) => language.id === languagePair.target_language_id,
   );
 
-  const sourceLanguageName = languagePair.source_language_custom?.trim()
-    || (sourceLanguage
+  const sourceLanguageName =
+    languagePair.source_language_custom?.trim() ||
+    (sourceLanguage
       ? getLanguageName(sourceLanguage.code, appLanguage, sourceLanguage.name)
       : t.common.unknown);
-  const targetLanguageName = languagePair.target_language_custom?.trim()
-    || (targetLanguage
+  const targetLanguageName =
+    languagePair.target_language_custom?.trim() ||
+    (targetLanguage
       ? getLanguageName(targetLanguage.code, appLanguage, targetLanguage.name)
       : t.common.unknown);
 
-  const sourceLanguageAiName = languagePair.source_language_custom?.trim() || sourceLanguage?.name || sourceLanguageName;
-  const targetLanguageAiName = languagePair.target_language_custom?.trim() || targetLanguage?.name || targetLanguageName;
+  const sourceLanguageAiName =
+    languagePair.source_language_custom?.trim() || sourceLanguage?.name || sourceLanguageName;
+  const targetLanguageAiName =
+    languagePair.target_language_custom?.trim() || targetLanguage?.name || targetLanguageName;
 
-  const pairColor = getPairColorStyles(languagePair);
+  const pairColor = getPairColorStyles(getTopicColorKey(topic, languagePair.color_key));
 
   const totalWords = wordEntries.length;
   const learnedCount = wordEntries.filter((word) => learnedWordIds.has(word.id)).length;
@@ -219,12 +226,22 @@ export function TopicPage() {
   return (
     <main className={cn('flex-1 py-6 sm:py-8', pairColor.pageBackground)}>
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <Link to={`/app/pair/${pairId}`} className="hidden text-sm font-medium text-foreground/70 hover:text-foreground sm:inline-flex">
-          ← {t.common.back}: <span className={pairColor.text}>{languagePair.name}</span>
+        <Link
+          to={`/app/pair/${pairId}`}
+          className="inline-flex min-h-11 items-center text-sm font-medium text-brand hover:text-brand/80"
+        >
+          ← {t.common.back}
         </Link>
 
-        <div className="mt-6">
-          <h1 className={cn('wrap-break-word text-3xl font-bold tracking-tight sm:text-4xl', pairColor.text)}>{topic.name}</h1>
+        <div className="mt-3 sm:mt-6">
+          <h1
+            className={cn(
+              'wrap-break-word text-3xl font-bold tracking-tight sm:text-4xl',
+              pairColor.text,
+            )}
+          >
+            {topic.name}
+          </h1>
           <p className="mt-2 text-muted-foreground">
             {sourceLanguageName} {' → '} {targetLanguageName}
           </p>
@@ -240,7 +257,8 @@ export function TopicPage() {
             </div>
 
             <p className="text-sm text-muted-foreground">
-              {t.cards.remaining}: <span className="font-semibold text-foreground">{remainingCount}</span>
+              {t.cards.remaining}:{' '}
+              <span className="font-semibold text-foreground">{remainingCount}</span>
             </p>
           </div>
 
@@ -313,11 +331,15 @@ export function TopicPage() {
             sourceLanguageName={sourceLanguageName}
             sourceLanguageCode={sourceLanguage?.code ?? null}
             targetLanguageName={targetLanguageName}
-            pairColorKey={languagePair.color_key}
-            onAdd={!isCreateFormOpen ? () => {
-              setEditingWordEntry(null);
-              setIsCreateFormOpen(true);
-            } : undefined}
+            pairColorKey={getTopicColorKey(topic, languagePair.color_key)}
+            onAdd={
+              !isCreateFormOpen
+                ? () => {
+                    setEditingWordEntry(null);
+                    setIsCreateFormOpen(true);
+                  }
+                : undefined
+            }
             onEdit={(wordEntry) => {
               setIsCreateFormOpen(false);
               setEditingWordEntry(wordEntry);

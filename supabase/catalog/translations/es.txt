@@ -1,0 +1,60 @@
+hola|Hola, me llamo Anna.
+adiós|¡Adiós, hasta mañana!
+por favor|Un vaso de agua, por favor.
+gracias|Gracias por tu ayuda.
+sí|Sí, estoy listo.
+no|No, no estoy cansado.
+nombre|Se llama Anna.
+amigo|Mi amigo vive cerca de mí.
+familia|Mi familia vive en una ciudad pequeña.
+madre|Mi madre trabaja en una tienda.
+padre|Mi padre está en casa.
+niño|El niño está jugando en el jardín.
+profesor|Nuestro profesor habla inglés.
+estudiante|Soy estudiante.
+ser / estar|Quiero ser profesor.
+tener|Tengo una bicicleta.
+ir|Voy a la escuela todos los días.
+ayudar|¿Puedes ayudarme, por favor?
+hablar|Hablamos inglés en la escuela.
+aprender|Quiero aprender inglés.
+manzana|Como una manzana cada mañana.
+plátano|Hay un plátano en mi bolso.
+naranja|¿Quieres una naranja?
+huevo|Desayuno un huevo.
+patata|Pon una patata en la sopa.
+tomate|Corta el tomate en trozos pequeños.
+sándwich|Llevo un sándwich al trabajo.
+agua|Bebe un poco de agua, por favor.
+leche|Hay leche en la nevera.
+pan|Necesitamos pan.
+arroz|Comemos arroz con verduras.
+queso|Me gusta el queso sobre el pan.
+té|¿Quieres un poco de té?
+café|Tomo café por la mañana.
+carne|Él no come carne.
+zumo|Los niños beben zumo de manzana.
+mantequilla|Unta un poco de mantequilla en el pan.
+azúcar|No pongo azúcar en el té.
+sal|A esta sopa le falta un poco de sal.
+comida|La comida está lista.
+casa|Viven en una casa pequeña.
+piso|Nuestro piso tiene dos dormitorios.
+habitación|Esta habitación está muy caliente.
+cocina|Mi padre está en la cocina.
+baño|El baño está arriba.
+dormitorio|Mi dormitorio tiene una ventana grande.
+puerta|Cierra la puerta, por favor.
+ventana|Abre la ventana, por favor.
+pared|Hay un cuadro en la pared.
+suelo|Mi bolso está en el suelo.
+mesa|Los platos están en la mesa.
+silla|Siéntate en esta silla.
+cama|El gato está en la cama.
+sofá|Nos sentamos en el sofá después de cenar.
+lámpara|La lámpara está al lado de mi cama.
+llave|No encuentro mi llave.
+jardín|Hay flores en el jardín.
+tejado|El tejado de la casa es rojo.
+estante|Los libros están en el estante.
+armario|Las tazas están en el armario.

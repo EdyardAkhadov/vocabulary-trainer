@@ -1,0 +1,12 @@
+people|deirfiúr|deartháir|seanmháthair|seanathair|iníon|mac|fear céile|bean chéile|tuismitheoirí|leanbh|fear|bean|buachaill|cailín|duine|comharsa|dochtúir|altra|tiománaí|freastalaí
+body|ceann|aghaidh|súil|cluas|srón|béal|fiacail|gruaig|lámh|géag|cos|cos|droim|goile|méar|muineál|gualainn|glúin|croí|corp
+clothes|léine|t-léine|bríste|bríste géine|gúna|sciorta|cóta|seaicéad|geansaí|bróga|stocaí|hata|caipín|scairf|lámhainní|buataisí|bríste gearr|culaith|crios|póca
+animals|madra|cat|éan|iasc|capall|bó|muc|caora|gabhar|cearc|lacha|coinín|luch|eilifint|tíogar|leon|béar|moncaí|peata|ainmhí
+town|scoil|ospidéal|siopa|ollmhargadh|banc|páirc|sráid|bóthar|stáisiún traenach|aerfort|óstán|bialann|caifé|leabharlann|pictiúrlann|músaem|oifig an phoist|droichead|stad bus|margadh
+travel|carr|bus|traein|rothar|tacsaí|eitleán|bád|ticéad|pas|mála taistil|léarscáil|turas|saoire|trá|farraige|tír|cathair|sráidbhaile|seoladh|cuairteoir
+time|lá|seachtain|mí|bliain|maidin|tráthnóna|tráthnóna|oíche|inniu|amárach|inné|Luan|Máirt|Céadaoin|Déardaoin|Aoine|Satharn|Domhnach|uair an chloig|nóiméad
+weather|grian|báisteach|sneachta|gaoth|scamall|spéir|aimsir|earrach|samhradh|fómhar|geimhreadh|te|fuar|measartha te|fionnuar|grianmhar|báistiúil|gaofar|fliuch|tirim
+descriptions|mór|beag|fada|gearr|sean|nua|óg|maith|dona|sona|brónach|tuirseach|ocrach|tartmhar|éasca|deacair|álainn|glan|salach|tábhachtach
+actions1|ithe|ól|léamh|scríobh|éisteacht|féachaint ar|feiceáil|cloisteáil|breathnú ar|siúl|rith|snámh|codladh|dúiseacht|éirí as an leaba|suí|seasamh|oscailt|dúnadh|obair a dhéanamh
+actions2|cónaí a dhéanamh|taitin le|grá a thabhairt do|a bheith ag iarraidh|gá a bheith agat le|ceannach|íoc|cócaireacht|ní|glanadh|imirt|staidéar a dhéanamh|múineadh|tuiscint|a bheith ar eolas agat|cuimhneamh ar|dearmad a dhéanamh|tosú|críochnú|fanacht
+study|leabhar|leabhar nótaí|peann|peann luaidhe|páipéar|mála|fón|ríomhaire|scáileán|méarchlár|deasc|ceacht|ceist|freagra|focal|abairt|teanga|uimhir|pictiúr|obair bhaile

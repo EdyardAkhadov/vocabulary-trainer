@@ -1,0 +1,12 @@
+people|sœur|frère|grand-mère|grand-père|fille|fils|mari|épouse|parents|bébé|homme|femme|garçon|fille|personne|voisin|médecin|infirmier|conducteur|serveur
+body|tête|visage|œil|oreille|nez|bouche|dent|cheveux|main|bras|jambe|pied|dos|estomac|doigt|cou|épaule|genou|cœur|corps
+clothes|chemise|tee-shirt|pantalon|jean|robe|jupe|manteau|veste|pull|chaussures|chaussettes|chapeau|casquette|écharpe|gants|bottes|short|costume|ceinture|poche
+animals|chien|chat|oiseau|poisson|cheval|vache|cochon|mouton|chèvre|poule|canard|lapin|souris|éléphant|tigre|lion|ours|singe|animal de compagnie|animal
+town|école|hôpital|magasin|supermarché|banque|parc|rue|route|gare|aéroport|hôtel|restaurant|café|bibliothèque|cinéma|musée|bureau de poste|pont|arrêt de bus|marché
+travel|voiture|bus|train|vélo|taxi|avion|bateau|billet|passeport|valise|carte|trajet|vacances|plage|mer|pays|ville|village|adresse|visiteur
+time|jour|semaine|mois|année|matin|après-midi|soir|nuit|aujourd'hui|demain|hier|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|heure|minute
+weather|soleil|pluie|neige|vent|nuage|ciel|temps|printemps|été|automne|hiver|chaud|froid|tiède|frais|ensoleillé|pluvieux|venteux|mouillé|sec
+descriptions|grand|petit|long|court|vieux|nouveau|jeune|bon|mauvais|heureux|triste|fatigué|qui a faim|qui a soif|facile|difficile|beau|propre|sale|important
+actions1|manger|boire|lire|écrire|écouter|regarder|voir|entendre|regarder|marcher|courir|nager|dormir|se réveiller|se lever|être assis|être debout|ouvrir|fermer|travailler
+actions2|habiter|aimer|aimer|vouloir|avoir besoin de|acheter|payer|cuisiner|laver|nettoyer|jouer|étudier|enseigner|comprendre|savoir|se souvenir de|oublier|commencer|finir|attendre
+study|livre|cahier|stylo|crayon|papier|sac|téléphone|ordinateur|écran|clavier|bureau|leçon|question|réponse|mot|phrase|langue|nombre|image|devoirs

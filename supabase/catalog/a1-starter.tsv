@@ -1,0 +1,61 @@
+pack	source	pos	ipa	meaning	uk	ru	example	example_uk	example_ru
+everyday	hello	interjection	/həˈləʊ/	a greeting when you meet someone	привіт	привет	Hello, my name is Anna.	Привіт, мене звати Анна.	Привет, меня зовут Анна.
+everyday	goodbye	interjection	/ˌɡʊdˈbaɪ/	a word you say when leaving	до побачення	до свидания	Goodbye, see you tomorrow!	До побачення, до завтра!	До свидания, до завтра!
+everyday	please	adverb	/pliːz/	a polite word used when asking for something	будь ласка	пожалуйста	A glass of water, please.	Склянку води, будь ласка.	Стакан воды, пожалуйста.
+everyday	thank you	phrase	/ˈθæŋk juː/	a polite expression of gratitude	дякую	спасибо	Thank you for your help.	Дякую за допомогу.	Спасибо за помощь.
+everyday	yes	interjection	/jes/	a positive answer	так	да	Yes, I am ready.	Так, я готовий.	Да, я готов.
+everyday	no	interjection	/nəʊ/	a negative answer	ні	нет	No, I am not tired.	Ні, я не втомився.	Нет, я не устал.
+everyday	a name	noun	/ə neɪm/	what a person is called	ім’я	имя	Her name is Anna.	Її звати Анна.	Её зовут Анна.
+everyday	a friend	noun	/ə frend/	a person you like and know well	друг	друг	My friend lives near me.	Мій друг живе поруч зі мною.	Мой друг живёт рядом со мной.
+everyday	a family	noun	/ə ˈfæməli/	a group of people related to each other	сім’я	семья	My family lives in a small town.	Моя сім’я живе в маленькому місті.	Моя семья живёт в маленьком городе.
+everyday	a mother	noun	/ə ˈmʌðə/	a female parent	мати	мать	My mother works in a shop.	Моя мати працює в магазині.	Моя мать работает в магазине.
+everyday	a father	noun	/ə ˈfɑːðə/	a male parent	батько	отец	My father is at home.	Мій батько вдома.	Мой отец дома.
+everyday	a child	noun	/ə tʃaɪld/	a young person	дитина	ребёнок	The child is playing in the garden.	Дитина грається в саду.	Ребёнок играет в саду.
+everyday	a teacher	noun	/ə ˈtiːtʃə/	a person who helps students learn	учитель	учитель	Our teacher speaks English.	Наш учитель розмовляє англійською.	Наш учитель говорит по-английски.
+everyday	a student	noun	/ə ˈstjuːdənt/	a person who is studying	студент	студент	I am a student.	Я студент.	Я студент.
+everyday	to be	verb	/tə biː/	to exist or have a particular identity or state	бути	быть	I want to be a teacher.	Я хочу бути вчителем.	Я хочу быть учителем.
+everyday	to have	verb	/tə hæv/	to own or possess something	мати	иметь	I have a bicycle.	У мене є велосипед.	У меня есть велосипед.
+everyday	to go	verb	/tə ɡəʊ/	to move or travel to a place	йти	идти	I go to school every day.	Я ходжу до школи щодня.	Я хожу в школу каждый день.
+everyday	to help	verb	/tə help/	to make something easier for someone	допомагати	помогать	Can you help me, please?	Можеш мені допомогти, будь ласка?	Можешь мне помочь, пожалуйста?
+everyday	to speak	verb	/tə spiːk/	to use words to communicate	говорити	говорить	We speak English at school.	Ми говоримо англійською в школі.	Мы говорим по-английски в школе.
+everyday	to learn	verb	/tə lɜːn/	to gain knowledge or a skill	вивчати	изучать	I want to learn English.	Я хочу вивчати англійську.	Я хочу изучать английский.
+food	an apple	noun	/ən ˈæpəl/	a round fruit with red or green skin	яблуко	яблоко	I eat an apple every morning.	Я їм яблуко щоранку.	Я ем яблоко каждое утро.
+food	a banana	noun	/ə bəˈnɑːnə/	a long yellow fruit	банан	банан	There is a banana in my bag.	У моїй сумці є банан.	В моей сумке есть банан.
+food	an orange	noun	/ən ˈɒrɪndʒ/	a round citrus fruit with orange skin	апельсин	апельсин	Would you like an orange?	Хочеш апельсин?	Хочешь апельсин?
+food	an egg	noun	/ən eɡ/	a hen's egg used as food	яйце	яйцо	I have an egg for breakfast.	Я їм яйце на сніданок.	Я ем яйцо на завтрак.
+food	a potato	noun	/ə pəˈteɪtəʊ/	a vegetable that grows under the ground	картоплина	картофелина	Put a potato in the soup.	Поклади картоплину в суп.	Положи картофелину в суп.
+food	a tomato	noun	/ə təˈmɑːtəʊ/	a soft red fruit often used in salads	помідор	помидор	Cut the tomato into small pieces.	Наріж помідор маленькими шматочками.	Нарежь помидор маленькими кусочками.
+food	a sandwich	noun	/ə ˈsænwɪdʒ/	bread with food between the slices	сендвіч	сэндвич	I take a sandwich to work.	Я беру сендвіч на роботу.	Я беру сэндвич на работу.
+food	water	noun	/ˈwɔːtə/	the clear liquid that people drink	вода	вода	Please drink some water.	Будь ласка, випий трохи води.	Пожалуйста, выпей немного воды.
+food	milk	noun	/mɪlk/	the white liquid from cows used as a drink	молоко	молоко	There is milk in the fridge.	У холодильнику є молоко.	В холодильнике есть молоко.
+food	bread	noun	/bred/	a food made from flour and baked	хліб	хлеб	We need some bread.	Нам потрібен хліб.	Нам нужен хлеб.
+food	rice	noun	/raɪs/	small grains cooked and eaten as food	рис	рис	We eat rice with vegetables.	Ми їмо рис з овочами.	Мы едим рис с овощами.
+food	cheese	noun	/tʃiːz/	a solid food made from milk	сир	сыр	I like cheese on my bread.	Я люблю хліб із сиром.	Я люблю хлеб с сыром.
+food	tea	noun	/tiː/	a drink made by putting tea leaves in hot water	чай	чай	Would you like some tea?	Хочеш чаю?	Хочешь чаю?
+food	coffee	noun	/ˈkɒfi/	a drink made from roasted coffee beans	кава	кофе	I drink coffee in the morning.	Я п’ю каву вранці.	Я пью кофе утром.
+food	meat	noun	/miːt/	animal flesh eaten as food	м’ясо	мясо	He does not eat meat.	Він не їсть м’яса.	Он не ест мяса.
+food	juice	noun	/dʒuːs/	a drink made from fruit or vegetables	сік	сок	The children drink apple juice.	Діти п’ють яблучний сік.	Дети пьют яблочный сок.
+food	butter	noun	/ˈbʌtə/	a soft yellow food made from cream	вершкове масло	сливочное масло	Put some butter on the bread.	Намасти хліб вершковим маслом.	Намажь хлеб сливочным маслом.
+food	sugar	noun	/ˈʃʊɡə/	a sweet substance added to food or drinks	цукор	сахар	I do not put sugar in my tea.	Я не додаю цукру в чай.	Я не добавляю сахар в чай.
+food	salt	noun	/sɔːlt/	a white substance used to season food	сіль	соль	This soup needs some salt.	У цей суп треба додати трохи солі.	В этот суп нужно добавить немного соли.
+food	food	noun	/fuːd/	things that people eat	їжа	еда	The food is ready.	Їжа готова.	Еда готова.
+home	a house	noun	/ə haʊs/	a building where people live	будинок	дом	They live in a small house.	Вони живуть у маленькому будинку.	Они живут в маленьком доме.
+home	a flat	noun	/ə flæt/	a home made of rooms inside a larger building	квартира	квартира	Our flat has two bedrooms.	У нашій квартирі дві спальні.	В нашей квартире две спальни.
+home	a room	noun	/ə ruːm/	a part of a building separated by walls	кімната	комната	This room is very warm.	У цій кімнаті дуже тепло.	В этой комнате очень тепло.
+home	a kitchen	noun	/ə ˈkɪtʃɪn/	a room where food is prepared	кухня	кухня	My father is in the kitchen.	Мій батько на кухні.	Мой отец на кухне.
+home	a bathroom	noun	/ə ˈbɑːθruːm/	a room with a bath or shower	ванна кімната	ванная комната	The bathroom is upstairs.	Ванна кімната нагорі.	Ванная комната наверху.
+home	a bedroom	noun	/ə ˈbedruːm/	a room used for sleeping	спальня	спальня	My bedroom has a large window.	У моїй спальні велике вікно.	В моей спальне большое окно.
+home	a door	noun	/ə dɔː/	a movable panel used to enter or leave a room	двері	дверь	Please close the door.	Будь ласка, зачини двері.	Пожалуйста, закрой дверь.
+home	a window	noun	/ə ˈwɪndəʊ/	an opening with glass that lets light into a room	вікно	окно	Open the window, please.	Відчини вікно, будь ласка.	Открой окно, пожалуйста.
+home	a wall	noun	/ə wɔːl/	a vertical structure that forms the side of a room	стіна	стена	There is a picture on the wall.	На стіні висить картина.	На стене висит картина.
+home	a floor	noun	/ə flɔː/	the surface you walk on inside a room	підлога	пол	My bag is on the floor.	Моя сумка на підлозі.	Моя сумка на полу.
+home	a table	noun	/ə ˈteɪbəl/	a piece of furniture with a flat top and legs	стіл	стол	The plates are on the table.	Тарілки стоять на столі.	Тарелки стоят на столе.
+home	a chair	noun	/ə tʃeə/	a seat with a back for one person	стілець	стул	Sit on this chair.	Сядь на цей стілець.	Сядь на этот стул.
+home	a bed	noun	/ə bed/	a piece of furniture used for sleeping	ліжко	кровать	The cat is on the bed.	Кіт на ліжку.	Кот на кровати.
+home	a sofa	noun	/ə ˈsəʊfə/	a long soft seat for more than one person	диван	диван	We sit on the sofa after dinner.	Після вечері ми сидимо на дивані.	После ужина мы сидим на диване.
+home	a lamp	noun	/ə læmp/	a device that gives light	лампа	лампа	The lamp is next to my bed.	Лампа стоїть біля мого ліжка.	Лампа стоит возле моей кровати.
+home	a key	noun	/ə kiː/	a small object used to open a lock	ключ	ключ	I cannot find my key.	Я не можу знайти свій ключ.	Я не могу найти свой ключ.
+home	a garden	noun	/ə ˈɡɑːdən/	an area outside a home where plants grow	сад	сад	There are flowers in the garden.	У саду ростуть квіти.	В саду растут цветы.
+home	a roof	noun	/ə ruːf/	the top covering of a building	дах	крыша	The roof of the house is red.	Дах будинку червоний.	Крыша дома красная.
+home	a shelf	noun	/ə ʃelf/	a flat board used to hold objects	полиця	полка	The books are on the shelf.	Книжки стоять на полиці.	Книги стоят на полке.
+home	a cupboard	noun	/ə ˈkʌbəd/	a piece of furniture with doors used for storage	шафа	шкаф	The cups are in the cupboard.	Чашки стоять у шафі.	Чашки стоят в шкафу.

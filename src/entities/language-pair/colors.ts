@@ -93,9 +93,8 @@ export function normalizePairColorKey(value: number | null | undefined): PairCol
 }
 
 export function getPairColorStyles(pairOrKey: LanguagePair | number | null | undefined) {
-  const value = typeof pairOrKey === 'object' && pairOrKey !== null
-    ? pairOrKey.color_key
-    : pairOrKey;
+  const value =
+    typeof pairOrKey === 'object' && pairOrKey !== null ? pairOrKey.color_key : pairOrKey;
 
   return PAIR_COLOR_STYLES[normalizePairColorKey(value)];
 }
@@ -110,11 +109,13 @@ export function pickRandomPairColorKey(): PairColorKey {
   return Math.floor(Math.random() * 8) as PairColorKey;
 }
 
-
-export function pickPairColorKeyAvoiding(usedValues: Array<number | null | undefined>): PairColorKey {
+export function pickPairColorKeyAvoiding(
+  usedValues: Array<number | null | undefined>,
+): PairColorKey {
   const used = new Set(usedValues.map(normalizePairColorKey));
-  const available = (Object.keys(PAIR_COLOR_STYLES).map(Number) as PairColorKey[])
-    .filter((key) => !used.has(key));
+  const available = (Object.keys(PAIR_COLOR_STYLES).map(Number) as PairColorKey[]).filter(
+    (key) => !used.has(key),
+  );
 
   if (available.length === 0) {
     return pickRandomPairColorKey();
@@ -132,4 +133,17 @@ export function colorKeyFromString(value: string): PairColorKey {
   }
 
   return normalizePairColorKey(hash);
+}
+
+/** Topic overrides are independent; NULL follows future changes to the pair. */
+export function getTopicColorKey(
+  topic: { color_key?: number | null } | null | undefined,
+  pairKey: number | null | undefined,
+): PairColorKey {
+  return normalizePairColorKey(topic?.color_key ?? pairKey);
+}
+
+export function validateColorKey(value: number | null | undefined): void {
+  if (value != null && (!Number.isInteger(value) || value < 0 || value > 7))
+    throw new Error('Invalid palette index');
 }

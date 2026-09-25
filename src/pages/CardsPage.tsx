@@ -5,7 +5,7 @@ import { Check, X } from 'lucide-react';
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { Button } from '@/components/ui/button';
 import { getLanguagePair, type LanguagePair } from '@/entities/language-pair/api';
-import { getPairColorStyles } from '@/entities/language-pair/colors';
+import { getPairColorStyles, getTopicColorKey } from '@/entities/language-pair/colors';
 import { getLanguages, type Language } from '@/entities/language/api';
 import { recordSrsReview, type SrsSkill } from '@/entities/srs/api';
 import { getLearnedWordIds, recordStudyResult } from '@/entities/study-progress/api';
@@ -123,7 +123,7 @@ export function CardsPage() {
     );
   }
 
-  const pairColor = getPairColorStyles(languagePair);
+  const pairColor = getPairColorStyles(getTopicColorKey(topic, languagePair.color_key));
 
   if (wordEntries.length === 0) {
     return (
@@ -131,12 +131,17 @@ export function CardsPage() {
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
           <Link
             to={`/app/pair/${pairId}/topic/${topicId}`}
-            className={cn("text-sm font-medium transition-colors hover:opacity-80", pairColor.text)}
+            className={cn('text-sm font-medium transition-colors hover:opacity-80', pairColor.text)}
           >
             ← {t.common.back}: {topic.name}
           </Link>
 
-          <div className={cn("mt-8 rounded-xl border border-l-4 border-dashed bg-card p-8 text-center", pairColor.border)}>
+          <div
+            className={cn(
+              'mt-8 rounded-xl border border-l-4 border-dashed bg-card p-8 text-center',
+              pairColor.border,
+            )}
+          >
             <h1 className="text-xl font-semibold">{t.cards.noCards}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{t.cards.noCardsDescription}</p>
           </div>
@@ -145,20 +150,31 @@ export function CardsPage() {
     );
   }
 
-  const sourceLanguageName = languagePair.source_language_custom?.trim()
-    || (sourceLanguage
-      ? getLanguageName(sourceLanguage.code, language, sourceLanguage.native_name || sourceLanguage.name)
+  const sourceLanguageName =
+    languagePair.source_language_custom?.trim() ||
+    (sourceLanguage
+      ? getLanguageName(
+          sourceLanguage.code,
+          language,
+          sourceLanguage.native_name || sourceLanguage.name,
+        )
       : t.languagePairs.language1);
 
-  const targetLanguageName = languagePair.target_language_custom?.trim()
-    || (targetLanguage
-      ? getLanguageName(targetLanguage.code, language, targetLanguage.native_name || targetLanguage.name)
+  const targetLanguageName =
+    languagePair.target_language_custom?.trim() ||
+    (targetLanguage
+      ? getLanguageName(
+          targetLanguage.code,
+          language,
+          targetLanguage.native_name || targetLanguage.name,
+        )
       : t.languagePairs.language2);
 
   const permanentLearnedCount = wordEntries.filter((word) => learnedWordIds.has(word.id)).length;
   const sessionTotal = sessionSeed.length;
   const sessionRememberedCount = Math.max(0, sessionTotal - sessionCards.length);
-  const sessionPercentage = sessionTotal > 0 ? Math.round((sessionRememberedCount / sessionTotal) * 100) : 0;
+  const sessionPercentage =
+    sessionTotal > 0 ? Math.round((sessionRememberedCount / sessionTotal) * 100) : 0;
 
   function resetCardState() {
     setIsFlipped(false);
@@ -243,11 +259,18 @@ export function CardsPage() {
             ← {t.common.back}: {topic.name}
           </Link>
 
-          <section className={cn('vocab-pop-in mt-8 rounded-2xl border border-l-4 bg-card p-6 text-center shadow-sm sm:p-10', pairColor.border)}>
+          <section
+            className={cn(
+              'vocab-pop-in mt-8 rounded-2xl border border-l-4 bg-card p-6 text-center shadow-sm sm:p-10',
+              pairColor.border,
+            )}
+          >
             <p className="text-sm font-medium text-muted-foreground">
               {t.words.learned}: {permanentLearnedCount} / {wordEntries.length}
             </p>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{t.cards.allLearned}</h1>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+              {t.cards.allLearned}
+            </h1>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
               {t.cards.allLearnedDescription}
             </p>
@@ -280,11 +303,18 @@ export function CardsPage() {
             ← {t.common.back}: {topic.name}
           </Link>
 
-          <section className={cn('vocab-pop-in mt-8 rounded-2xl border border-l-4 bg-card p-6 text-center shadow-sm sm:p-10', pairColor.border)}>
+          <section
+            className={cn(
+              'vocab-pop-in mt-8 rounded-2xl border border-l-4 bg-card p-6 text-center shadow-sm sm:p-10',
+              pairColor.border,
+            )}
+          >
             <p className="text-sm font-medium text-muted-foreground">
               {t.cards.remembered}: {sessionTotal} / {sessionTotal}
             </p>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{t.cards.sessionComplete}</h1>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+              {t.cards.sessionComplete}
+            </h1>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
               {t.cards.sessionCompleteDescription}
             </p>
@@ -307,13 +337,20 @@ export function CardsPage() {
   }
 
   const currentWord = sessionCards[0];
-  const frontText = direction === 'source-to-target' ? currentWord.source_text : currentWord.target_text;
-  const backText = direction === 'source-to-target' ? currentWord.target_text : currentWord.source_text;
+  const frontText =
+    direction === 'source-to-target' ? currentWord.source_text : currentWord.target_text;
+  const backText =
+    direction === 'source-to-target' ? currentWord.target_text : currentWord.source_text;
   const frontLanguage = direction === 'source-to-target' ? sourceLanguageName : targetLanguageName;
   const backLanguage = direction === 'source-to-target' ? targetLanguageName : sourceLanguageName;
 
   return (
-    <main className={cn('flex min-h-0 flex-1 overflow-hidden py-2 sm:block sm:overflow-visible sm:py-8', pairColor.pageBackground)}>
+    <main
+      className={cn(
+        'flex min-h-0 flex-1 overflow-hidden py-2 sm:block sm:overflow-visible sm:py-8',
+        pairColor.pageBackground,
+      )}
+    >
       <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-3 sm:block sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <p className="hidden min-w-0 truncate text-sm font-medium text-muted-foreground sm:block">
@@ -331,11 +368,18 @@ export function CardsPage() {
           </Link>
         </div>
 
-        <section className={cn('mt-2 shrink-0 rounded-xl border border-l-4 bg-card px-3 py-2.5 sm:mt-6 sm:rounded-2xl sm:p-5', pairColor.border)}>
+        <section
+          className={cn(
+            'mt-2 shrink-0 rounded-xl border border-l-4 bg-card px-3 py-2.5 sm:mt-6 sm:rounded-2xl sm:p-5',
+            pairColor.border,
+          )}
+        >
           <div className="grid grid-cols-2 gap-3 text-center text-xs text-muted-foreground">
             <p>
               {t.cards.remembered}:{' '}
-              <span className="font-bold text-foreground">{sessionRememberedCount} / {sessionTotal}</span>
+              <span className="font-bold text-foreground">
+                {sessionRememberedCount} / {sessionTotal}
+              </span>
             </p>
             <p>
               {t.cards.remaining}:{' '}
@@ -376,13 +420,23 @@ export function CardsPage() {
           key={`${currentWord.id}-${direction}`}
           type="button"
           onClick={flipCard}
-          className={cn('vocab-card-enter mt-2 flex min-h-0 w-full flex-1 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-l-4 bg-card p-3 text-center shadow-sm transition-all active:scale-[0.99] sm:mt-6 sm:min-h-80 sm:p-8', pairColor.border)}
+          className={cn(
+            'vocab-card-enter mt-2 flex min-h-0 w-full flex-1 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border border-l-4 bg-card p-3 text-center shadow-sm transition-all active:scale-[0.99] sm:mt-6 sm:min-h-80 sm:p-8',
+            pairColor.border,
+          )}
         >
           {!isFlipped ? (
             <>
               <p className="text-sm text-muted-foreground">{frontLanguage}</p>
               <div className="mt-2 flex max-w-full items-center justify-center gap-2 sm:mt-4">
-                <p className={cn("min-w-0 wrap-break-word text-2xl font-semibold sm:text-4xl", pairColor.text)}>{frontText}</p>
+                <p
+                  className={cn(
+                    'min-w-0 wrap-break-word text-2xl font-semibold sm:text-4xl',
+                    pairColor.text,
+                  )}
+                >
+                  {frontText}
+                </p>
                 {preferences.transcription && direction === 'source-to-target' && (
                   <PronunciationButton
                     text={currentWord.source_text}
@@ -393,21 +447,35 @@ export function CardsPage() {
                   />
                 )}
               </div>
-              {preferences.transcription && direction === 'source-to-target' && currentWord.transcription && (
-                <p className="mt-2 text-sm font-medium text-muted-foreground">
-                  {currentWord.transcription}
-                  {sourceLanguage?.code === 'en' && (
-                    <PronunciationLocaleBadge locale={currentWord.pronunciation_locale} className="ml-2 align-middle" />
-                  )}
-                </p>
-              )}
-              <p className="mt-3 text-xs text-muted-foreground sm:mt-8 sm:text-sm">{t.cards.reveal}</p>
+              {preferences.transcription &&
+                direction === 'source-to-target' &&
+                currentWord.transcription && (
+                  <p className="mt-2 text-sm font-medium text-muted-foreground">
+                    {currentWord.transcription}
+                    {sourceLanguage?.code === 'en' && (
+                      <PronunciationLocaleBadge
+                        locale={currentWord.pronunciation_locale}
+                        className="ml-2 align-middle"
+                      />
+                    )}
+                  </p>
+                )}
+              <p className="mt-3 text-xs text-muted-foreground sm:mt-8 sm:text-sm">
+                {t.cards.reveal}
+              </p>
             </>
           ) : (
             <>
               <p className="text-sm text-muted-foreground">{backLanguage}</p>
               <div className="mt-2 flex max-w-full items-center justify-center gap-2 sm:mt-4">
-                <p className={cn("min-w-0 wrap-break-word text-2xl font-semibold sm:text-4xl", pairColor.text)}>{backText}</p>
+                <p
+                  className={cn(
+                    'min-w-0 wrap-break-word text-2xl font-semibold sm:text-4xl',
+                    pairColor.text,
+                  )}
+                >
+                  {backText}
+                </p>
                 {preferences.transcription && direction === 'target-to-source' && (
                   <PronunciationButton
                     text={currentWord.source_text}
@@ -418,22 +486,31 @@ export function CardsPage() {
                   />
                 )}
               </div>
-              {preferences.transcription && direction === 'target-to-source' && currentWord.transcription && (
-                <p className="mt-2 text-sm font-medium text-muted-foreground">
-                  {currentWord.transcription}
-                  {sourceLanguage?.code === 'en' && (
-                    <PronunciationLocaleBadge locale={currentWord.pronunciation_locale} className="ml-2 align-middle" />
-                  )}
-                </p>
-              )}
+              {preferences.transcription &&
+                direction === 'target-to-source' &&
+                currentWord.transcription && (
+                  <p className="mt-2 text-sm font-medium text-muted-foreground">
+                    {currentWord.transcription}
+                    {sourceLanguage?.code === 'en' && (
+                      <PronunciationLocaleBadge
+                        locale={currentWord.pronunciation_locale}
+                        className="ml-2 align-middle"
+                      />
+                    )}
+                  </p>
+                )}
 
-              {((preferences.meaning && currentWord.meaning)
-                || (preferences.encounterSource && currentWord.encounter_source)) && (
+              {((preferences.meaning && currentWord.meaning) ||
+                (preferences.encounterSource && currentWord.encounter_source)) && (
                 <div className="mt-3 w-full space-y-2 border-t pt-3 sm:mt-8 sm:space-y-5 sm:pt-6">
                   {preferences.meaning && currentWord.meaning && (
                     <div>
-                      <p className="text-xs uppercase tracking-wide text-muted-foreground">{t.words.meaning}</p>
-                      <p className="mt-1 line-clamp-3 wrap-break-word text-sm sm:mt-2 sm:line-clamp-none sm:text-base">{currentWord.meaning}</p>
+                      <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                        {t.words.meaning}
+                      </p>
+                      <p className="mt-1 line-clamp-3 wrap-break-word text-sm sm:mt-2 sm:line-clamp-none sm:text-base">
+                        {currentWord.meaning}
+                      </p>
                     </div>
                   )}
                   {preferences.encounterSource && currentWord.encounter_source && (

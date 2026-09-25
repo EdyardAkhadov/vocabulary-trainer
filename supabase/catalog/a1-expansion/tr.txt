@@ -1,0 +1,12 @@
+people|kız kardeş|erkek kardeş|büyükanne|büyükbaba|kız evlat|erkek evlat|koca|eş (kadın)|anne ve baba|bebek|adam|kadın|erkek çocuk|kız çocuk|kişi|komşu|doktor|hemşire|sürücü|garson
+body|baş|yüz|göz|kulak|burun|ağız|diş|saç|el|kol|bacak|ayak|sırt|mide|el parmağı|boyun|omuz|diz|kalp|vücut
+clothes|gömlek|tişört|pantolon|kot pantolon|elbise|etek|palto|ceket|kazak|ayakkabılar|çoraplar|şapka|siperlikli şapka|atkı|eldivenler|çizmeler|şort|takım elbise|kemer|cep
+animals|köpek|kedi|kuş|balık|at|inek|domuz|koyun|keçi|tavuk|ördek|tavşan|fare|fil|kaplan|aslan|ayı|maymun|evcil hayvan|hayvan
+town|okul|hastane|dükkân|süpermarket|banka|park|sokak|yol|tren istasyonu|havaalanı|otel|restoran|kafe|kütüphane|sinema|müze|postane|köprü|otobüs durağı|pazar
+travel|araba|otobüs|tren|bisiklet|taksi|uçak|tekne|bilet|pasaport|bavul|harita|yolculuk|tatil|plaj|deniz|ülke|şehir|köy|adres|ziyaretçi
+time|gün|hafta|ay|yıl|sabah|öğleden sonra|akşam|gece|bugün|yarın|dün|pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar|saat|dakika
+weather|güneş|yağmur|kar|rüzgâr|bulut|gökyüzü|hava durumu|ilkbahar|yaz|sonbahar|kış|sıcak|soğuk|ılık|serin|güneşli|yağmurlu|rüzgârlı|ıslak|kuru
+descriptions|büyük|küçük|uzun|kısa|eski|yeni|genç|iyi|kötü|mutlu|üzgün|yorgun|aç|susamış|kolay|zor|güzel|temiz|kirli|önemli
+actions1|yemek|içmek|okumak|yazmak|dinlemek|izlemek|görmek|duymak|bakmak|yürümek|koşmak|yüzmek|uyumak|uyanmak|yataktan kalkmak|oturmak|ayakta durmak|açmak|kapatmak|çalışmak
+actions2|yaşamak|hoşlanmak|sevmek|istemek|ihtiyaç duymak|satın almak|ödemek|yemek pişirmek|yıkamak|temizlemek|oynamak|ders çalışmak|öğretmek|anlamak|bilmek|hatırlamak|unutmak|başlamak|bitirmek|beklemek
+study|kitap|defter|tükenmez kalem|kurşun kalem|kâğıt|çanta|telefon|bilgisayar|ekran|klavye|çalışma masası|ders|soru|cevap|kelime|cümle|dil|sayı|resim|ev ödevi

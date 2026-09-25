@@ -220,8 +220,17 @@ export async function createWordEntry(
 export async function createWordEntryWithInput(
   topicId: string,
   input: WordEntryInput,
+  catalog?: { entryId: string; requestId: string },
 ): Promise<WordEntry> {
   const normalized = normalizeInput(input);
+
+  if (catalog) {
+    const { data, error } = await supabase.rpc('create_catalog_word', {
+      p_topic: topicId, p_entry: catalog.entryId, p_input: normalized, p_request: catalog.requestId,
+    });
+    if (error) throw error;
+    return normalizeWordEntry(data);
+  }
 
   const { data, error } = await supabase
     .from('word_entries')

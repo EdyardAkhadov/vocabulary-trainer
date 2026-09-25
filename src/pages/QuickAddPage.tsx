@@ -1,4 +1,8 @@
 import { RewardSummary } from '@/entities/rewards/RewardSummary';
+import { CatalogLookup } from '@/features/catalog/CatalogLookup';
+import { useCatalogDraft } from '@/features/catalog/useCatalogDraft';
+import type { CatalogWord } from '@/features/catalog/api';
+import { getCatalogLookupCopy } from '@/shared/i18n/catalog-lookup';
 import { pronunciationVariantTranslations } from '@/shared/i18n/pronunciation-variant-translations';
 import { topicLinkLabel } from '@/shared/i18n/quick-add-topic';
 import { SenseChoice } from '@/entities/ai-enrichment/SenseChoice';
@@ -27,7 +31,7 @@ import { getLanguagePairs, type LanguagePair } from '@/entities/language-pair/ap
 import { getPairColorStyles } from '@/entities/language-pair/colors';
 import { getPairLanguageName } from '@/entities/language-pair/display';
 import { getTopics, type Topic } from '@/entities/topic/api';
-import { areLanguageDetailsEqual, createWordEntryWithInput, type LanguageDetail } from '@/entities/word-entry/api';
+import { areLanguageDetailsEqual, type LanguageDetail } from '@/entities/word-entry/api';
 import { OptionalWordFields } from '@/features/word-entry/form/OptionalWordFields';
 import {
   isEnglishPronunciationLanguage,
@@ -55,6 +59,8 @@ export function QuickAddPage() {
   const { user } = useAuth();
   const mobile = useMobileLayout();
   const { language: appLanguage, t } = useAppLanguage();
+  const catalog = useCatalogDraft();
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const { preferences } = useWordFieldPreferences('form');
   const semanticCopy = vocabularySemantics[appLanguage];
   const [searchParams, setSearchParams] = useSearchParams();
@@ -95,13 +101,14 @@ export function QuickAddPage() {
   useEffect(() => {
     return () => { aiRequestVersion.current += 1; };
   }, [requestedStep]);
-  const step = getQuickAddStep({ started: wizardStarted, requested: requestedStep, success, hasSuggestion: Boolean(aiSuggestion), needsChoice: needsPartChoice || needsSenseChoice });
+  const step = getQuickAddStep({ started: wizardStarted, requested: requestedStep, success, hasSuggestion: Boolean(aiSuggestion || catalog.entryId), needsChoice: needsPartChoice || needsSenseChoice });
   const showSetup = !mobile || step === 'setup';
   const choosing = mobile && step === 'input' && (needsPartChoice || needsSenseChoice);
   const showFields = !mobile || step === 'manual' || step === 'review';
-  const showAI = !mobile || step === 'input';
+  const showAI = (!mobile || step === 'input') && !(mobile && catalogOpen);
 
   function goStep(next: string) {
+    setCatalogOpen(false);
     setWizardStarted(true);
     setSearchParams((current) => { const nextParams = new URLSearchParams(current); nextParams.set('step', next); return nextParams; });
   }
@@ -211,6 +218,23 @@ export function QuickAddPage() {
 
   const isBusy = isSaving || isEnriching;
 
+  function applyCatalog(word: CatalogWord) {
+    catalog.select(word.id);
+    setSourceText(word.source_text);
+    setTargetText(word.target_text);
+    setMeaning(word.meaning);
+    setPartOfSpeech(word.part_of_speech);
+    setTranscription(word.transcription ?? '');
+    if (word.pronunciation_locale === 'en-GB' || word.pronunciation_locale === 'en-US') setPronunciationLocale(word.pronunciation_locale);
+    setExampleText(word.example_text);
+    setExampleTranslation(word.example_translation);
+    setLanguageDetails([]);
+    setAiSuggestion(null);
+    setAiError(null);
+    setDuplicates([]);
+    if (mobile) goStep('review');
+  }
+
   function applySuggestion(suggestion: WordEnrichmentSuggestion, overwrite: boolean) {
     if (suggestion.availableParts.length > 1 || suggestion.senses.length > 1) return;
     const suggestedLearningText = suggestion.learningText ?? '';
@@ -250,6 +274,7 @@ export function QuickAddPage() {
   }
 
   function handleSourceTextChange(nextSourceText: string) {
+    setCatalogOpen(false);
     clearCurrentAiSuggestion();
     setSourceText(nextSourceText);
     setDuplicates([]);
@@ -325,7 +350,7 @@ export function QuickAddPage() {
         }
       }
 
-      const createdWord = await createWordEntryWithInput(selectedTopicId, {
+      const createdWord = await catalog.save(selectedTopicId, {
         sourceText,
         targetText,
         meaning,
@@ -344,6 +369,7 @@ export function QuickAddPage() {
       if (user) rememberLastTopic(user.id, selectedPairId, selectedTopicId);
 
       setSourceText('');
+      catalog.select(null);
       setTargetText('');
       setMeaning('');
       setContextText('');
@@ -369,6 +395,7 @@ export function QuickAddPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (mobile && catalogOpen) return;
     if (mobile && step === 'setup') { startWord(); return; }
     if (mobile && step === 'input') { if (!needsPartChoice && !needsSenseChoice) await handleAiEnrichment(); return; }
     if (mobile && step === 'done') return;
@@ -385,7 +412,7 @@ export function QuickAddPage() {
         <Link to="/app/dictionary" className="hidden text-sm text-muted-foreground hover:text-foreground sm:inline">← {t.vocabulary.dictionaries}</Link>
 
         <div className="mt-1 sm:mt-5">
-          {mobile && step !== 'setup' && step !== 'done' && <Button type="button" variant="ghost" disabled={isBusy} onClick={() => goStep(step === 'review' ? 'input' : 'setup')}>← {t.common.back}</Button>}
+          {mobile && step !== 'setup' && step !== 'done' && <Button type="button" variant="ghost" disabled={isBusy} onClick={() => goStep(step === 'review' ? method === 'manual' ? 'manual' : 'input' : 'setup')}>← {t.common.back}</Button>}
           <h1 className="text-lg font-bold tracking-tight sm:text-3xl">{!mobile ? t.smartAdd.title : step === 'setup' ? t.vocabulary.selectTopic : step === 'review' ? copy.review : step === 'manual' ? copy.manual : step === 'done' ? t.vocabulary.added : copy.ai}</h1>
           {!mobile && <p className="mt-2 text-sm leading-6 text-muted-foreground">{t.smartAdd.description}</p>}
           {mobile && step !== 'setup' && <p className="mt-2 text-sm text-muted-foreground">{selectedPair?.name} · {topics?.find((topic) => topic.id === selectedTopicId)?.name}</p>}
@@ -406,7 +433,7 @@ export function QuickAddPage() {
         {pairs.length === 0 ? (
           <div className="mt-6 rounded-xl border border-dashed p-6 text-center">
             <p className="font-medium">{t.languagePairs.noPairs}</p>
-            <Link to="/app" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground">{t.languagePairs.createButton}</Link>
+            <Link to="/app/library" className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground">{t.languagePairs.createButton}</Link>
           </div>
         ) : (!mobile || step !== 'done') && (
           <form onSubmit={handleSubmit} className="vocab-form-card mt-2 space-y-3 rounded-2xl border p-3 sm:mt-5 sm:space-y-5 sm:p-6">
@@ -416,6 +443,12 @@ export function QuickAddPage() {
               <Select items={pairItems} value={selectedPairId || null} onValueChange={(value) => {
                 const nextPairId = value ?? '';
                 clearCurrentAiSuggestion();
+                setCatalogOpen(false);
+                if (catalog.entryId) {
+                  catalog.select(null);
+                  setSourceText(''); setTargetText(''); setMeaning(''); setPartOfSpeech('');
+                  setTranscription(''); setExampleText(''); setExampleTranslation(''); setLanguageDetails([]);
+                }
                 setSelectedPairId(nextPairId);
                 setSelectedTopicId('');
                 setTopics(null);
@@ -464,7 +497,10 @@ export function QuickAddPage() {
 
             {(!mobile || step === 'manual') && <WordFieldPreferencesPanel scope="form" />}
 
-            {isEnglishSource && (preferences.transcription || mobile) && (mobile && step === 'input' ? (
+            {(!mobile || step !== 'review') && <CatalogLookup pairId={selectedPairId} query={sourceText} disabled={isBusy} onChoose={applyCatalog} onExpandedChange={setCatalogOpen} />}
+            {catalog.entryId && <p role="status" className="rounded-xl bg-brand/5 p-3 text-sm">{getCatalogLookupCopy(appLanguage).applied}</p>}
+
+            {!(mobile && catalogOpen) && isEnglishSource && (preferences.transcription || mobile) && (mobile && step === 'input' ? (
               <fieldset className="space-y-2"><legend className="text-xs text-muted-foreground">{getAiChoices(appLanguage).variant}</legend><div className="grid grid-cols-2 gap-2">{(['en-GB', 'en-US'] as const).map((variant) => <Button key={variant} type="button" variant="outline" aria-pressed={pronunciationLocale === variant} disabled={isBusy} className={`min-h-11 whitespace-normal ${pronunciationLocale === variant ? 'border-brand/40 bg-brand/10 text-brand' : ''}`} onClick={() => setPronunciationLocale(variant)}>{pronunciationVariantTranslations[appLanguage][variant === 'en-GB' ? 'british' : 'american']}</Button>)}</div></fieldset>
             ) : (
               <PronunciationVariantField
@@ -513,7 +549,7 @@ export function QuickAddPage() {
             </>}
 
             {showFields && <>
-            {mobile && step === 'review' && <p className="text-xs leading-5 text-muted-foreground">{t.smartAdd.aiDisclaimer}{aiSuggestion?.notes ? ` ${aiSuggestion.notes}` : ''}</p>}
+            {mobile && step === 'review' && aiSuggestion && <p className="text-xs leading-5 text-muted-foreground">{t.smartAdd.aiDisclaimer}{aiSuggestion.notes ? ` ${aiSuggestion.notes}` : ''}</p>}
             <div className="space-y-2"><Label htmlFor="quick-target">{targetLanguageName}</Label><Input id="quick-target" value={targetText} onChange={(event) => setTargetText(event.target.value)} placeholder={t.placeholders.targetWord} disabled={isBusy} /></div>
             {(preferences.meaning || mobile) && <div className="space-y-2"><Label htmlFor="quick-meaning">{t.words.meaning} <span className="text-muted-foreground">({t.common.optional})</span></Label><Input id="quick-meaning" value={meaning} onChange={(event) => setMeaning(event.target.value)} placeholder={t.placeholders.meaning} disabled={isBusy} /></div>}
 

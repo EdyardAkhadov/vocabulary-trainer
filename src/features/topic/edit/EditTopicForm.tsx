@@ -1,3 +1,5 @@
+import { ColorPalettePicker } from '@/features/collection-colors/ColorPalettePicker';
+import { normalizePairColorKey, type PairColorKey } from '@/entities/language-pair/colors';
 import { useState, type FormEvent } from 'react';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
@@ -11,10 +13,20 @@ type EditTopicFormProps = {
   onUpdated: (topic: Topic) => void;
   onCancel: () => void;
   onError: (message: string) => void;
+  pairColorKey?: number;
 };
 
-export function EditTopicForm({ topic, onUpdated, onCancel, onError }: EditTopicFormProps) {
+export function EditTopicForm({
+  topic,
+  onUpdated,
+  onCancel,
+  onError,
+  pairColorKey,
+}: EditTopicFormProps) {
   const { t } = useAppLanguage();
+  const [colorKey, setColorKey] = useState<PairColorKey | null>(
+    topic.color_key == null ? null : normalizePairColorKey(topic.color_key),
+  );
   const [name, setName] = useState(topic.name);
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -29,7 +41,7 @@ export function EditTopicForm({ topic, onUpdated, onCancel, onError }: EditTopic
 
     try {
       setIsUpdating(true);
-      const updatedTopic = await updateTopic(topic.id, name.trim());
+      const updatedTopic = await updateTopic(topic.id, name.trim(), colorKey);
       onUpdated(updatedTopic);
     } catch (err) {
       onError(err instanceof Error ? err.message : t.errors.updateTopic);
@@ -55,11 +67,30 @@ export function EditTopicForm({ topic, onUpdated, onCancel, onError }: EditTopic
           />
         </div>
 
+        <ColorPalettePicker
+          value={colorKey}
+          onChange={setColorKey}
+          defaultOption="inherit"
+          inheritedColor={pairColorKey}
+          name={name}
+          disabled={isUpdating}
+        />
+
         <div className="grid grid-cols-2 gap-2 sm:flex">
-          <Button type="submit" disabled={isUpdating} className="min-h-11 w-full sm:w-auto sm:min-w-32">
+          <Button
+            type="submit"
+            disabled={isUpdating}
+            className="min-h-11 w-full sm:w-auto sm:min-w-32"
+          >
             {isUpdating ? t.common.saving : t.common.saveChanges}
           </Button>
-          <Button type="button" variant="outline" className="min-h-11 w-full sm:w-auto sm:min-w-32" onClick={onCancel} disabled={isUpdating}>
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-11 w-full sm:w-auto sm:min-w-32"
+            onClick={onCancel}
+            disabled={isUpdating}
+          >
             {t.common.cancel}
           </Button>
         </div>

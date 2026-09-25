@@ -1,3 +1,4 @@
+import { getPairTestCopy } from '@/shared/i18n/pair-tests';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
@@ -62,7 +63,7 @@ export function LanguagePairPage() {
     return (
       <main className="bg-background py-6 sm:py-8">
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-          <Link to="/app" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/app/library" className="text-sm text-muted-foreground hover:text-foreground">
             ← {t.common.back}
           </Link>
           <p className="mt-6 text-destructive">{t.languagePairs.notFound}</p>
@@ -75,7 +76,7 @@ export function LanguagePairPage() {
     return (
       <main className="bg-background py-6 sm:py-8">
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-          <Link to="/app" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/app/library" className="text-sm text-muted-foreground hover:text-foreground">
             ← {t.common.back}
           </Link>
           <p className="mt-6 text-destructive">{error}</p>
@@ -99,12 +100,14 @@ export function LanguagePairPage() {
     (language) => language.id === languagePair.target_language_id,
   );
 
-  const sourceLanguageName = languagePair.source_language_custom?.trim()
-    || (sourceLanguage
+  const sourceLanguageName =
+    languagePair.source_language_custom?.trim() ||
+    (sourceLanguage
       ? getLanguageName(sourceLanguage.code, appLanguage, sourceLanguage.name)
       : t.common.unknown);
-  const targetLanguageName = languagePair.target_language_custom?.trim()
-    || (targetLanguage
+  const targetLanguageName =
+    languagePair.target_language_custom?.trim() ||
+    (targetLanguage
       ? getLanguageName(targetLanguage.code, appLanguage, targetLanguage.name)
       : t.common.unknown);
 
@@ -146,7 +149,6 @@ export function LanguagePairPage() {
       if (editingTopic?.id === topic.id) {
         setEditingTopic(null);
       }
-
     } catch (err) {
       setError(err instanceof Error ? err.message : t.errors.deleteTopic);
     }
@@ -155,12 +157,22 @@ export function LanguagePairPage() {
   return (
     <main className={cn('flex-1 py-6 sm:py-8', pairColor.pageBackground)}>
       <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
-        <Link to="/app" className="hidden text-sm font-medium text-foreground/70 hover:text-foreground sm:inline-flex">
+        <Link
+          to="/app/library"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-brand hover:text-brand/80"
+        >
           ← {t.common.back}
         </Link>
 
-        <div className="mt-6">
-          <h1 className={cn('wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl', pairColor.text)}>{languagePair.name}</h1>
+        <div className="mt-3 sm:mt-6">
+          <h1
+            className={cn(
+              'wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl',
+              pairColor.text,
+            )}
+          >
+            {languagePair.name}
+          </h1>
           <p className="mt-2 text-muted-foreground">
             {sourceLanguageName} {' → '} {targetLanguageName}
           </p>
@@ -174,8 +186,17 @@ export function LanguagePairPage() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
+            to={`/app/pair/${pairId}/test`}
+            className="mb-3 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-4 py-3 text-center font-semibold text-brand-foreground"
+          >
+            {getPairTestCopy(appLanguage).title}
+          </Link>
+          <Link
             to={`/app/pair/${pairId}/dictionary`}
-            className={cn('inline-flex min-h-11 w-full items-center justify-center rounded-lg border px-4 text-sm font-semibold transition-colors hover:opacity-80 sm:w-auto', pairColor.badge)}
+            className={cn(
+              'inline-flex min-h-11 w-full items-center justify-center rounded-lg border px-4 text-sm font-semibold transition-colors hover:opacity-80 sm:w-auto',
+              pairColor.badge,
+            )}
           >
             {t.vocabulary.openDictionary}
           </Link>
@@ -185,6 +206,7 @@ export function LanguagePairPage() {
           <div className="mt-6 sm:mt-8">
             <CreateTopicForm
               languagePairId={pairId}
+              pairColorKey={languagePair.color_key}
               onCreated={handleTopicCreated}
               onError={setError}
               onCancel={hasTopics ? () => setIsCreateFormOpen(false) : undefined}
@@ -197,6 +219,7 @@ export function LanguagePairPage() {
             <EditTopicForm
               key={editingTopic.id}
               topic={editingTopic}
+              pairColorKey={languagePair.color_key}
               onUpdated={handleTopicUpdated}
               onCancel={() => setEditingTopic(null)}
               onError={setError}
@@ -208,10 +231,14 @@ export function LanguagePairPage() {
           <TopicList
             topics={topics}
             pairColorKey={languagePair.color_key}
-            onAdd={!isCreateFormOpen ? () => {
-              setEditingTopic(null);
-              setIsCreateFormOpen(true);
-            } : undefined}
+            onAdd={
+              !isCreateFormOpen
+                ? () => {
+                    setEditingTopic(null);
+                    setIsCreateFormOpen(true);
+                  }
+                : undefined
+            }
             onEdit={(topic) => {
               setIsCreateFormOpen(false);
               setEditingTopic(topic);

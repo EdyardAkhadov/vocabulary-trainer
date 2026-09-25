@@ -1,0 +1,448 @@
+import { useEffect, useRef, useState } from 'react';
+import { Volume2, Pause, Play } from 'lucide-react';
+import { useAppLanguage } from '@/app/providers/LanguageProvider';
+import { Button } from '@/components/ui/button';
+import { AnswerKeyboard } from '@/features/answer-keyboard/AnswerKeyboard';
+import { sampleTestWords } from '@/features/difficult-words/questions';
+import { listeningVoice } from '@/features/listening/model';
+import { startRewardTest, answerRewardTest } from '@/entities/rewards/api';
+import { recordStudyResult } from '@/entities/study-progress/api';
+import { recordSrsReview } from '@/entities/srs/api';
+import type { WordEntry } from '@/entities/word-entry/api';
+import { getDictationCopy } from '@/shared/i18n/dictation';
+import { getRewardsCopy } from '@/shared/i18n/rewards';
+import {
+  isEnglishPronunciationLanguage,
+  isSpeechSynthesisAvailable,
+  resolveSpeechLocale,
+} from '@/shared/speech/pronunciation';
+import {
+  DictationRunner,
+  dictatedText,
+  dictationServerMode,
+  type DictationSide,
+  type DictationSnapshot,
+} from './runner';
+import { playDictation } from './speech';
+
+type LanguageInfo = { name: string; code?: string; speechName?: string | null };
+type Props = {
+  words: WordEntry[];
+  source: LanguageInfo;
+  target: LanguageInfo;
+  title: string;
+  onBack: () => void;
+};
+type Round = { id: string; words: WordEntry[]; side: DictationSide; seconds: number };
+type Verdict = { correct: boolean; earned: number };
+export function DictationTest({ words, source, target, title, onBack }: Props) {
+  const { language, t } = useAppLanguage();
+  const copy = getDictationCopy(language),
+    rewardCopy = getRewardsCopy(language);
+  const [side, setSide] = useState<DictationSide>('source');
+  const [seconds, setSeconds] = useState('15');
+  const [round, setRound] = useState<Round | null>(null);
+  const [view, setView] = useState<DictationSnapshot | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [checked, setChecked] = useState(0);
+  const [results, setResults] = useState<(Verdict & { answer: string })[] | null>(null);
+  const [progressFailed, setProgressFailed] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const runner = useRef<DictationRunner | null>(null);
+  const answers = useRef<string[]>([]);
+  const verdicts = useRef(new Map<string, Verdict>());
+  const lock = useRef(false);
+  const alive = useRef(true);
+  const info = (round?.side ?? side) === 'source' ? source : target;
+  const eligible = words.filter((w) => dictatedText(w, side).trim());
+  const validSeconds =
+    Number.isInteger(Number(seconds)) && Number(seconds) >= 5 && Number(seconds) <= 120;
+
+  useEffect(() => {
+    alive.current = true;
+    if (isSpeechSynthesisAvailable()) window.speechSynthesis.getVoices();
+    const pause = () => {
+      if (document.hidden) runner.current?.pause();
+    };
+    document.addEventListener('visibilitychange', pause);
+    return () => {
+      alive.current = false;
+      runner.current?.dispose();
+      document.removeEventListener('visibilitychange', pause);
+    };
+  }, []);
+  useEffect(() => {
+    if (!round || results) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [round, results]);
+
+  function voiceFor(word: WordEntry, which: DictationSide) {
+    if (!isSpeechSynthesisAvailable()) return null;
+    const lang = which === 'source' ? source : target;
+    const variant =
+      which === 'source' && isEnglishPronunciationLanguage(lang.code, lang.speechName)
+        ? word.pronunciation_locale
+        : null;
+    const locale = resolveSpeechLocale(lang.code?.split('-')[0], lang.speechName, variant);
+    return listeningVoice(
+      window.speechSynthesis.getVoices(),
+      locale,
+      variant === 'en-US' || variant === 'en-GB',
+    );
+  }
+  async function prepare() {
+    if (lock.current || !validSeconds || !eligible.length) return;
+    lock.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      const selected = sampleTestWords(eligible, 100);
+      if (selected.some((w) => !voiceFor(w, side))) {
+        setError(copy.unavailable);
+        return;
+      }
+      const id = await startRewardTest(
+        selected.map((w) => w.id),
+        dictationServerMode(side),
+        'written',
+      );
+      if (!alive.current) return;
+      answers.current = [];
+      verdicts.current.clear();
+      setChecked(0);
+      setResults(null);
+      setProgressFailed(false);
+      setView(null);
+      setRound({ id, words: selected, side, seconds: Number(seconds) });
+    } catch {
+      if (alive.current) setError(t.errors.saveProgress);
+    } finally {
+      lock.current = false;
+      if (alive.current) setBusy(false);
+    }
+  }
+  async function check(active: Round) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      for (let index = 0; index < active.words.length; index++) {
+        if (!alive.current) return;
+        const word = active.words[index];
+        if (!verdicts.current.has(word.id)) {
+          const result = await answerRewardTest(active.id, word.id, answers.current[index]);
+          verdicts.current.set(word.id, result);
+          // Never repeat these progress writes when retrying a partially checked round.
+          const writes = await Promise.allSettled([
+            recordStudyResult(word.id, result.correct),
+            recordSrsReview(
+              word.id,
+              active.side === 'source' ? 'recall' : 'recognition',
+              result.correct ? 'good' : 'again',
+            ),
+          ]);
+          if (alive.current && writes.some((w) => w.status === 'rejected')) setProgressFailed(true);
+        }
+        if (alive.current) setChecked(index + 1);
+      }
+      if (alive.current)
+        setResults(
+          active.words.map((w, index) => ({
+            ...verdicts.current.get(w.id)!,
+            answer: answers.current[index],
+          })),
+        );
+    } catch {
+      if (alive.current) setError(t.errors.saveProgress);
+    } finally {
+      lock.current = false;
+      if (alive.current) setBusy(false);
+    }
+  }
+  function begin() {
+    if (!round) return;
+    if (!runner.current) {
+      const active = round;
+      runner.current = new DictationRunner(
+        active.words.length,
+        active.seconds,
+        (index, done, failed) =>
+          playDictation(
+            dictatedText(active.words[index], active.side),
+            voiceFor(active.words[index], active.side),
+            done,
+            failed,
+          ),
+        setView,
+        (values) => {
+          answers.current = values;
+          void check(active);
+        },
+      );
+    }
+    runner.current.start();
+  }
+  function back() {
+    if (round && !results) {
+      runner.current?.pause();
+      if (!window.confirm(copy.leave)) return;
+    }
+    onBack();
+  }
+  function reset() {
+    runner.current?.dispose();
+    runner.current = null;
+    setRound(null);
+    setView(null);
+    setResults(null);
+    setError('');
+  }
+  const active = !!round && !results && view?.phase !== 'finished';
+  function resultRow(index: number) {
+    if (!round || !results) return null;
+    return (
+      <li key={round.words[index].id} className="space-y-1 rounded-xl bg-muted/40 p-3 text-sm">
+        <p className="font-semibold break-words" dir="auto">
+          {index + 1}. {dictatedText(round.words[index], round.side)}{' '}
+          {results[index].correct ? '✓' : '✕'}
+        </p>
+        <p
+          className={
+            results[index].correct
+              ? 'text-emerald-700 dark:text-emerald-300'
+              : 'text-red-700 dark:text-red-300'
+          }
+        >
+          {t.test.yourAnswer}:{' '}
+          <span dir="auto" className="break-words">
+            {results[index].answer.trim() || copy.skipped}
+          </span>
+        </p>
+        {!results[index].correct && (
+          <p>
+            {t.test.correctAnswer}:{' '}
+            <strong dir="auto" className="break-words">
+              {dictatedText(round.words[index], round.side)}
+            </strong>
+          </p>
+        )}
+      </li>
+    );
+  }
+  return (
+    <main className="flex-1 min-h-0 overflow-y-auto bg-background px-3 py-2 sm:px-6 sm:py-6">
+      <div className="mx-auto max-w-2xl space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <button type="button" onClick={back} className="min-h-10 text-sm font-medium text-brand">
+            ← {t.common.back}
+          </button>
+          <p className="truncate text-xs text-muted-foreground">
+            {active ? `${copy.title} · ${title}` : title}
+          </p>
+        </div>
+        <h1 className={active ? 'sr-only' : 'text-xl font-bold'}>
+          {results ? copy.results : copy.title}
+        </h1>
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl bg-red-50 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-200"
+          >
+            {error}
+          </p>
+        )}
+        {!round && (
+          <div className="space-y-4">
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">{copy.language}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(['source', 'target'] as const).map((which) => (
+                  <Button
+                    key={which}
+                    variant="choice"
+                    disabled={busy}
+                    aria-pressed={side === which}
+                    onClick={() => setSide(which)}
+                    className="min-h-12 h-auto whitespace-normal"
+                  >
+                    {which === 'source' ? source.name : target.name}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+            <label className="block space-y-2 text-sm font-medium">
+              {copy.seconds}
+              <input
+                type="number"
+                inputMode="numeric"
+                min={5}
+                max={120}
+                step={1}
+                value={seconds}
+                disabled={busy}
+                onChange={(e) => setSeconds(e.target.value)}
+                className="block h-11 w-full rounded-xl border border-brand/25 bg-background px-3 text-base"
+              />
+            </label>
+            <p className="rounded-xl bg-brand/5 p-3 text-sm leading-relaxed">{copy.rules}</p>
+            <p className="text-sm text-muted-foreground">{copy.flow}</p>
+            <p className="text-xs text-muted-foreground">
+              {t.words.title}: {Math.min(eligible.length, 100)} / {eligible.length}
+            </p>
+            <Button
+              className="min-h-12 w-full"
+              disabled={busy || !validSeconds || !eligible.length}
+              onClick={() => void prepare()}
+            >
+              {busy ? t.common.loading : t.test.start}
+            </Button>
+          </div>
+        )}
+        {active && (
+          <>
+            <div className="flex items-center justify-between text-sm">
+              <span>
+                {info.name} · {(view?.index ?? 0) + 1} / {round.words.length}
+              </span>
+              <span className="font-semibold tabular-nums">
+                {view?.secondsLeft ?? round.seconds} s
+              </span>
+            </div>
+            <progress
+              aria-label={copy.seconds}
+              className="h-2 w-full accent-blue-600"
+              max={round.seconds}
+              value={view?.secondsLeft ?? round.seconds}
+            />
+            {!view || view.phase === 'ready' ? (
+              <div className="space-y-3 py-4 text-center">
+                <p className="text-sm">{copy.ready}</p>
+                <Button onClick={begin} className="min-h-12 gap-2">
+                  <Volume2 aria-hidden="true" />
+                  {copy.play}
+                </Button>
+              </div>
+            ) : (
+              <>
+                <div className="flex min-h-12 flex-wrap items-center justify-center gap-2">
+                  {view.phase === 'paused' ? (
+                    <Button onClick={begin} className="min-h-11 gap-2">
+                      <Play aria-hidden="true" />
+                      {copy.resume}
+                    </Button>
+                  ) : (
+                    <>
+                      <Button
+                        variant="outline"
+                        disabled={view.phase !== 'writing'}
+                        onClick={() => runner.current?.replay()}
+                        className="min-h-11 gap-2"
+                      >
+                        <Volume2 aria-hidden="true" />
+                        {copy.repeat}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        onClick={() => runner.current?.pause()}
+                        className="min-h-11 gap-2"
+                      >
+                        <Pause aria-hidden="true" />
+                        {copy.pause}
+                      </Button>
+                    </>
+                  )}
+                </div>
+                <p
+                  role="status"
+                  className={view.phase === 'writing' ? 'sr-only' : 'text-center text-sm'}
+                >
+                  {view.audioError
+                    ? copy.unavailable
+                    : view.phase === 'speaking'
+                      ? copy.speaking
+                      : view.phase === 'paused'
+                        ? copy.paused
+                        : '\u00a0'}
+                </p>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    runner.current?.next();
+                  }}
+                  className="space-y-3"
+                >
+                  <AnswerKeyboard
+                    inputRef={input}
+                    value={view.draft}
+                    onChange={(value) => runner.current?.setAnswer(value)}
+                    languageCode={info.code}
+                    disabled={view.phase === 'paused'}
+                    hidden={view.phase === 'paused'}
+                  />
+                  <Button
+                    type="submit"
+                    variant="outline"
+                    className="min-h-11 w-full"
+                    disabled={view.phase !== 'writing'}
+                  >
+                    {t.test.nextQuestion}
+                  </Button>
+                </form>
+              </>
+            )}
+          </>
+        )}
+        {round && view?.phase === 'finished' && !results && (
+          <div className="space-y-3" role="status">
+            <p>
+              {copy.checking} {checked} / {round.words.length}
+            </p>
+            {!busy && error && <Button onClick={() => void check(round)}>{copy.retry}</Button>}
+          </div>
+        )}
+        {round && results && (
+          <div className="space-y-4">
+            <div className="rounded-2xl bg-brand/5 p-4 text-center">
+              <p className="text-3xl font-bold">
+                {Math.round((results.filter((r) => r.correct).length / results.length) * 100)}%
+              </p>
+              <p>
+                {results.filter((r) => r.correct).length} {t.test.correctCount} / {results.length}
+              </p>
+              <p className="text-sm">
+                +{results.reduce((sum, r) => sum + r.earned, 0)} {rewardCopy.points}
+              </p>
+            </div>
+            {progressFailed && (
+              <p role="alert" className="text-sm text-destructive">
+                {t.errors.saveProgress}
+              </p>
+            )}
+            <h2 className="font-semibold">
+              {copy.errors}: {results.filter((r) => !r.correct).length}
+            </h2>
+            <ol className="space-y-2">
+              {results.map((r, index) => (!r.correct ? resultRow(index) : null))}
+            </ol>
+            <details>
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-brand">
+                {copy.allAnswers}
+              </summary>
+              <ol className="space-y-2">{results.map((_, index) => resultRow(index))}</ol>
+            </details>
+            <Button className="min-h-12 w-full" onClick={reset}>
+              {t.test.start}
+            </Button>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}

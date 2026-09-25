@@ -1,3 +1,4 @@
+import { leafKey } from '@/features/knowledge-tree/model';
 import {
   getDictionaryDataset,
   getLearningDictionaryKey,
@@ -40,6 +41,7 @@ export type DailyReviewLanguageOverview = {
   representativePair: LanguagePair;
   pairCount: number;
   wordCount: number;
+  leafCount: number;
   dueCount: number;
   newCount: number;
   todayCount: number;
@@ -312,6 +314,7 @@ export async function getDailyReviewOverview(): Promise<DailyReviewOverview> {
       representativePair,
       pairCount: pairsById.size,
       wordCount: occurrences.length,
+      leafCount: new Set(occurrences.map(item => leafKey(item.wordEntry))).size,
       dueCount,
       newCount,
       todayCount: queue.length,

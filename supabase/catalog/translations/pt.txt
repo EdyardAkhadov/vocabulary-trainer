@@ -1,0 +1,60 @@
+olá|Olá, chamo-me Anna.
+adeus|Adeus, até amanhã!
+por favor|Um copo de água, por favor.
+obrigado|Obrigado pela tua ajuda.
+sim|Sim, estou pronto.
+não|Não, não estou cansado.
+nome|Ela chama-se Anna.
+amigo|O meu amigo mora perto de mim.
+família|A minha família vive numa cidade pequena.
+mãe|A minha mãe trabalha numa loja.
+pai|O meu pai está em casa.
+criança|A criança está a brincar no jardim.
+professor|O nosso professor fala inglês.
+estudante|Sou estudante.
+ser / estar|Quero ser professor.
+ter|Tenho uma bicicleta.
+ir|Vou à escola todos os dias.
+ajudar|Podes ajudar-me, por favor?
+falar|Falamos inglês na escola.
+aprender|Quero aprender inglês.
+maçã|Como uma maçã todas as manhãs.
+banana|Há uma banana na minha mala.
+laranja|Queres uma laranja?
+ovo|Como um ovo ao pequeno-almoço.
+batata|Põe uma batata na sopa.
+tomate|Corta o tomate em pedaços pequenos.
+sanduíche|Levo uma sanduíche para o trabalho.
+água|Bebe um pouco de água, por favor.
+leite|Há leite no frigorífico.
+pão|Precisamos de pão.
+arroz|Comemos arroz com legumes.
+queijo|Gosto de queijo no pão.
+chá|Queres um pouco de chá?
+café|Bebo café de manhã.
+carne|Ele não come carne.
+sumo|As crianças bebem sumo de maçã.
+manteiga|Põe um pouco de manteiga no pão.
+açúcar|Não ponho açúcar no chá.
+sal|Esta sopa precisa de um pouco de sal.
+comida|A comida está pronta.
+casa|Vivem numa casa pequena.
+apartamento|O nosso apartamento tem dois quartos.
+divisão|Esta divisão está muito quente.
+cozinha|O meu pai está na cozinha.
+casa de banho|A casa de banho fica no andar de cima.
+quarto|O meu quarto tem uma janela grande.
+porta|Fecha a porta, por favor.
+janela|Abre a janela, por favor.
+parede|Há um quadro na parede.
+chão|A minha mala está no chão.
+mesa|Os pratos estão na mesa.
+cadeira|Senta-te nesta cadeira.
+cama|O gato está na cama.
+sofá|Sentamo-nos no sofá depois do jantar.
+candeeiro|O candeeiro está ao lado da minha cama.
+chave|Não consigo encontrar a minha chave.
+jardim|Há flores no jardim.
+telhado|O telhado da casa é vermelho.
+prateleira|Os livros estão na prateleira.
+armário|As chávenas estão no armário.

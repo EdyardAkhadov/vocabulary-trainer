@@ -1,3 +1,5 @@
+import { ColorPalettePicker } from '@/features/collection-colors/ColorPalettePicker';
+import { normalizePairColorKey, type PairColorKey } from '@/entities/language-pair/colors';
 import { useState, type FormEvent } from 'react';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
@@ -40,13 +42,24 @@ export function EditLanguagePairForm({
   const { language: appLanguage, t } = useAppLanguage();
   const semantics = pairSemantics[appLanguage];
   const [sourceChoice, setSourceChoice] = useState(
-    languagePair.source_language_custom ? CUSTOM_LANGUAGE_VALUE : languagePair.source_language_id ?? '',
+    languagePair.source_language_custom
+      ? CUSTOM_LANGUAGE_VALUE
+      : (languagePair.source_language_id ?? ''),
   );
   const [targetChoice, setTargetChoice] = useState(
-    languagePair.target_language_custom ? CUSTOM_LANGUAGE_VALUE : languagePair.target_language_id ?? '',
+    languagePair.target_language_custom
+      ? CUSTOM_LANGUAGE_VALUE
+      : (languagePair.target_language_id ?? ''),
   );
-  const [sourceCustomName, setSourceCustomName] = useState(languagePair.source_language_custom ?? '');
-  const [targetCustomName, setTargetCustomName] = useState(languagePair.target_language_custom ?? '');
+  const [sourceCustomName, setSourceCustomName] = useState(
+    languagePair.source_language_custom ?? '',
+  );
+  const [targetCustomName, setTargetCustomName] = useState(
+    languagePair.target_language_custom ?? '',
+  );
+  const [colorKey, setColorKey] = useState<PairColorKey | null>(
+    normalizePairColorKey(languagePair.color_key),
+  );
   const [name, setName] = useState(languagePair.name);
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -88,7 +101,8 @@ export function EditLanguagePairForm({
     const sameCustom =
       source.customName &&
       target.customName &&
-      source.customName.localeCompare(target.customName, undefined, { sensitivity: 'accent' }) === 0;
+      source.customName.localeCompare(target.customName, undefined, { sensitivity: 'accent' }) ===
+        0;
 
     if (samePredefined || sameCustom) {
       onError(t.validation.differentLanguages);
@@ -102,6 +116,7 @@ export function EditLanguagePairForm({
         source,
         target,
         name.trim(),
+        colorKey ?? undefined,
       );
       onUpdated(updatedPair);
     } catch (err) {
@@ -208,11 +223,28 @@ export function EditLanguagePairForm({
           />
         </div>
 
+        <ColorPalettePicker
+          value={colorKey}
+          onChange={setColorKey}
+          name={name}
+          disabled={isUpdating}
+        />
+
         <div className="grid grid-cols-2 gap-2 sm:flex">
-          <Button type="submit" disabled={isUpdating} className="min-h-11 w-full sm:w-auto sm:min-w-32">
+          <Button
+            type="submit"
+            disabled={isUpdating}
+            className="min-h-11 w-full sm:w-auto sm:min-w-32"
+          >
             {isUpdating ? t.common.saving : t.common.saveChanges}
           </Button>
-          <Button type="button" variant="outline" className="min-h-11 w-full sm:w-auto sm:min-w-32" onClick={onCancel} disabled={isUpdating}>
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-11 w-full sm:w-auto sm:min-w-32"
+            onClick={onCancel}
+            disabled={isUpdating}
+          >
             {t.common.cancel}
           </Button>
         </div>
