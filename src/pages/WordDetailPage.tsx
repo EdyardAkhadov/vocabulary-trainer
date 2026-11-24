@@ -1,6 +1,7 @@
+import { LearnedSwitch } from '@/widgets/word-entries/LearnedSwitch';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Check, Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 
 import { useAppLanguage } from '@/app/providers/LanguageProvider';
 import { Button } from '@/components/ui/button';
@@ -360,26 +361,13 @@ export function WordDetailPage() {
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)]">
-            <Button
-              type="button"
-              className={cn(
-                'col-span-2 h-10 gap-2 sm:col-span-1 sm:h-9',
-                detailData.isLearned
-                  ? 'border border-emerald-600/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-400'
-                  : 'bg-emerald-600 text-white hover:bg-emerald-700',
-              )}
+            <LearnedSwitch
+              checked={detailData.isLearned}
               disabled={isUpdatingLearned}
-              onClick={() => {
-                void handleLearnedChange();
-              }}
-            >
-              <Check aria-hidden="true" />
-              {isUpdatingLearned
-                ? t.common.saving
-                : detailData.isLearned
-                  ? t.words.markLearning
-                  : t.words.markLearned}
-            </Button>
+              label={t.words.learned}
+              word={detailData.wordEntry.source_text}
+              onToggle={() => void handleLearnedChange()}
+            />
             <Button
               type="button"
               variant="outline"

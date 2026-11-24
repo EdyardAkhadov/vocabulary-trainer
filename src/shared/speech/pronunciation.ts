@@ -50,6 +50,11 @@ export function isEnglishPronunciationLanguage(
 }
 
 const LANGUAGE_NAME_CODES: Record<string, string> = {
+  українська: 'uk', 'українська мова': 'uk', русский: 'ru', английский: 'en', англійська: 'en',
+  español: 'es', français: 'fr', deutsch: 'de', italiano: 'it', português: 'pt', polski: 'pl',
+  türkçe: 'tr', 日本語: 'ja', 한국어: 'ko', 中文: 'zh', العربية: 'ar', हिन्दी: 'hi',
+  nederlands: 'nl', svenska: 'sv', suomi: 'fi', dansk: 'da', norsk: 'no', čeština: 'cs',
+  română: 'ro', ελληνικά: 'el', עברית: 'he', ไทย: 'th', 'tiếng việt': 'vi', 'bahasa indonesia': 'id',
   english: 'en', spanish: 'es', french: 'fr', german: 'de', italian: 'it', portuguese: 'pt',
   chinese: 'zh', japanese: 'ja', korean: 'ko', arabic: 'ar', hindi: 'hi', turkish: 'tr',
   polish: 'pl', dutch: 'nl', russian: 'ru', ukrainian: 'uk', indonesian: 'id', vietnamese: 'vi',
@@ -68,19 +73,27 @@ export function resolveSpeechLocale(
 ) {
   const normalizedPreferredLocale = normalizeEnglishPronunciationLocale(preferredLocale);
 
-  if (normalizedPreferredLocale) {
-    return normalizedPreferredLocale;
-  }
-
-  const normalizedCode = languageCode?.trim().toLocaleLowerCase();
-
-  if (normalizedCode && SPEECH_LOCALES[normalizedCode]) {
-    return SPEECH_LOCALES[normalizedCode];
-  }
-
   const normalizedName = languageName ? normalizeLanguageName(languageName) : '';
-  const codeFromName = LANGUAGE_NAME_CODES[normalizedName];
-  return codeFromName ? SPEECH_LOCALES[codeFromName] : undefined;
+  const code = languageCode?.trim() || (Object.hasOwn(LANGUAGE_NAME_CODES, normalizedName)
+    ? LANGUAGE_NAME_CODES[normalizedName] : undefined);
+  if (!code || !/^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(code)) return undefined;
+  const tag = code.replaceAll('_', '-');
+  if (normalizedPreferredLocale && /^en(?:-|$)/i.test(tag)) return normalizedPreferredLocale;
+  return SPEECH_LOCALES[tag.toLowerCase()] ?? tag;
+}
+
+export function selectPronunciationVoice<T>(voices: readonly T[], languageOf: (voice: T) => string, requested?: string, strict = false) {
+  if (!requested) return undefined;
+  const normalize = (value: string) => value.replaceAll('_', '-').toLowerCase();
+  const tag = normalize(requested);
+  const exact = voices.find((voice) => normalize(languageOf(voice)) === tag);
+  if (exact || strict) return exact;
+  const [base] = tag.split('-');
+  const script = tag.split('-').find((part) => part.length === 4);
+  return voices.find((voice) => {
+    const parts = normalize(languageOf(voice)).split('-');
+    return parts[0] === base && (!script || parts.includes(script));
+  });
 }
 
 export function isSpeechSynthesisAvailable() {
@@ -112,16 +125,11 @@ export function speakPronunciation(
   const utterance = new SpeechSynthesisUtterance(trimmed);
   utterance.rate = options?.rate ?? 0.9;
 
-  if (locale) {
-    utterance.lang = locale;
-
-    const voices = window.speechSynthesis.getVoices();
-    const exactVoice = voices.find((voice) => voice.lang.toLocaleLowerCase() === locale.toLocaleLowerCase());
-    const languagePrefix = locale.split('-')[0]?.toLocaleLowerCase();
-    const languageVoice = voices.find((voice) => voice.lang.toLocaleLowerCase().startsWith(`${languagePrefix}-`));
-    const hasExplicitEnglishVariant = normalizeEnglishPronunciationLocale(options?.preferredLocale) !== null;
-    utterance.voice = exactVoice ?? (hasExplicitEnglishVariant ? null : languageVoice ?? null);
-  }
+  const voice = selectPronunciationVoice(window.speechSynthesis.getVoices(), v => v.lang, locale,
+    !!locale && locale === normalizeEnglishPronunciationLocale(options?.preferredLocale));
+  if (!voice) return null;
+  utterance.lang = voice.lang;
+  utterance.voice = voice;
 
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utterance);

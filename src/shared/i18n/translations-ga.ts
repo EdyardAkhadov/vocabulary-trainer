@@ -276,8 +276,7 @@ export const irishTranslation: TranslationDictionary = {
     resetTitle: 'Cruthaigh focal faire nua',
     changePassword: 'Athraigh focal faire',
     changing: 'Á athrú...',
-    changed: 'Athraíodh d’fhocal faire',
-    signIn: 'Logáil isteach',
+    invalidLink: 'Tá an nasc athshocraithe focal faire seo neamhbhailí nó imithe in éag.',
     changeError: 'Níorbh fhéidir an focal faire a athrú',
   },
 };

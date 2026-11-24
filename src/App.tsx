@@ -15,6 +15,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router'
 
 import { AppLayout } from '@/app/layouts/AppLayout';
 import { useAuth } from '@/app/providers/AuthProvider';
+import { PASSWORD_RESET_PATH } from '@/lib/supabase';
 import { AboutPage } from '@/pages/AboutPage';
 import { AccountPage } from '@/pages/AccountPage';
 import { CardsPage } from '@/pages/CardsPage';
@@ -97,7 +98,7 @@ function AppRoutes() {
         }
       />
       <Route
-        path="/reset-password"
+        path={PASSWORD_RESET_PATH}
         element={
           <div className="vocab-page-enter">
             <ResetPasswordPage />

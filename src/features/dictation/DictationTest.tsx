@@ -27,7 +27,7 @@ import {
   type DictationMode,
   type DictationSide,
   type DictationSnapshot,
-} from './runner';
+} from '@/shared/speech/dictation-runner';
 import { playDictation, waitForDictationVoices } from './speech';
 
 type LanguageInfo = { name: string; code?: string; speechName?: string | null };

@@ -1,3 +1,4 @@
+import { LearnedSwitch } from '@/widgets/word-entries/LearnedSwitch';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
@@ -136,7 +137,7 @@ export function WordEntryList({
                 />
 
                 <div className="pointer-events-none relative z-10">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center justify-between gap-3">
                   <span
                     className={
                       isLearned
@@ -147,9 +148,14 @@ export function WordEntryList({
                     {isLearned ? `✓ ${t.words.learned}` : t.words.learning}
                   </span>
 
-                  <span className="inline-flex min-h-8 items-center px-2 text-xs font-semibold text-brand transition-transform group-hover:translate-x-0.5">
-                    {t.wordDetails.viewDetails} →
-                  </span>
+                  <LearnedSwitch
+                    compact
+                    checked={isLearned}
+                    disabled={isUpdatingLearned}
+                    label={t.words.learned}
+                    word={wordEntry.source_text}
+                    onToggle={() => onLearnedChange(wordEntry, !isLearned)}
+                  />
                 </div>
 
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -223,26 +229,7 @@ export function WordEntryList({
                   </div>
                 )}
 
-                <div className="pointer-events-auto relative z-20 mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className={cn(
-                      'col-span-2 min-h-11 sm:col-span-1',
-                      isLearned
-                        ? 'border-emerald-600/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-400'
-                        : 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white',
-                    )}
-                    disabled={isUpdatingLearned}
-                    onClick={() => onLearnedChange(wordEntry, !isLearned)}
-                  >
-                    {isUpdatingLearned
-                      ? t.common.saving
-                      : isLearned
-                        ? t.words.markLearning
-                        : t.words.markLearned}
-                  </Button>
-
+                <div className="pointer-events-auto relative z-20 mt-4 grid grid-cols-2 gap-2">
                   <Button type="button" variant="outline" className="min-h-11" onClick={() => onEdit(wordEntry)}>
                     {t.common.edit}
                   </Button>

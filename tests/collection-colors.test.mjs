@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import ts from 'typescript';
+import * as colorKeys from '../src/shared/knowledge-tree/colors.ts';
 const require = createRequire(import.meta.url);
 function load(path, mocks = {}) {
   const code = ts.transpileModule(readFileSync(new URL(path, import.meta.url), 'utf8'), {
@@ -12,7 +13,9 @@ function load(path, mocks = {}) {
   new Function('require', 'exports', code)((name) => mocks[name] ?? require(name), exports);
   return exports;
 }
-const colors = load('../src/entities/language-pair/colors.ts');
+const colors = load('../src/entities/language-pair/colors.ts', {
+  '../../shared/knowledge-tree/colors': colorKeys,
+});
 const { collectionColors } = load('../src/shared/i18n/collection-colors.ts');
 
 function apiFixture() {

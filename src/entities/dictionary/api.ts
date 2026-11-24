@@ -1,3 +1,5 @@
+import { getLearningDictionaryKey } from '@/shared/knowledge-tree/dictionary-key';
+export { getLearningDictionaryKey } from '@/shared/knowledge-tree/dictionary-key';
 import { getLanguagePairs, type LanguagePair } from '@/entities/language-pair/api';
 import { getLanguages } from '@/entities/language/api';
 import { getTopics, type Topic } from '@/entities/topic/api';
@@ -31,30 +33,6 @@ const LEADING_ARTICLES_BY_LANGUAGE: Record<string, string[]> = {
   nl: ['de', 'het', 'een'],
   ga: ['an', 'na'],
 };
-
-function normalizeLanguageName(value: string) {
-  return value.trim().toLocaleLowerCase();
-}
-
-/**
- * A shared dictionary is keyed by the language being learned (language 1 / source).
- * Multiple pairs such as Russian → English and Spanish → English therefore stay
- * separate, while English → Russian and English → Spanish are merged into one
- * English vocabulary dictionary.
- */
-export function getLearningDictionaryKey(pair: LanguagePair) {
-  if (pair.source_language_id) {
-    return `id:${pair.source_language_id}`;
-  }
-
-  const customName = pair.source_language_custom?.trim();
-
-  if (!customName) {
-    return `pair:${pair.id}`;
-  }
-
-  return `custom:${normalizeLanguageName(customName)}`;
-}
 
 export function normalizeDictionaryWord(value: string) {
   return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
@@ -118,9 +96,7 @@ function isSingleAdjacentTransposition(left: string, right: string) {
 
   const [first, second] = differingIndexes;
 
-  return second === first + 1
-    && left[first] === right[second]
-    && left[second] === right[first];
+  return second === first + 1 && left[first] === right[second] && left[second] === right[first];
 }
 
 function levenshteinDistance(left: string, right: string) {

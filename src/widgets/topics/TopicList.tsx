@@ -15,7 +15,7 @@ import type { Topic } from '@/entities/topic/api';
 import { cn } from '@/lib/utils';
 import { getWordListCopy } from '@/shared/i18n/word-list-translations';
 
-type CollectionSort = 'newest' | 'oldest' | 'name-asc' | 'name-desc';
+import { sortCollections, type CollectionSort } from '@/shared/word-list/collection-sort';
 
 type TopicListProps = {
   topics: Topic[];
@@ -29,19 +29,7 @@ export function TopicList({ topics, pairColorKey, onAdd, onEdit, onDelete }: Top
   const { language, t } = useAppLanguage();
   const copy = getWordListCopy(language);
   const [sort, setSort] = useState<CollectionSort>('newest');
-  const visibleTopics = useMemo(
-    () =>
-      [...topics].sort((left, right) => {
-        if (sort === 'oldest')
-          return new Date(left.created_at).getTime() - new Date(right.created_at).getTime();
-        if (sort === 'name-asc')
-          return left.name.localeCompare(right.name, undefined, { sensitivity: 'base' });
-        if (sort === 'name-desc')
-          return right.name.localeCompare(left.name, undefined, { sensitivity: 'base' });
-        return new Date(right.created_at).getTime() - new Date(left.created_at).getTime();
-      }),
-    [sort, topics],
-  );
+  const visibleTopics = useMemo(() => sortCollections(topics, sort), [topics, sort]);
   const sortItems = [
     { value: 'newest', label: copy.newest },
     { value: 'oldest', label: copy.oldest },

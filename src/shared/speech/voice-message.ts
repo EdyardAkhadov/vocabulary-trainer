@@ -1,0 +1,18 @@
+export const voiceUnavailable = {
+  en: 'No matching voice is available. Check the language and voices in your device settings.',
+  ru: 'Подходящий голос недоступен. Проверь язык и установленные голоса в настройках устройства.',
+  uk: 'Відповідний голос недоступний. Перевір мову й установлені голоси в налаштуваннях пристрою.',
+  de: 'Keine passende Stimme verfügbar. Prüfe die Sprache und die Stimmen in den Geräteeinstellungen.',
+  es: 'No hay una voz compatible. Revisa el idioma y las voces en los ajustes del dispositivo.',
+  fr: 'Aucune voix compatible. Vérifiez la langue et les voix dans les réglages de votre appareil.',
+  it: 'Nessuna voce compatibile. Controlla la lingua e le voci nelle impostazioni del dispositivo.',
+  pt: 'Nenhuma voz compatível disponível. Verifique o idioma e as vozes nas definições do dispositivo.',
+  pl: 'Brak odpowiedniego głosu. Sprawdź język i głosy w ustawieniach urządzenia.',
+  tr: 'Uygun ses bulunamadı. Cihaz ayarlarında dili ve yüklü sesleri kontrol edin.',
+  zh: '没有可用的匹配语音。请在设备设置中检查语言和语音。',
+  ja: '対応する音声がありません。端末の設定で言語と音声を確認してください。',
+  ko: '일치하는 음성이 없습니다. 기기 설정에서 언어와 음성을 확인하세요.',
+  ar: 'لا يتوفر صوت مطابق. تحقّق من اللغة والأصوات في إعدادات الجهاز.',
+  hi: 'उपयुक्त आवाज़ उपलब्ध नहीं है। डिवाइस की सेटिंग में भाषा और आवाज़ें जाँचें।',
+  ga: 'Níl guth oiriúnach ar fáil. Seiceáil an teanga agus na guthanna i socruithe do ghléis.',
+};

@@ -281,8 +281,7 @@ export const extraTranslations: Record<
       "resetTitle": "Créer un nouveau mot de passe",
       "changePassword": "Changer le mot de passe",
       "changing": "Modification...",
-      "changed": "Votre mot de passe a été modifié",
-      "signIn": "Se connecter",
+      "invalidLink": "Ce lien de réinitialisation du mot de passe est invalide ou a expiré.",
       "changeError": "Impossible de modifier le mot de passe"
     }
   },
@@ -562,8 +561,7 @@ export const extraTranslations: Record<
       "resetTitle": "Crea nuova password",
       "changePassword": "Cambia password",
       "changing": "Modifica...",
-      "changed": "La password è stata modificata",
-      "signIn": "Accedi",
+      "invalidLink": "Questo link per reimpostare la password non è valido o è scaduto.",
       "changeError": "Impossibile modificare la password"
     }
   },
@@ -843,8 +841,7 @@ export const extraTranslations: Record<
       "resetTitle": "Criar nova palavra-passe",
       "changePassword": "Alterar palavra-passe",
       "changing": "A alterar...",
-      "changed": "A sua palavra-passe foi alterada",
-      "signIn": "Iniciar sessão",
+      "invalidLink": "Esta ligação para redefinir a palavra-passe é inválida ou expirou.",
       "changeError": "Não foi possível alterar a palavra-passe"
     }
   },
@@ -1124,8 +1121,7 @@ export const extraTranslations: Record<
       "resetTitle": "Utwórz nowe hasło",
       "changePassword": "Zmień hasło",
       "changing": "Zmienianie...",
-      "changed": "Hasło zostało zmienione",
-      "signIn": "Zaloguj się",
+      "invalidLink": "Ten link do resetowania hasła jest nieprawidłowy lub wygasł.",
       "changeError": "Nie udało się zmienić hasła"
     }
   },
@@ -1405,8 +1401,7 @@ export const extraTranslations: Record<
       "resetTitle": "Yeni şifre oluştur",
       "changePassword": "Şifreyi değiştir",
       "changing": "Değiştiriliyor...",
-      "changed": "Şifren değiştirildi",
-      "signIn": "Giriş yap",
+      "invalidLink": "Bu şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
       "changeError": "Şifre değiştirilemedi"
     }
   },
@@ -1686,8 +1681,7 @@ export const extraTranslations: Record<
       "resetTitle": "创建新密码",
       "changePassword": "更改密码",
       "changing": "更改中...",
-      "changed": "你的密码已更改",
-      "signIn": "登录",
+      "invalidLink": "此密码重置链接无效或已过期。",
       "changeError": "更改密码失败"
     }
   },
@@ -1967,8 +1961,7 @@ export const extraTranslations: Record<
       "resetTitle": "新しいパスワードを作成",
       "changePassword": "パスワードを変更",
       "changing": "変更中...",
-      "changed": "パスワードを変更しました",
-      "signIn": "ログイン",
+      "invalidLink": "このパスワード再設定リンクは無効か、期限切れです。",
       "changeError": "パスワードを変更できませんでした"
     }
   },
@@ -2248,8 +2241,7 @@ export const extraTranslations: Record<
       "resetTitle": "새 비밀번호 만들기",
       "changePassword": "비밀번호 변경",
       "changing": "변경 중...",
-      "changed": "비밀번호가 변경되었습니다",
-      "signIn": "로그인",
+      "invalidLink": "이 비밀번호 재설정 링크가 유효하지 않거나 만료되었습니다.",
       "changeError": "비밀번호를 변경하지 못했습니다"
     }
   },
@@ -2529,8 +2521,7 @@ export const extraTranslations: Record<
       "resetTitle": "إنشاء كلمة مرور جديدة",
       "changePassword": "تغيير كلمة المرور",
       "changing": "جارٍ التغيير...",
-      "changed": "تم تغيير كلمة المرور",
-      "signIn": "تسجيل الدخول",
+      "invalidLink": "رابط إعادة تعيين كلمة المرور غير صالح أو انتهت صلاحيته.",
       "changeError": "تعذر تغيير كلمة المرور"
     }
   },
@@ -2810,8 +2801,7 @@ export const extraTranslations: Record<
       "resetTitle": "नया पासवर्ड बनाएँ",
       "changePassword": "पासवर्ड बदलें",
       "changing": "बदला जा रहा है...",
-      "changed": "आपका पासवर्ड बदल गया है",
-      "signIn": "साइन इन",
+      "invalidLink": "पासवर्ड रीसेट करने का यह लिंक अमान्य है या इसकी समय-सीमा समाप्त हो गई है।",
       "changeError": "पासवर्ड नहीं बदला जा सका"
     }
   },

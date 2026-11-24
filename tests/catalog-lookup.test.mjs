@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import ts from 'typescript';
+import * as languageDetails from '../src/shared/word-list/language-details.ts';
 const require = createRequire(import.meta.url);
 function load(path, mocks = {}) {
   const exports = {};
@@ -114,6 +115,7 @@ test('Creation uses protected RPC for catalog words and normalizes edited fields
   const calls = [];
   const row = { id: 'saved', language_details: [], pronunciation_locale: 'en-GB' };
   const { createWordEntryWithInput } = load('../src/entities/word-entry/api.ts', {
+    '@/shared/word-list/language-details': languageDetails,
     '@/lib/supabase': {
       supabase: {
         rpc: async (...args) => {

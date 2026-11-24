@@ -11,7 +11,7 @@ import type { Language } from '@/entities/language/api';
 import { cn } from '@/lib/utils';
 import { getWordListCopy } from '@/shared/i18n/word-list-translations';
 
-type CollectionSort = 'newest' | 'oldest' | 'name-asc' | 'name-desc';
+import { sortCollections, type CollectionSort } from '@/shared/word-list/collection-sort';
 
 type LanguagePairListProps = {
   languagePairs: LanguagePair[];
@@ -29,12 +29,7 @@ export function LanguagePairList({
   const { language: appLanguage, t } = useAppLanguage();
   const copy = getWordListCopy(appLanguage);
   const [sort, setSort] = useState<CollectionSort>('newest');
-  const visiblePairs = useMemo(() => [...languagePairs].sort((left, right) => {
-    if (sort === 'oldest') return new Date(left.created_at).getTime() - new Date(right.created_at).getTime();
-    if (sort === 'name-asc') return left.name.localeCompare(right.name, undefined, { sensitivity: 'base' });
-    if (sort === 'name-desc') return right.name.localeCompare(left.name, undefined, { sensitivity: 'base' });
-    return new Date(right.created_at).getTime() - new Date(left.created_at).getTime();
-  }), [languagePairs, sort]);
+  const visiblePairs = useMemo(() => sortCollections(languagePairs, sort), [languagePairs, sort]);
   const sortItems = [
     { value: 'newest', label: copy.newest },
     { value: 'oldest', label: copy.oldest },

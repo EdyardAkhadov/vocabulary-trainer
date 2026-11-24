@@ -21,7 +21,72 @@ function load(path, mocks = {}) {
   new Function('require', 'exports', output)((name) => mocks[name] ?? require(name), exports);
   return exports;
 }
-const model = load('../src/features/dictation/runner.ts');
+const model = load('../src/shared/speech/dictation-runner.ts');
+
+test('Native playback waits for the selected voice, and cancelled audio cannot advance the runner', async () => {
+  const utterances = [];
+  let stops = 0;
+  const voices = [
+    { language: 'en-US', identifier: 'us' },
+    { language: 'en-GB', identifier: 'gb' },
+  ];
+  const { createSpeechPlayer, dictationVoice, loadDictationVoices } = load(
+    '../mobile/src/features/dictation/speech.ts',
+    {
+      'expo-speech': {
+        getAvailableVoicesAsync: async () => voices,
+        speak: (text, options) => utterances.push({ text, options }),
+        stop: async () => {
+          stops++;
+        },
+      },
+      '../../../../src/shared/speech/pronunciation': pronunciation,
+    },
+  );
+  const available = await loadDictationVoices();
+  assert.equal(dictationVoice(available, 'en', undefined, 'en-GB').identifier, 'gb');
+  assert.equal(dictationVoice(available.slice(0, 1), 'en', undefined, 'en-GB'), undefined);
+  assert.equal(dictationVoice(available, 'uk'), undefined);
+
+  const play = createSpeechPlayer();
+  const speaker = (_index, done, failed) =>
+    play('an apple', Promise.resolve(available[1]), done, failed);
+  const runner = new model.DictationRunner(
+    1,
+    15,
+    speaker,
+    () => {},
+    () => {},
+  );
+  const flush = () => new Promise((resolve) => setImmediate(resolve));
+  try {
+    runner.start();
+    await flush();
+    assert.equal(utterances[0].text, 'an apple');
+    assert.equal(utterances[0].options.voice, 'gb');
+    utterances[0].options.onStart();
+    assert.equal(runner.snapshot().phase, 'speaking');
+    runner.pause();
+    utterances[0].options.onDone();
+    assert.equal(runner.snapshot().phase, 'paused');
+    assert.equal(stops, 1);
+
+    runner.start();
+    await flush();
+    utterances[1].options.onDone();
+    assert.equal(runner.snapshot().phase, 'writing');
+  } finally {
+    runner.dispose();
+  }
+});
+
+test('A scoped mobile dictation excludes translations ambiguous in the full collection', () => {
+  const word = { source_text: 'bank', target_text: 'financial institution' };
+  const pool = [word, { source_text: ' BANK ', target_text: 'river edge' }];
+  assert.deepEqual(model.eligibleDictation([word], 'source', 'translate', pool), []);
+  assert.deepEqual(model.eligibleDictation([word], 'source', 'transcribe', pool), [word]);
+});
+
 test('Browser speech uses the chosen voice, ends before the countdown callback, and detaches on cancellation', () => {
   const originalWindow = globalThis.window;
   const utterances = [];
@@ -326,7 +391,7 @@ test('Full UI flow checks nothing until completion, preserves articles, and retr
     '@/shared/i18n/dictation-options': { getDictationOptions },
     '@/shared/i18n/rewards': { getRewardsCopy: () => ({ points: 'coins' }) },
     '@/shared/speech/pronunciation': pronunciation,
-    './runner': { ...model, DictationRunner: Runner },
+    '@/shared/speech/dictation-runner': { ...model, DictationRunner: Runner },
     './speech': { playDictation: () => {}, waitForDictationVoices: async () => {} },
   }).DictationTest;
   globalThis.window = {

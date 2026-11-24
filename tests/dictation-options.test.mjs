@@ -21,7 +21,7 @@ function load(path, mocks = {}) {
   new Function('require', 'exports', output)((name) => mocks[name] ?? require(name), exports);
   return exports;
 }
-const model = load('../src/features/dictation/runner.ts');
+const model = load('../src/shared/speech/dictation-runner.ts');
 const copy = getDictationCopy('en'),
   options = getDictationOptions('en');
 const word = { id: 'one', source_text: 'an apple', target_text: 'яблуко' };
@@ -105,7 +105,7 @@ function ui({ available = true, failPlayback = false } = {}) {
     '@/shared/i18n/dictation-options': { getDictationOptions },
     '@/shared/i18n/rewards': { getRewardsCopy: () => ({ points: 'coins' }) },
     '@/shared/speech/pronunciation': pronunciation,
-    './runner': { ...model, DictationRunner: Runner },
+    '@/shared/speech/dictation-runner': { ...model, DictationRunner: Runner },
     './speech': {
       waitForDictationVoices: async () => {},
       playDictation: (text, voice, done, failed) => {

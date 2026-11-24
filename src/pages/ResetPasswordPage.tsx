@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/button';
 import { PublicMobileMenu } from '@/features/legal/PublicMobileMenu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PasswordRequirements } from '@/features/auth/PasswordRequirements';
-import { supabase } from '@/lib/supabase';
+import { clearPasswordRecoverySession, hasPasswordRecoverySession, supabase } from '@/lib/supabase';
 import { detectBrowserLanguage } from '@/shared/i18n/detect-language';
 import { translations, type AppLanguage } from '@/shared/i18n/translations';
 import { validatePassword } from '@/shared/utils/password';
@@ -14,6 +14,7 @@ import { validatePassword } from '@/shared/utils/password';
 export function ResetPasswordPage() {
   const [language] = useState<AppLanguage>(detectBrowserLanguage);
   const t = translations[language];
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -26,9 +27,26 @@ export function ResetPasswordPage() {
 
   const [error, setError] = useState<string | null>(null);
 
-  const [success, setSuccess] = useState(false);
+  const [recoveryStatus, setRecoveryStatus] = useState<'checking' | 'ready' | 'invalid'>('checking');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    hasPasswordRecoverySession().then(
+      (isValid) => {
+        if (active) setRecoveryStatus(isValid ? 'ready' : 'invalid');
+      },
+      () => {
+        if (active) setRecoveryStatus('invalid');
+      },
+    );
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,6 +68,11 @@ export function ResetPasswordPage() {
     try {
       setIsSubmitting(true);
 
+      if (!(await hasPasswordRecoverySession())) {
+        setRecoveryStatus('invalid');
+        return;
+      }
+
       const { error: updateError } = await supabase.auth.updateUser({
         password,
       });
@@ -58,7 +81,8 @@ export function ResetPasswordPage() {
         throw updateError;
       }
 
-      setSuccess(true);
+      clearPasswordRecoverySession();
+      navigate('/app/account', { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : t.recovery.changeError);
     } finally {
@@ -77,21 +101,34 @@ export function ResetPasswordPage() {
         <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-8">
           <h1 className="text-2xl font-semibold">{t.recovery.resetTitle}</h1>
 
-          {success ? (
+          {recoveryStatus === 'checking' && (
+            <p role="status" className="mt-3 text-sm text-muted-foreground">
+              {t.common.loading}
+            </p>
+          )}
+
+          {recoveryStatus === 'invalid' && (
             <>
-              <p className="mt-3 text-sm text-muted-foreground">{t.recovery.changed}</p>
+              <p role="alert" className="mt-3 text-sm text-muted-foreground">
+                {t.recovery.invalidLink}
+              </p>
 
               <Link
-                to="/login"
+                to="/forgot-password"
                 className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                {t.recovery.signIn}
+                {t.recovery.sendLink}
               </Link>
             </>
-          ) : (
+          )}
+
+          {recoveryStatus === 'ready' && (
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               {error && (
-                <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
+                <div
+                  role="alert"
+                  className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive"
+                >
                   {error}
                 </div>
               )}

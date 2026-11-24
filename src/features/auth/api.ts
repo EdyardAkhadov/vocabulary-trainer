@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { PASSWORD_RESET_PATH, supabase } from '@/lib/supabase';
 import type { AppLanguage } from '@/shared/i18n/translations';
 import { LEGAL_VERSION } from '@/shared/legal/content';
 
@@ -75,7 +75,7 @@ export async function updatePassword(currentPassword: string, newPassword: strin
 }
 
 export async function requestPasswordReset(email: string) {
-  const redirectTo = `${window.location.origin}/reset-password`;
+  const redirectTo = `${window.location.origin}${PASSWORD_RESET_PATH}`;
 
   const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
     redirectTo,

@@ -1,0 +1,18 @@
+export const speechCopy = {
+  en: { listen: 'Listen', stop: 'Stop' },
+  ru: { listen: 'Прослушать', stop: 'Остановить' },
+  uk: { listen: 'Прослухати', stop: 'Зупинити' },
+  de: { listen: 'Anhören', stop: 'Stoppen' },
+  es: { listen: 'Escuchar', stop: 'Detener' },
+  fr: { listen: 'Écouter', stop: 'Arrêter' },
+  it: { listen: 'Ascolta', stop: 'Ferma' },
+  pt: { listen: 'Ouvir', stop: 'Parar' },
+  pl: { listen: 'Odsłuchaj', stop: 'Zatrzymaj' },
+  tr: { listen: 'Dinle', stop: 'Durdur' },
+  zh: { listen: '播放发音', stop: '停止' },
+  ja: { listen: '発音を聞く', stop: '停止' },
+  ko: { listen: '발음 듣기', stop: '중지' },
+  ar: { listen: 'استمع', stop: 'إيقاف' },
+  hi: { listen: 'सुनें', stop: 'रोकें' },
+  ga: { listen: 'Éist', stop: 'Stop' },
+};

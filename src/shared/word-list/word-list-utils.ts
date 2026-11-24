@@ -1,7 +1,8 @@
 import type { DictionaryGroup } from '@/entities/dictionary/api';
 import type { WordEntry } from '@/entities/word-entry/api';
 
-export type WordSort = 'newest' | 'oldest' | 'source-asc' | 'source-desc' | 'translation-asc' | 'translation-desc';
+import { compareText, type WordSort } from './word-sort';
+export { sortWordEntries, type WordSort } from './word-sort';
 export type WordStatusFilter = 'all' | 'learning' | 'learned';
 
 export function wordMatchesSearch(word: WordEntry, search: string) {
@@ -32,30 +33,6 @@ export function wordMatchesSearch(word: WordEntry, search: string) {
 
 export function wordMatchesPartOfSpeech(word: WordEntry, partOfSpeech: string) {
   return partOfSpeech === 'all' || word.part_of_speech === partOfSpeech;
-}
-
-function compareText(left: string, right: string) {
-  return left.localeCompare(right, undefined, { sensitivity: 'base', numeric: true });
-}
-
-export function sortWordEntries(words: WordEntry[], sort: WordSort) {
-  return [...words].sort((left, right) => {
-    switch (sort) {
-      case 'oldest':
-        return new Date(left.created_at).getTime() - new Date(right.created_at).getTime();
-      case 'source-asc':
-        return compareText(left.source_text, right.source_text);
-      case 'source-desc':
-        return compareText(right.source_text, left.source_text);
-      case 'translation-asc':
-        return compareText(left.target_text, right.target_text);
-      case 'translation-desc':
-        return compareText(right.target_text, left.target_text);
-      case 'newest':
-      default:
-        return new Date(right.created_at).getTime() - new Date(left.created_at).getTime();
-    }
-  });
 }
 
 function getGroupTimestamp(group: DictionaryGroup, mode: 'min' | 'max') {

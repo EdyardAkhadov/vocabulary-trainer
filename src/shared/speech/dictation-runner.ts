@@ -147,14 +147,15 @@ export function answerSide(side: DictationSide, mode: DictationMode): DictationS
   return mode === 'transcribe' ? side : side === 'source' ? 'target' : 'source';
 }
 export function eligibleDictation<T extends { source_text: string; target_text: string }>(
-  words: T[],
+  words: readonly T[],
   side: DictationSide,
   mode: DictationMode,
+  pool: readonly T[] = words,
 ): T[] {
   const normalize = (text: string) =>
     text.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
   const meanings = new Map<string, Set<string>>();
-  for (const word of words) {
+  for (const word of pool) {
     const key = normalize(dictatedText(word, side));
     const values = meanings.get(key) ?? new Set<string>();
     values.add(normalize(dictatedText(word, answerSide(side, mode))));

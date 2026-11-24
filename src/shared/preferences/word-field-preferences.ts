@@ -1,54 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type WordFieldPreferences = {
-  transcription: boolean;
-  meaning: boolean;
-  partOfSpeech: boolean;
-  examples: boolean;
-  languageDetails: boolean;
-  encounterSource: boolean;
-};
+import { defaultsForScope, parseWordFields, preferenceStorageKey, type WordFieldPreferenceKey, type WordFieldPreferenceScope, type WordFieldPreferences } from './word-field-model';
+export * from './word-field-model';
 
-export type WordFieldPreferenceKey = keyof WordFieldPreferences;
-
-export const defaultWordFieldPreferences: WordFieldPreferences = {
-  transcription: true,
-  meaning: true,
-  partOfSpeech: true,
-  examples: true,
-  languageDetails: true,
-  encounterSource: true,
-};
-
-export type WordFieldPreferenceScope = 'list' | 'detail' | 'form';
-export function preferenceStorageKey(scope: WordFieldPreferenceScope) {
-  return scope === 'list' ? 'movanua.word-field-preferences.v1' : `movanua.word-field-preferences.${scope}.v1`;
-}
 const CHANGE_EVENT = 'movanua:word-field-preferences-change';
 
 function readPreferences(scope: WordFieldPreferenceScope): WordFieldPreferences {
   if (typeof window === 'undefined') {
-    return defaultWordFieldPreferences;
+    return defaultsForScope(scope);
   }
 
   try {
-    const stored = window.localStorage.getItem(preferenceStorageKey(scope));
-
-    if (!stored) {
-      return defaultWordFieldPreferences;
-    }
-
-    const parsed = JSON.parse(stored) as Partial<Record<WordFieldPreferenceKey, unknown>>;
-    return Object.fromEntries(
-      Object.entries(defaultWordFieldPreferences).map(([key, defaultValue]) => [
-        key,
-        typeof parsed[key as WordFieldPreferenceKey] === 'boolean'
-          ? parsed[key as WordFieldPreferenceKey]
-          : defaultValue,
-      ]),
-    ) as WordFieldPreferences;
+    return parseWordFields(window.localStorage.getItem(preferenceStorageKey(scope)), scope);
   } catch {
-    return defaultWordFieldPreferences;
+    return defaultsForScope(scope);
   }
 }
 
@@ -92,7 +57,7 @@ export function useWordFieldPreferences(scope: WordFieldPreferenceScope = 'list'
   }, [preferences, scope]);
 
   const resetPreferences = useCallback(() => {
-    const next = { ...defaultWordFieldPreferences };
+    const next = { ...defaultsForScope(scope) };
     setPreferences(next);
     persistPreferences(next, scope);
   }, [scope]);
