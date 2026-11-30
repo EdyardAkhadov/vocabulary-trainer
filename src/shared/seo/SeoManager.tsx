@@ -134,7 +134,7 @@ export function SeoManager() {
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', language);
 
-    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', SOCIAL_IMAGE_URL ? 'summary_large_image' : 'summary');
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', import.meta.env.VITE_SOCIAL_IMAGE_URL?.trim() ? 'summary_large_image' : 'summary');
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 

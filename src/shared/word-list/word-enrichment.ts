@@ -1,3 +1,4 @@
+import { partOfSpeechValues, type PartOfSpeechValue } from '../i18n/word-form-translations';
 import { normalizeLanguageDetails, type LanguageDetail } from './language-details';
 import type { EnglishPronunciationLocale } from '../speech/pronunciation';
 
@@ -5,7 +6,7 @@ export type AiConfidence = 'high' | 'medium' | 'low';
 
 export type WordEnrichmentSuggestion = {
   senses: { translation: string; description: string }[];
-  availableParts: ('noun' | 'verb')[];
+  availableParts: PartOfSpeechValue[];
   learningText: string;
   translation: string;
   meaning: string;
@@ -31,7 +32,7 @@ export type EnrichWordInput = {
 };
 
 export class AiEnrichmentError extends Error {
-  code: 'quota' | 'not_configured' | 'unavailable' | 'unknown';
+  code: 'quota' | 'not_configured' | 'unavailable' | 'invalid_card' | 'unknown';
 
   constructor(message: string, code: AiEnrichmentError['code'] = 'unknown') {
     super(message);
@@ -71,6 +72,7 @@ export async function requestWordEnrichment(
         const payload = (await context.clone().json()) as { code?: string; error?: string };
         message = payload.error || message;
 
+        if (payload.code === 'invalid_card') code = 'invalid_card';
         if (payload.code === 'quota') code = 'quota';
         if (payload.code === 'not_configured') code = 'not_configured';
       } catch {
@@ -121,7 +123,7 @@ export async function requestWordEnrichment(
       ? [
           ...new Set(
             raw.availableParts.filter(
-              (part): part is 'noun' | 'verb' => part === 'noun' || part === 'verb',
+              (part): part is PartOfSpeechValue => partOfSpeechValues.includes(part),
             ),
           ),
         ]

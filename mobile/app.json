@@ -1,6 +1,7 @@
 {
   "expo": {
     "name": "MovaNua",
+    "description": "Build your personal dictionary with MovaNua. Add words with AI, organize them by topic, and practise with flashcards, dictation and vocabulary tests.",
     "slug": "movanua",
     "scheme": "movanua",
     "version": "1.0.0",

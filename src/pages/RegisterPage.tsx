@@ -113,7 +113,7 @@ export function RegisterPage() {
       <main className="flex min-h-dvh items-center justify-center bg-muted/30 px-4 py-6 sm:p-6">
         <PublicMobileMenu className="fixed right-4 top-4 z-50" languageOverride={language} />
         <div className="w-full max-w-md text-center">
-          <img src="/vocab_logo.png" alt="Vocab" className="mx-auto h-12 w-auto sm:h-14" />
+          <img src="/vocab_logo.png" alt="MovaNua" className="mx-auto h-12 w-auto sm:h-14" />
 
           <section className="mt-8 rounded-2xl border bg-card p-5 shadow-sm sm:p-8">
             <h1 className="text-2xl font-semibold">{t.auth.checkEmail}</h1>
@@ -137,7 +137,7 @@ export function RegisterPage() {
       <PublicMobileMenu className="fixed right-4 top-4 z-50" languageOverride={language} />
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <img src="/vocab_logo.png" alt="Vocab" className="h-12 w-auto sm:h-14" />
+          <img src="/vocab_logo.png" alt="MovaNua" className="h-12 w-auto sm:h-14" />
         </div>
 
         <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-8">

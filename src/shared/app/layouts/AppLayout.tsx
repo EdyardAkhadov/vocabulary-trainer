@@ -13,8 +13,8 @@ export function AppLayout() {
     <div className="flex min-h-dvh flex-col bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
-          <Link to="/app" className="flex shrink-0 items-center" aria-label="Vocab">
-            <img src="/vocab_logo.png" alt="Vocab" className="h-8 w-auto sm:h-9" />
+          <Link to="/app" className="flex shrink-0 items-center" aria-label="MovaNua">
+            <img src="/vocab_logo.png" alt="MovaNua" className="h-8 w-auto sm:h-9" />
           </Link>
 
           {!isStudyScreen && (

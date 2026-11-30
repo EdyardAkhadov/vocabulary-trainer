@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AiEnrichmentError, enrichWord, type WordEnrichmentSuggestion } from '@/entities/ai-enrichment/api';
-import { PartOfSpeechChoice } from '@/entities/ai-enrichment/PartOfSpeechChoice';
+import { GrammaticalPartChoice } from '@/entities/ai-enrichment/GrammaticalPartChoice';
 import { findLearningWordDuplicates, type DictionaryOccurrence } from '@/entities/dictionary/api';
 import { getPairColorStyles } from '@/entities/language-pair/colors';
 import { areLanguageDetailsEqual, type LanguageDetail, type WordEntry } from '@/entities/word-entry/api';
@@ -299,7 +299,7 @@ export function CreateWordEntryForm({
 
         {aiSuggestion && (
           <section className="rounded-xl border border-violet-500/25 bg-violet-500/5 p-4">
-            {needsPartChoice && <PartOfSpeechChoice disabled={isBusy} onChoose={(part) => { void handleAiEnrichment(false, part); }} />}
+            {needsPartChoice && <GrammaticalPartChoice parts={aiSuggestion.availableParts} disabled={isBusy} onChoose={(part) => { void handleAiEnrichment(false, part); }} />}
                 {!needsPartChoice && needsSenseChoice && <SenseChoice senses={aiSuggestion.senses} disabled={isBusy} onChoose={(sense) => { void handleAiEnrichment(false, aiSuggestion.partOfSpeech, sense); }} />}
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>

@@ -4,8 +4,6 @@ import {
   ActivityIndicator,
   Image,
   Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -13,7 +11,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { TestKeyboardLayout } from '../features/choice-test/TestKeyboardLayout';
 import { supabase } from '../lib/supabase';
 import { translations } from '../i18n/translations';
 import { partOfSpeechValues, wordFormTranslations } from '../i18n/word-form-translations';
@@ -84,6 +82,7 @@ function Field({
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor="#8998a8"
+        autoCapitalize={inputRef ? 'none' : undefined}
         autoCorrect={false}
         accessibilityLabel={label}
       />
@@ -156,6 +155,7 @@ export default function AddWordScreen() {
     !!aiResult &&
     (aiResult.suggestion.availableParts.length > 1 || aiResult.suggestion.senses.length > 1);
   const formBusy = saving || aiPending;
+  const canGenerate = !formBusy && !!sourceText.trim() && !!sourceAiName && !!targetAiName;
 
   useEffect(() => {
     mounted.current = true;
@@ -340,7 +340,9 @@ export default function AddWordScreen() {
           ? t.smartAdd.quotaReached
           : code === 'not_configured'
             ? t.smartAdd.setupRequired
-            : t.smartAdd.unavailable,
+            : code === 'invalid_card'
+              ? t.smartAdd.invalidCard
+              : t.smartAdd.unavailable,
       );
     } finally {
       if (aiRequest.current === request) {
@@ -455,7 +457,7 @@ export default function AddWordScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
+    <TestKeyboardLayout>
       <View style={styles.header}>
         <Image
           fadeDuration={0}
@@ -473,10 +475,6 @@ export default function AddWordScreen() {
           <Text style={styles.expandText}>{t.common.back}</Text>
         </Pressable>
       </View>
-      <KeyboardAvoidingView
-        style={styles.grow}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
           <Text style={styles.title}>{t.words.addTitle}</Text>
           {(destination === null || choosing) && userId ? (
@@ -552,7 +550,6 @@ export default function AddWordScreen() {
                 />
                 <AiWordControls
                   language={locale}
-                  canRequest={!!sourceText.trim() && !!sourceAiName && !!targetAiName}
                   pending={aiPending}
                   disabled={saving}
                   error={aiError}
@@ -564,7 +561,6 @@ export default function AddWordScreen() {
                       setTranscription('');
                     setAccent(value);
                   }}
-                  onRequest={() => void enrich(aiResult?.input ?? { sourceText }, !!applied)}
                   onPart={(part) => {
                     if (aiResult)
                       void enrich({
@@ -727,14 +723,26 @@ export default function AddWordScreen() {
             </>
           )}
         </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      {!!destination && !choosing && !loading && !!pair && !!topic && !success && !aiChoiceRequired && (
+        <View style={styles.footer}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ disabled: !canGenerate, busy: aiPending }}
+            disabled={!canGenerate}
+            onPress={() => void enrich(aiResult?.input ?? { sourceText }, !!applied)}
+            style={[styles.primary, styles.aiButton, !canGenerate && styles.disabled]}
+          >
+            <Text style={styles.primaryText}>✦ {aiPending ? t.smartAdd.aiWorking : applied ? t.smartAdd.regenerate : t.smartAdd.aiButton}</Text>
+          </Pressable>
+        </View>
+      )}
+    </TestKeyboardLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#f5f9ff' },
-  grow: { flex: 1 },
+  footer: { paddingHorizontal: 18, paddingVertical: 6, backgroundColor: '#fff' },
+  aiButton: { backgroundColor: '#6338d9' },
   header: {
     minHeight: 58,
     backgroundColor: '#fff',

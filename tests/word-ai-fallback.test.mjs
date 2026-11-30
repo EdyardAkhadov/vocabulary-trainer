@@ -42,6 +42,8 @@ async function simulate(outcomes, { user = 'tester', allowed = true, cache, body
     calls.push(groq ? 'groq' : 'gemini');
     assert.equal(opts.headers.get('Authorization'), groq ? 'Bearer groq' : null);
     const outcome = outcomes[calls.length - 1];
+    if (outcome === 'transport') throw new TypeError('fetch failed');
+    if (outcome === 'empty') return Response.json({});
     if (outcome === 'timeout') return new Promise((_, reject) => opts.signal.addEventListener('abort', () => reject(opts.signal.reason)));
     if (outcome !== 200) return new Response(null, { status: outcome });
     return Response.json(groq ? { choices: [{ message: { content: cardText } }] }
@@ -69,6 +71,14 @@ for (const reason of [429, 503, 'timeout']) {
     assert.equal(run.logs.at(-1).attempts, 2);
     assert.equal(run.budgets[0], 10000);
     assert.ok(run.budgets[1] <= 22000);
+  });
+}
+for (const transient of ['empty', 'transport']) {
+  test('One user request recovers from ' + transient, async () => {
+    const run = await simulate([transient, 200], { user: 'other' });
+    assert.equal(run.status, 200);
+    assert.deepEqual(run.calls, ['gemini', 'gemini']);
+    assert.equal(run.quotaCalls, 1);
   });
 }
 test('Both providers unavailable makes at most two calls', async () => {
@@ -134,4 +144,38 @@ test('A cache outage leaves quota and provider fallback working', async () => {
   assert.deepEqual(run.calls, ['groq', 'gemini']);
   assert.ok(run.logs.some(log => log.event === 'word_ai_cache_read_error'));
   assert.ok(run.logs.some(log => log.event === 'word_ai_cache_write_error'));
+});
+
+test('Inherited keeps its form through part selection and a cache hit', async () => {
+  const cache = new Map();
+  const body = { sourceText: 'inherited', sourceLanguage: 'English', targetLanguage: 'Russian' };
+  const draft = { ...JSON.parse(card), inputInLearningLanguage: true, baseForm: 'inherited',
+    partOfSpeech: 'adjective', translation: 'наследственный', availableParts: ['adjective', 'verb'] };
+  const first = await simulate([200], { body, cache, cardText: JSON.stringify(draft) });
+  assert.deepEqual(first.body.suggestion.availableParts, ['adjective', 'verb']);
+  const selected = { ...body, preferredPartOfSpeech: 'adjective' };
+  const result = await simulate([200], { body: selected, cache, cardText: JSON.stringify(draft) });
+  assert.equal(result.body.suggestion.learningText, 'inherited');
+  assert.equal(result.body.suggestion.translation, draft.translation);
+  assert.deepEqual(result.body.suggestion.availableParts, []);
+  const hit = await simulate([], { body: selected, cache });
+  assert.equal(hit.body.source, 'cache');
+  const verb = await simulate([200], { body: { ...body, preferredPartOfSpeech: 'verb' },
+    cardText: JSON.stringify({ ...draft, partOfSpeech: 'verb', verbForm: 'inflected', translation: 'унаследовал' }) });
+  assert.equal(verb.body.suggestion.learningText, 'inherited');
+  cache.clear();
+  const wrong = await simulate([200, 200], { body, cache, cardText: JSON.stringify({ ...draft, baseForm: 'inherit' }) });
+  assert.equal(wrong.status, 502);
+  assert.equal(wrong.body.code, 'invalid_card');
+  assert.equal(cache.size, 0);
+});
+
+test('Reference-language input can translate to a different English headword', async () => {
+  const result = await simulate([200], {
+    body: { sourceText: 'наследственный', sourceLanguage: 'English', targetLanguage: 'Russian' },
+    cardText: JSON.stringify({ ...JSON.parse(card), inputInLearningLanguage: false,
+      partOfSpeech: 'adjective', baseForm: 'hereditary', translation: 'наследственный' }),
+  });
+  assert.equal(result.body.suggestion.learningText, 'hereditary');
+  assert.equal(result.calls.length, 1);
 });

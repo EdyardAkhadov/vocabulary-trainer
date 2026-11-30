@@ -14,137 +14,137 @@ export type SeoCopy = {
 const baseSeoCopy: Partial<Record<AppLanguage, SeoCopy>> & { en: SeoCopy } = {
   en: {
     home: {
-      title: 'Vocab — Learn Vocabulary with Flashcards and Tests',
+      title: 'MovaNua — Learn Vocabulary with AI Flashcards and Tests',
       description:
-        'Learn vocabulary with custom flashcards, tests and progress tracking. Create your own language pairs, topics and word collections with Vocab.',
+        'Build your personal dictionary with MovaNua. Add words with AI, organize them by topic, and practise with flashcards, dictation and vocabulary tests.',
     },
     login: {
-      title: 'Sign in | Vocab',
-      description: 'Sign in to Vocab and continue learning your vocabulary.',
+      title: 'Sign in | MovaNua',
+      description: 'Sign in to MovaNua and continue learning your vocabulary.',
     },
     register: {
-      title: 'Create account | Vocab',
-      description: 'Create a Vocab account and start learning vocabulary with flashcards and tests.',
+      title: 'Create account | MovaNua',
+      description: 'Create a MovaNua account and start learning vocabulary with flashcards and tests.',
     },
     forgotPassword: {
-      title: 'Reset password | Vocab',
-      description: 'Request a password reset link for your Vocab account.',
+      title: 'Reset password | MovaNua',
+      description: 'Request a password reset link for your MovaNua account.',
     },
     resetPassword: {
-      title: 'Create new password | Vocab',
-      description: 'Create a new password for your Vocab account.',
+      title: 'Create new password | MovaNua',
+      description: 'Create a new password for your MovaNua account.',
     },
     app: {
-      title: 'Vocab App',
-      description: 'Your private Vocab learning workspace.',
+      title: 'MovaNua App',
+      description: 'Your private MovaNua learning workspace.',
     },
   },
   ru: {
     home: {
-      title: 'Vocab — учите слова с карточками и тестами',
+      title: 'MovaNua — учите слова с карточками и тестами',
       description:
-        'Учите слова с собственными карточками, тестами и отслеживанием прогресса. Создавайте языковые пары, темы и коллекции слов в Vocab.',
+        'Учите слова с собственными карточками, тестами и отслеживанием прогресса. Создавайте языковые пары, темы и коллекции слов в MovaNua.',
     },
     login: {
-      title: 'Войти | Vocab',
-      description: 'Войдите в Vocab и продолжайте изучать слова.',
+      title: 'Войти | MovaNua',
+      description: 'Войдите в MovaNua и продолжайте изучать слова.',
     },
     register: {
-      title: 'Создать аккаунт | Vocab',
-      description: 'Создайте аккаунт Vocab и начните учить слова с карточками и тестами.',
+      title: 'Создать аккаунт | MovaNua',
+      description: 'Создайте аккаунт MovaNua и начните учить слова с карточками и тестами.',
     },
     forgotPassword: {
-      title: 'Восстановить пароль | Vocab',
-      description: 'Получите ссылку для восстановления пароля аккаунта Vocab.',
+      title: 'Восстановить пароль | MovaNua',
+      description: 'Получите ссылку для восстановления пароля аккаунта MovaNua.',
     },
     resetPassword: {
-      title: 'Новый пароль | Vocab',
-      description: 'Создайте новый пароль для аккаунта Vocab.',
+      title: 'Новый пароль | MovaNua',
+      description: 'Создайте новый пароль для аккаунта MovaNua.',
     },
     app: {
-      title: 'Приложение Vocab',
-      description: 'Ваше личное пространство для изучения слов в Vocab.',
+      title: 'Приложение MovaNua',
+      description: 'Ваше личное пространство для изучения слов в MovaNua.',
     },
   },
   uk: {
     home: {
-      title: 'Vocab — вивчайте слова з картками й тестами',
+      title: 'MovaNua — вивчайте слова з картками й тестами',
       description:
-        'Вивчайте слова з власними картками, тестами та відстеженням прогресу. Створюйте мовні пари, теми й колекції слів у Vocab.',
+        'Вивчайте слова з власними картками, тестами та відстеженням прогресу. Створюйте мовні пари, теми й колекції слів у MovaNua.',
     },
     login: {
-      title: 'Увійти | Vocab',
-      description: 'Увійдіть у Vocab і продовжуйте вивчати слова.',
+      title: 'Увійти | MovaNua',
+      description: 'Увійдіть у MovaNua і продовжуйте вивчати слова.',
     },
     register: {
-      title: 'Створити акаунт | Vocab',
-      description: 'Створіть акаунт Vocab і почніть вивчати слова з картками та тестами.',
+      title: 'Створити акаунт | MovaNua',
+      description: 'Створіть акаунт MovaNua і почніть вивчати слова з картками та тестами.',
     },
     forgotPassword: {
-      title: 'Відновити пароль | Vocab',
-      description: 'Отримайте посилання для відновлення пароля акаунта Vocab.',
+      title: 'Відновити пароль | MovaNua',
+      description: 'Отримайте посилання для відновлення пароля акаунта MovaNua.',
     },
     resetPassword: {
-      title: 'Новий пароль | Vocab',
-      description: 'Створіть новий пароль для акаунта Vocab.',
+      title: 'Новий пароль | MovaNua',
+      description: 'Створіть новий пароль для акаунта MovaNua.',
     },
     app: {
-      title: 'Застосунок Vocab',
-      description: 'Ваш приватний простір для вивчення слів у Vocab.',
+      title: 'Застосунок MovaNua',
+      description: 'Ваш приватний простір для вивчення слів у MovaNua.',
     },
   },
   de: {
     home: {
-      title: 'Vocab — Vokabeln mit Karteikarten und Tests lernen',
+      title: 'MovaNua — Vokabeln mit Karteikarten und Tests lernen',
       description:
-        'Lerne Vokabeln mit eigenen Karteikarten, Tests und Fortschrittsanzeige. Erstelle Sprachpaare, Themen und Wortsammlungen mit Vocab.',
+        'Lerne Vokabeln mit eigenen Karteikarten, Tests und Fortschrittsanzeige. Erstelle Sprachpaare, Themen und Wortsammlungen mit MovaNua.',
     },
     login: {
-      title: 'Anmelden | Vocab',
-      description: 'Melde dich bei Vocab an und lerne weiter Vokabeln.',
+      title: 'Anmelden | MovaNua',
+      description: 'Melde dich bei MovaNua an und lerne weiter Vokabeln.',
     },
     register: {
-      title: 'Konto erstellen | Vocab',
-      description: 'Erstelle ein Vocab-Konto und lerne Vokabeln mit Karteikarten und Tests.',
+      title: 'Konto erstellen | MovaNua',
+      description: 'Erstelle ein MovaNua-Konto und lerne Vokabeln mit Karteikarten und Tests.',
     },
     forgotPassword: {
-      title: 'Passwort zurücksetzen | Vocab',
-      description: 'Fordere einen Link zum Zurücksetzen deines Vocab-Passworts an.',
+      title: 'Passwort zurücksetzen | MovaNua',
+      description: 'Fordere einen Link zum Zurücksetzen deines MovaNua-Passworts an.',
     },
     resetPassword: {
-      title: 'Neues Passwort | Vocab',
-      description: 'Erstelle ein neues Passwort für dein Vocab-Konto.',
+      title: 'Neues Passwort | MovaNua',
+      description: 'Erstelle ein neues Passwort für dein MovaNua-Konto.',
     },
     app: {
-      title: 'Vocab App',
-      description: 'Dein privater Lernbereich in Vocab.',
+      title: 'MovaNua App',
+      description: 'Dein privater Lernbereich in MovaNua.',
     },
   },
   es: {
     home: {
-      title: 'Vocab — aprende vocabulario con tarjetas y tests',
+      title: 'MovaNua — aprende vocabulario con tarjetas y tests',
       description:
-        'Aprende vocabulario con tarjetas personalizadas, tests y seguimiento del progreso. Crea pares de idiomas, temas y colecciones de palabras con Vocab.',
+        'Aprende vocabulario con tarjetas personalizadas, tests y seguimiento del progreso. Crea pares de idiomas, temas y colecciones de palabras con MovaNua.',
     },
     login: {
-      title: 'Iniciar sesión | Vocab',
-      description: 'Inicia sesión en Vocab y continúa aprendiendo vocabulario.',
+      title: 'Iniciar sesión | MovaNua',
+      description: 'Inicia sesión en MovaNua y continúa aprendiendo vocabulario.',
     },
     register: {
-      title: 'Crear cuenta | Vocab',
-      description: 'Crea una cuenta de Vocab y empieza a aprender vocabulario con tarjetas y tests.',
+      title: 'Crear cuenta | MovaNua',
+      description: 'Crea una cuenta de MovaNua y empieza a aprender vocabulario con tarjetas y tests.',
     },
     forgotPassword: {
-      title: 'Restablecer contraseña | Vocab',
-      description: 'Solicita un enlace para restablecer la contraseña de tu cuenta de Vocab.',
+      title: 'Restablecer contraseña | MovaNua',
+      description: 'Solicita un enlace para restablecer la contraseña de tu cuenta de MovaNua.',
     },
     resetPassword: {
-      title: 'Nueva contraseña | Vocab',
-      description: 'Crea una nueva contraseña para tu cuenta de Vocab.',
+      title: 'Nueva contraseña | MovaNua',
+      description: 'Crea una nueva contraseña para tu cuenta de MovaNua.',
     },
     app: {
-      title: 'Aplicación Vocab',
-      description: 'Tu espacio privado de aprendizaje en Vocab.',
+      title: 'Aplicación MovaNua',
+      description: 'Tu espacio privado de aprendizaje en MovaNua.',
     },
   },
 };

@@ -245,7 +245,7 @@ export const irishTranslation: TranslationDictionary = {
     menuSettings: 'Socruithe cuntais',
     menuProgress: 'Dul chun cinn foghlama',
     appearance: 'Cuma',
-    appearanceDescription: 'Roghnaigh cuma Vocab ar an ngléas seo',
+    appearanceDescription: 'Roghnaigh cuma MovaNua ar an ngléas seo',
     themeSystem: 'Córas',
     themeLight: 'Geal',
     themeDark: 'Dorcha',

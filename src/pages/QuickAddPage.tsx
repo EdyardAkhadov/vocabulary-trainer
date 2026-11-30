@@ -24,7 +24,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AiEnrichmentError, enrichWord, type WordEnrichmentSuggestion } from '@/entities/ai-enrichment/api';
-import { PartOfSpeechChoice } from '@/entities/ai-enrichment/PartOfSpeechChoice';
+import { GrammaticalPartChoice } from '@/entities/ai-enrichment/GrammaticalPartChoice';
 import { findLearningWordDuplicates, getLearningDictionaryKey, type DictionaryOccurrence } from '@/entities/dictionary/api';
 import { getLanguages, type Language } from '@/entities/language/api';
 import { getLanguagePairs, type LanguagePair } from '@/entities/language-pair/api';
@@ -528,7 +528,7 @@ export function QuickAddPage() {
             {choosing && aiError && <p role="alert" className="text-sm text-destructive">{aiError}</p>}
             {aiSuggestion && (!mobile || needsPartChoice || needsSenseChoice) && (
               <section className="rounded-xl border border-violet-500/25 bg-violet-500/5 p-4">
-                {needsPartChoice && <PartOfSpeechChoice disabled={isBusy} onChoose={(part) => { void handleAiEnrichment(false, part); }} />}
+                {needsPartChoice && <GrammaticalPartChoice parts={aiSuggestion.availableParts} disabled={isBusy} onChoose={(part) => { void handleAiEnrichment(false, part); }} />}
                 {!needsPartChoice && needsSenseChoice && <SenseChoice key={JSON.stringify(aiSuggestion.senses)} senses={aiSuggestion.senses} disabled={isBusy} onChoose={(sense) => { void handleAiEnrichment(false, aiSuggestion.partOfSpeech, sense); }} />}
                 {!mobile && <><div className="flex flex-wrap items-start justify-between gap-3">
                   <div>

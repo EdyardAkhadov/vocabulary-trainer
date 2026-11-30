@@ -6,270 +6,270 @@ export const extraSeoCopy: Record<
 > = {
   "fr": {
     "home": {
-      "title": "Vocab — apprenez du vocabulaire avec des cartes et des tests",
-      "description": "Apprenez du vocabulaire avec vos propres cartes, tests et suivi de progression. Créez des paires de langues, des thèmes et des collections de mots avec Vocab."
+      "title": "MovaNua — apprenez du vocabulaire avec des cartes et des tests",
+      "description": "Apprenez du vocabulaire avec vos propres cartes, tests et suivi de progression. Créez des paires de langues, des thèmes et des collections de mots avec MovaNua."
     },
     "login": {
-      "title": "Se connecter | Vocab",
-      "description": "Connectez-vous à Vocab et continuez votre apprentissage du vocabulaire."
+      "title": "Se connecter | MovaNua",
+      "description": "Connectez-vous à MovaNua et continuez votre apprentissage du vocabulaire."
     },
     "register": {
-      "title": "Créer un compte | Vocab",
-      "description": "Créez un compte Vocab et commencez à apprendre du vocabulaire avec des cartes et des tests."
+      "title": "Créer un compte | MovaNua",
+      "description": "Créez un compte MovaNua et commencez à apprendre du vocabulaire avec des cartes et des tests."
     },
     "forgotPassword": {
-      "title": "Réinitialiser le mot de passe | Vocab",
-      "description": "Demandez un lien de réinitialisation du mot de passe de votre compte Vocab."
+      "title": "Réinitialiser le mot de passe | MovaNua",
+      "description": "Demandez un lien de réinitialisation du mot de passe de votre compte MovaNua."
     },
     "resetPassword": {
-      "title": "Nouveau mot de passe | Vocab",
-      "description": "Créez un nouveau mot de passe pour votre compte Vocab."
+      "title": "Nouveau mot de passe | MovaNua",
+      "description": "Créez un nouveau mot de passe pour votre compte MovaNua."
     },
     "app": {
-      "title": "Application Vocab",
-      "description": "Votre espace privé d’apprentissage dans Vocab."
+      "title": "Application MovaNua",
+      "description": "Votre espace privé d’apprentissage dans MovaNua."
     }
   },
   "it": {
     "home": {
-      "title": "Vocab — impara vocaboli con carte e test",
-      "description": "Impara vocaboli con carte personalizzate, test e monitoraggio dei progressi. Crea coppie di lingue, argomenti e raccolte di parole con Vocab."
+      "title": "MovaNua — impara vocaboli con carte e test",
+      "description": "Impara vocaboli con carte personalizzate, test e monitoraggio dei progressi. Crea coppie di lingue, argomenti e raccolte di parole con MovaNua."
     },
     "login": {
-      "title": "Accedi | Vocab",
-      "description": "Accedi a Vocab e continua a imparare vocaboli."
+      "title": "Accedi | MovaNua",
+      "description": "Accedi a MovaNua e continua a imparare vocaboli."
     },
     "register": {
-      "title": "Crea account | Vocab",
-      "description": "Crea un account Vocab e inizia a imparare vocaboli con carte e test."
+      "title": "Crea account | MovaNua",
+      "description": "Crea un account MovaNua e inizia a imparare vocaboli con carte e test."
     },
     "forgotPassword": {
-      "title": "Reimposta password | Vocab",
-      "description": "Richiedi un link per reimpostare la password del tuo account Vocab."
+      "title": "Reimposta password | MovaNua",
+      "description": "Richiedi un link per reimpostare la password del tuo account MovaNua."
     },
     "resetPassword": {
-      "title": "Nuova password | Vocab",
-      "description": "Crea una nuova password per il tuo account Vocab."
+      "title": "Nuova password | MovaNua",
+      "description": "Crea una nuova password per il tuo account MovaNua."
     },
     "app": {
-      "title": "App Vocab",
-      "description": "Il tuo spazio privato di apprendimento in Vocab."
+      "title": "App MovaNua",
+      "description": "Il tuo spazio privato di apprendimento in MovaNua."
     }
   },
   "pt": {
     "home": {
-      "title": "Vocab — aprenda vocabulário com cartões e testes",
-      "description": "Aprenda vocabulário com cartões personalizados, testes e acompanhamento do progresso. Crie pares de idiomas, tópicos e coleções de palavras com o Vocab."
+      "title": "MovaNua — aprenda vocabulário com cartões e testes",
+      "description": "Aprenda vocabulário com cartões personalizados, testes e acompanhamento do progresso. Crie pares de idiomas, tópicos e coleções de palavras com o MovaNua."
     },
     "login": {
-      "title": "Iniciar sessão | Vocab",
-      "description": "Inicie sessão no Vocab e continue a aprender vocabulário."
+      "title": "Iniciar sessão | MovaNua",
+      "description": "Inicie sessão no MovaNua e continue a aprender vocabulário."
     },
     "register": {
-      "title": "Criar conta | Vocab",
-      "description": "Crie uma conta Vocab e comece a aprender vocabulário com cartões e testes."
+      "title": "Criar conta | MovaNua",
+      "description": "Crie uma conta MovaNua e comece a aprender vocabulário com cartões e testes."
     },
     "forgotPassword": {
-      "title": "Repor palavra-passe | Vocab",
-      "description": "Peça uma ligação para repor a palavra-passe da sua conta Vocab."
+      "title": "Repor palavra-passe | MovaNua",
+      "description": "Peça uma ligação para repor a palavra-passe da sua conta MovaNua."
     },
     "resetPassword": {
-      "title": "Nova palavra-passe | Vocab",
-      "description": "Crie uma nova palavra-passe para a sua conta Vocab."
+      "title": "Nova palavra-passe | MovaNua",
+      "description": "Crie uma nova palavra-passe para a sua conta MovaNua."
     },
     "app": {
-      "title": "Aplicação Vocab",
-      "description": "O seu espaço privado de aprendizagem no Vocab."
+      "title": "Aplicação MovaNua",
+      "description": "O seu espaço privado de aprendizagem no MovaNua."
     }
   },
   "pl": {
     "home": {
-      "title": "Vocab — ucz się słownictwa z fiszkami i testami",
-      "description": "Ucz się słownictwa z własnymi fiszkami, testami i śledzeniem postępów. Twórz pary językowe, tematy i kolekcje słów w Vocab."
+      "title": "MovaNua — ucz się słownictwa z fiszkami i testami",
+      "description": "Ucz się słownictwa z własnymi fiszkami, testami i śledzeniem postępów. Twórz pary językowe, tematy i kolekcje słów w MovaNua."
     },
     "login": {
-      "title": "Zaloguj się | Vocab",
-      "description": "Zaloguj się do Vocab i kontynuuj naukę słownictwa."
+      "title": "Zaloguj się | MovaNua",
+      "description": "Zaloguj się do MovaNua i kontynuuj naukę słownictwa."
     },
     "register": {
-      "title": "Utwórz konto | Vocab",
-      "description": "Utwórz konto Vocab i zacznij uczyć się słownictwa z fiszkami i testami."
+      "title": "Utwórz konto | MovaNua",
+      "description": "Utwórz konto MovaNua i zacznij uczyć się słownictwa z fiszkami i testami."
     },
     "forgotPassword": {
-      "title": "Zresetuj hasło | Vocab",
-      "description": "Poproś o link do zresetowania hasła konta Vocab."
+      "title": "Zresetuj hasło | MovaNua",
+      "description": "Poproś o link do zresetowania hasła konta MovaNua."
     },
     "resetPassword": {
-      "title": "Nowe hasło | Vocab",
-      "description": "Utwórz nowe hasło do konta Vocab."
+      "title": "Nowe hasło | MovaNua",
+      "description": "Utwórz nowe hasło do konta MovaNua."
     },
     "app": {
-      "title": "Aplikacja Vocab",
-      "description": "Twoja prywatna przestrzeń do nauki w Vocab."
+      "title": "Aplikacja MovaNua",
+      "description": "Twoja prywatna przestrzeń do nauki w MovaNua."
     }
   },
   "tr": {
     "home": {
-      "title": "Vocab — kartlar ve testlerle kelime öğren",
-      "description": "Kendi kartların, testlerin ve ilerleme takibinle kelime öğren. Vocab ile dil çiftleri, konular ve kelime koleksiyonları oluştur."
+      "title": "MovaNua — kartlar ve testlerle kelime öğren",
+      "description": "Kendi kartların, testlerin ve ilerleme takibinle kelime öğren. MovaNua ile dil çiftleri, konular ve kelime koleksiyonları oluştur."
     },
     "login": {
-      "title": "Giriş yap | Vocab",
-      "description": "Vocab’a giriş yap ve kelime öğrenmeye devam et."
+      "title": "Giriş yap | MovaNua",
+      "description": "MovaNua’a giriş yap ve kelime öğrenmeye devam et."
     },
     "register": {
-      "title": "Hesap oluştur | Vocab",
-      "description": "Vocab hesabı oluştur ve kartlar ve testlerle kelime öğrenmeye başla."
+      "title": "Hesap oluştur | MovaNua",
+      "description": "MovaNua hesabı oluştur ve kartlar ve testlerle kelime öğrenmeye başla."
     },
     "forgotPassword": {
-      "title": "Şifreyi sıfırla | Vocab",
-      "description": "Vocab hesabın için şifre sıfırlama bağlantısı iste."
+      "title": "Şifreyi sıfırla | MovaNua",
+      "description": "MovaNua hesabın için şifre sıfırlama bağlantısı iste."
     },
     "resetPassword": {
-      "title": "Yeni şifre | Vocab",
-      "description": "Vocab hesabın için yeni bir şifre oluştur."
+      "title": "Yeni şifre | MovaNua",
+      "description": "MovaNua hesabın için yeni bir şifre oluştur."
     },
     "app": {
-      "title": "Vocab Uygulaması",
-      "description": "Vocab içindeki özel öğrenme alanın."
+      "title": "MovaNua Uygulaması",
+      "description": "MovaNua içindeki özel öğrenme alanın."
     }
   },
   "zh": {
     "home": {
-      "title": "Vocab — 用单词卡和测试学习词汇",
-      "description": "使用自定义单词卡、测试和进度跟踪学习词汇。用 Vocab 创建语言组合、主题和单词集合。"
+      "title": "MovaNua — 用单词卡和测试学习词汇",
+      "description": "使用自定义单词卡、测试和进度跟踪学习词汇。用 MovaNua 创建语言组合、主题和单词集合。"
     },
     "login": {
-      "title": "登录 | Vocab",
-      "description": "登录 Vocab，继续你的词汇学习。"
+      "title": "登录 | MovaNua",
+      "description": "登录 MovaNua，继续你的词汇学习。"
     },
     "register": {
-      "title": "创建账户 | Vocab",
-      "description": "创建 Vocab 账户，开始用单词卡和测试学习词汇。"
+      "title": "创建账户 | MovaNua",
+      "description": "创建 MovaNua 账户，开始用单词卡和测试学习词汇。"
     },
     "forgotPassword": {
-      "title": "重置密码 | Vocab",
-      "description": "申请 Vocab 账户的密码重置链接。"
+      "title": "重置密码 | MovaNua",
+      "description": "申请 MovaNua 账户的密码重置链接。"
     },
     "resetPassword": {
-      "title": "新密码 | Vocab",
-      "description": "为你的 Vocab 账户创建新密码。"
+      "title": "新密码 | MovaNua",
+      "description": "为你的 MovaNua 账户创建新密码。"
     },
     "app": {
-      "title": "Vocab 应用",
-      "description": "你在 Vocab 中的私人学习空间。"
+      "title": "MovaNua 应用",
+      "description": "你在 MovaNua 中的私人学习空间。"
     }
   },
   "ja": {
     "home": {
-      "title": "Vocab — 単語カードとテストで語彙を学ぶ",
-      "description": "自分の単語カード、テスト、進捗管理で語彙を学びましょう。Vocab で言語ペア、トピック、単語集を作成できます。"
+      "title": "MovaNua — 単語カードとテストで語彙を学ぶ",
+      "description": "自分の単語カード、テスト、進捗管理で語彙を学びましょう。MovaNua で言語ペア、トピック、単語集を作成できます。"
     },
     "login": {
-      "title": "ログイン | Vocab",
-      "description": "Vocab にログインして語彙学習を続けましょう。"
+      "title": "ログイン | MovaNua",
+      "description": "MovaNua にログインして語彙学習を続けましょう。"
     },
     "register": {
-      "title": "アカウント作成 | Vocab",
-      "description": "Vocab アカウントを作成して、単語カードとテストで語彙学習を始めましょう。"
+      "title": "アカウント作成 | MovaNua",
+      "description": "MovaNua アカウントを作成して、単語カードとテストで語彙学習を始めましょう。"
     },
     "forgotPassword": {
-      "title": "パスワードをリセット | Vocab",
-      "description": "Vocab アカウントのパスワードリセットリンクをリクエストします。"
+      "title": "パスワードをリセット | MovaNua",
+      "description": "MovaNua アカウントのパスワードリセットリンクをリクエストします。"
     },
     "resetPassword": {
-      "title": "新しいパスワード | Vocab",
-      "description": "Vocab アカウントの新しいパスワードを作成します。"
+      "title": "新しいパスワード | MovaNua",
+      "description": "MovaNua アカウントの新しいパスワードを作成します。"
     },
     "app": {
-      "title": "Vocab アプリ",
-      "description": "Vocab のプライベート学習スペース。"
+      "title": "MovaNua アプリ",
+      "description": "MovaNua のプライベート学習スペース。"
     }
   },
   "ko": {
     "home": {
-      "title": "Vocab — 플래시카드와 테스트로 어휘 학습",
-      "description": "나만의 플래시카드, 테스트, 진도 추적으로 어휘를 학습하세요. Vocab에서 언어 조합, 주제, 단어 모음을 만들 수 있습니다."
+      "title": "MovaNua — 플래시카드와 테스트로 어휘 학습",
+      "description": "나만의 플래시카드, 테스트, 진도 추적으로 어휘를 학습하세요. MovaNua에서 언어 조합, 주제, 단어 모음을 만들 수 있습니다."
     },
     "login": {
-      "title": "로그인 | Vocab",
-      "description": "Vocab에 로그인하고 어휘 학습을 계속하세요."
+      "title": "로그인 | MovaNua",
+      "description": "MovaNua에 로그인하고 어휘 학습을 계속하세요."
     },
     "register": {
-      "title": "계정 만들기 | Vocab",
-      "description": "Vocab 계정을 만들고 플래시카드와 테스트로 어휘 학습을 시작하세요."
+      "title": "계정 만들기 | MovaNua",
+      "description": "MovaNua 계정을 만들고 플래시카드와 테스트로 어휘 학습을 시작하세요."
     },
     "forgotPassword": {
-      "title": "비밀번호 재설정 | Vocab",
-      "description": "Vocab 계정의 비밀번호 재설정 링크를 요청하세요."
+      "title": "비밀번호 재설정 | MovaNua",
+      "description": "MovaNua 계정의 비밀번호 재설정 링크를 요청하세요."
     },
     "resetPassword": {
-      "title": "새 비밀번호 | Vocab",
-      "description": "Vocab 계정의 새 비밀번호를 만드세요."
+      "title": "새 비밀번호 | MovaNua",
+      "description": "MovaNua 계정의 새 비밀번호를 만드세요."
     },
     "app": {
-      "title": "Vocab 앱",
-      "description": "Vocab의 개인 학습 공간입니다."
+      "title": "MovaNua 앱",
+      "description": "MovaNua의 개인 학습 공간입니다."
     }
   },
   "ar": {
     "home": {
-      "title": "Vocab — تعلّم المفردات بالبطاقات والاختبارات",
-      "description": "تعلّم المفردات ببطاقاتك واختباراتك وتتبع التقدم. أنشئ أزواج لغات وموضوعات ومجموعات كلمات باستخدام Vocab."
+      "title": "MovaNua — تعلّم المفردات بالبطاقات والاختبارات",
+      "description": "تعلّم المفردات ببطاقاتك واختباراتك وتتبع التقدم. أنشئ أزواج لغات وموضوعات ومجموعات كلمات باستخدام MovaNua."
     },
     "login": {
-      "title": "تسجيل الدخول | Vocab",
-      "description": "سجّل الدخول إلى Vocab وتابع تعلم المفردات."
+      "title": "تسجيل الدخول | MovaNua",
+      "description": "سجّل الدخول إلى MovaNua وتابع تعلم المفردات."
     },
     "register": {
-      "title": "إنشاء حساب | Vocab",
-      "description": "أنشئ حساب Vocab وابدأ تعلم المفردات بالبطاقات والاختبارات."
+      "title": "إنشاء حساب | MovaNua",
+      "description": "أنشئ حساب MovaNua وابدأ تعلم المفردات بالبطاقات والاختبارات."
     },
     "forgotPassword": {
-      "title": "إعادة تعيين كلمة المرور | Vocab",
-      "description": "اطلب رابطًا لإعادة تعيين كلمة مرور حسابك في Vocab."
+      "title": "إعادة تعيين كلمة المرور | MovaNua",
+      "description": "اطلب رابطًا لإعادة تعيين كلمة مرور حسابك في MovaNua."
     },
     "resetPassword": {
-      "title": "كلمة مرور جديدة | Vocab",
-      "description": "أنشئ كلمة مرور جديدة لحسابك في Vocab."
+      "title": "كلمة مرور جديدة | MovaNua",
+      "description": "أنشئ كلمة مرور جديدة لحسابك في MovaNua."
     },
     "app": {
-      "title": "تطبيق Vocab",
-      "description": "مساحتك الخاصة للتعلم داخل Vocab."
+      "title": "تطبيق MovaNua",
+      "description": "مساحتك الخاصة للتعلم داخل MovaNua."
     }
   },
   "hi": {
     "home": {
-      "title": "Vocab — फ्लैशकार्ड और टेस्ट से शब्दावली सीखें",
-      "description": "अपने फ्लैशकार्ड, टेस्ट और प्रगति ट्रैकिंग से शब्दावली सीखें। Vocab में भाषा जोड़ियाँ, विषय और शब्द संग्रह बनाएँ।"
+      "title": "MovaNua — फ्लैशकार्ड और टेस्ट से शब्दावली सीखें",
+      "description": "अपने फ्लैशकार्ड, टेस्ट और प्रगति ट्रैकिंग से शब्दावली सीखें। MovaNua में भाषा जोड़ियाँ, विषय और शब्द संग्रह बनाएँ।"
     },
     "login": {
-      "title": "साइन इन | Vocab",
-      "description": "Vocab में साइन इन करें और शब्दावली सीखना जारी रखें।"
+      "title": "साइन इन | MovaNua",
+      "description": "MovaNua में साइन इन करें और शब्दावली सीखना जारी रखें।"
     },
     "register": {
-      "title": "खाता बनाएँ | Vocab",
-      "description": "Vocab खाता बनाएँ और फ्लैशकार्ड व टेस्ट से शब्दावली सीखना शुरू करें।"
+      "title": "खाता बनाएँ | MovaNua",
+      "description": "MovaNua खाता बनाएँ और फ्लैशकार्ड व टेस्ट से शब्दावली सीखना शुरू करें।"
     },
     "forgotPassword": {
-      "title": "पासवर्ड रीसेट करें | Vocab",
-      "description": "अपने Vocab खाते के लिए पासवर्ड रीसेट लिंक का अनुरोध करें।"
+      "title": "पासवर्ड रीसेट करें | MovaNua",
+      "description": "अपने MovaNua खाते के लिए पासवर्ड रीसेट लिंक का अनुरोध करें।"
     },
     "resetPassword": {
-      "title": "नया पासवर्ड | Vocab",
-      "description": "अपने Vocab खाते के लिए नया पासवर्ड बनाएँ।"
+      "title": "नया पासवर्ड | MovaNua",
+      "description": "अपने MovaNua खाते के लिए नया पासवर्ड बनाएँ।"
     },
     "app": {
-      "title": "Vocab ऐप",
-      "description": "Vocab में आपका निजी सीखने का स्थान।"
+      "title": "MovaNua ऐप",
+      "description": "MovaNua में आपका निजी सीखने का स्थान।"
     }
   },
   "ga": {
-    "home": { "title": "Vocab — foghlaim stór focal le cártaí agus tástálacha", "description": "Foghlaim stór focal le do chártaí féin, tástálacha agus rianú dul chun cinn. Cruthaigh péirí teanga, topaicí agus bailiúcháin focal le Vocab." },
-    "login": { "title": "Logáil isteach | Vocab", "description": "Logáil isteach i Vocab agus lean ar aghaidh ag foghlaim do stór focal." },
-    "register": { "title": "Cruthaigh cuntas | Vocab", "description": "Cruthaigh cuntas Vocab agus tosaigh ag foghlaim stór focal le cártaí agus tástálacha." },
-    "forgotPassword": { "title": "Athshocraigh focal faire | Vocab", "description": "Iarr nasc chun focal faire do chuntais Vocab a athshocrú." },
-    "resetPassword": { "title": "Focal faire nua | Vocab", "description": "Cruthaigh focal faire nua do do chuntas Vocab." },
-    "app": { "title": "Aip Vocab", "description": "Do spás príobháideach foghlama in Vocab." }
+    "home": { "title": "MovaNua — foghlaim stór focal le cártaí agus tástálacha", "description": "Foghlaim stór focal le do chártaí féin, tástálacha agus rianú dul chun cinn. Cruthaigh péirí teanga, topaicí agus bailiúcháin focal le MovaNua." },
+    "login": { "title": "Logáil isteach | MovaNua", "description": "Logáil isteach i MovaNua agus lean ar aghaidh ag foghlaim do stór focal." },
+    "register": { "title": "Cruthaigh cuntas | MovaNua", "description": "Cruthaigh cuntas MovaNua agus tosaigh ag foghlaim stór focal le cártaí agus tástálacha." },
+    "forgotPassword": { "title": "Athshocraigh focal faire | MovaNua", "description": "Iarr nasc chun focal faire do chuntais MovaNua a athshocrú." },
+    "resetPassword": { "title": "Focal faire nua | MovaNua", "description": "Cruthaigh focal faire nua do do chuntas MovaNua." },
+    "app": { "title": "Aip MovaNua", "description": "Do spás príobháideach foghlama in MovaNua." }
   }
 };

@@ -1,8 +1,8 @@
 import type { AppLanguage } from './translations';
 const copy: Record<AppLanguage, [string, string, string]> = {
  en: ['English variant: British or American', 'Enter a word in either language of your pair. AI will fill in the learning language and translation.', 'Choose the meaning you want to learn'],
- ru: ['Вариант английского: британский или американский', 'Введите слово на изучаемом языке или языке перевода. ИИ заполнит слово на изучаемом языке и перевод.', 'Выберите значение, которое хотите изучать'],
- uk: ['Варіант англійської: британський або американський', 'Введіть слово мовою, яку вивчаєте, або мовою перекладу. ШІ заповнить слово мовою навчання та переклад.', 'Виберіть значення, яке хочете вивчати'],
+ ru: ['Вариант английского: британский или американский', 'Введи слово на любом языке пары. ИИ предложит перевод и пример.', 'Выберите значение, которое хотите изучать'],
+ uk: ['Варіант англійської: британський або американський', 'Введи слово будь-якою мовою пари. ШІ запропонує переклад і приклад.', 'Виберіть значення, яке хочете вивчати'],
  ga: ['Leagan Béarla: Briotanach nó Meiriceánach', 'Cuir isteach focal i gceachtar teanga den phéire. Líonfaidh IS an focal sa teanga foghlama agus an t-aistriúchán.', 'Roghnaigh an bhrí is mian leat a fhoghlaim'],
  de: ['Englisch: britisch oder amerikanisch', 'Gib ein Wort in einer der beiden Sprachen ein. Die KI ergänzt das Lernwort und die Übersetzung.', 'Wähle die Bedeutung, die du lernen möchtest'],
  es: ['Inglés británico o estadounidense', 'Introduce una palabra en cualquiera de los dos idiomas. La IA completará la palabra y su traducción.', 'Elige el significado que quieres aprender'],

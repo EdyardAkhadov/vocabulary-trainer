@@ -24,6 +24,7 @@ function load(path, modules) {
 
 const ai = load('../src/shared/word-list/word-enrichment.ts', {
   './language-details': languageDetails,
+  '../i18n/word-form-translations': await import('../src/shared/i18n/word-form-translations.ts'),
 });
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
@@ -169,6 +170,7 @@ test('The mobile form carries the original word and both choices to Supabase bef
       rememberRecentTopic: async (...args) => recent.push(args),
     },
     '../features/AddWordDestination': { AddWordDestination: 'Destination' },
+    '../features/choice-test/TestKeyboardLayout': { TestKeyboardLayout: 'KeyboardLayout' },
     '../features/AiWordControls': { AiWordControls: 'AI' },
     '../../../src/shared/speech/pronunciation': pronunciation,
     '../../../src/shared/word-list/language-details': languageDetails,
@@ -197,7 +199,7 @@ test('The mobile form carries the original word and both choices to Supabase bef
     .find(({ props }) => props?.placeholder === 'Enter word')
     .props.onChangeText(' bank ');
   controls().onAccent('en-US');
-  controls().onRequest();
+  render().find(({ props }) => props.accessibilityState?.busy === false && props.onPress).props.onPress();
   await flush();
   assert.equal(requests[0].sourceText, 'bank');
   assert.equal(requests[0].pronunciationLocale, 'en-US');

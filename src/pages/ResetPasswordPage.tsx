@@ -95,7 +95,7 @@ export function ResetPasswordPage() {
       <PublicMobileMenu className="fixed right-4 top-4 z-50" languageOverride={language} />
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <img src="/vocab_logo.png" alt="Vocab" className="h-12 w-auto sm:h-14" />
+          <img src="/vocab_logo.png" alt="MovaNua" className="h-12 w-auto sm:h-14" />
         </div>
 
         <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-8">

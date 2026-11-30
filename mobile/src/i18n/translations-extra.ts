@@ -250,7 +250,7 @@ export const extraTranslations: Record<
       "menuSettings": "Paramètres du compte",
       "menuProgress": "Progression",
       "appearance": "Apparence",
-      "appearanceDescription": "Choisissez l’apparence de Vocab sur cet appareil",
+      "appearanceDescription": "Choisissez l’apparence de MovaNua sur cet appareil",
       "themeSystem": "Système",
       "themeLight": "Clair",
       "themeDark": "Sombre"
@@ -531,7 +531,7 @@ export const extraTranslations: Record<
       "menuSettings": "Impostazioni account",
       "menuProgress": "Progresso di apprendimento",
       "appearance": "Aspetto",
-      "appearanceDescription": "Scegli l’aspetto di Vocab su questo dispositivo",
+      "appearanceDescription": "Scegli l’aspetto di MovaNua su questo dispositivo",
       "themeSystem": "Sistema",
       "themeLight": "Chiaro",
       "themeDark": "Scuro"
@@ -812,7 +812,7 @@ export const extraTranslations: Record<
       "menuSettings": "Definições da conta",
       "menuProgress": "Progresso de aprendizagem",
       "appearance": "Aparência",
-      "appearanceDescription": "Escolha o aspeto do Vocab neste dispositivo",
+      "appearanceDescription": "Escolha o aspeto do MovaNua neste dispositivo",
       "themeSystem": "Sistema",
       "themeLight": "Claro",
       "themeDark": "Escuro"
@@ -1093,7 +1093,7 @@ export const extraTranslations: Record<
       "menuSettings": "Ustawienia konta",
       "menuProgress": "Postęp nauki",
       "appearance": "Wygląd",
-      "appearanceDescription": "Wybierz wygląd Vocab na tym urządzeniu",
+      "appearanceDescription": "Wybierz wygląd MovaNua na tym urządzeniu",
       "themeSystem": "Systemowy",
       "themeLight": "Jasny",
       "themeDark": "Ciemny"
@@ -1374,7 +1374,7 @@ export const extraTranslations: Record<
       "menuSettings": "Hesap ayarları",
       "menuProgress": "Öğrenme ilerlemesi",
       "appearance": "Görünüm",
-      "appearanceDescription": "Bu cihazda Vocab’ın nasıl görüneceğini seç",
+      "appearanceDescription": "Bu cihazda MovaNua’ın nasıl görüneceğini seç",
       "themeSystem": "Sistem",
       "themeLight": "Açık",
       "themeDark": "Koyu"
@@ -1655,7 +1655,7 @@ export const extraTranslations: Record<
       "menuSettings": "账户设置",
       "menuProgress": "学习进度",
       "appearance": "外观",
-      "appearanceDescription": "选择 Vocab 在此设备上的显示方式",
+      "appearanceDescription": "选择 MovaNua 在此设备上的显示方式",
       "themeSystem": "跟随系统",
       "themeLight": "浅色",
       "themeDark": "深色"
@@ -1936,7 +1936,7 @@ export const extraTranslations: Record<
       "menuSettings": "アカウント設定",
       "menuProgress": "学習進捗",
       "appearance": "外観",
-      "appearanceDescription": "この端末での Vocab の表示を選びます",
+      "appearanceDescription": "この端末での MovaNua の表示を選びます",
       "themeSystem": "システム",
       "themeLight": "ライト",
       "themeDark": "ダーク"
@@ -2217,7 +2217,7 @@ export const extraTranslations: Record<
       "menuSettings": "계정 설정",
       "menuProgress": "학습 진행도",
       "appearance": "화면 모드",
-      "appearanceDescription": "이 기기에서 Vocab의 표시 방식을 선택하세요",
+      "appearanceDescription": "이 기기에서 MovaNua의 표시 방식을 선택하세요",
       "themeSystem": "시스템",
       "themeLight": "라이트",
       "themeDark": "다크"
@@ -2498,7 +2498,7 @@ export const extraTranslations: Record<
       "menuSettings": "إعدادات الحساب",
       "menuProgress": "تقدم التعلم",
       "appearance": "المظهر",
-      "appearanceDescription": "اختر مظهر Vocab على هذا الجهاز",
+      "appearanceDescription": "اختر مظهر MovaNua على هذا الجهاز",
       "themeSystem": "النظام",
       "themeLight": "فاتح",
       "themeDark": "داكن"
@@ -2779,7 +2779,7 @@ export const extraTranslations: Record<
       "menuSettings": "खाता सेटिंग्स",
       "menuProgress": "सीखने की प्रगति",
       "appearance": "दिखावट",
-      "appearanceDescription": "चुनें कि इस डिवाइस पर Vocab कैसा दिखे",
+      "appearanceDescription": "चुनें कि इस डिवाइस पर MovaNua कैसा दिखे",
       "themeSystem": "सिस्टम",
       "themeLight": "लाइट",
       "themeDark": "डार्क"

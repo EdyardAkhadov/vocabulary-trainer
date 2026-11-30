@@ -38,10 +38,10 @@ export function AppLayout() {
         <div
           className={`mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6 ${isStudyScreen ? 'h-12' : 'h-14'}`}
         >
-          <Link to="/app" className="flex shrink-0 items-center" aria-label="Vocab">
+          <Link to="/app" className="flex shrink-0 items-center" aria-label="MovaNua">
             <img
               src="/vocab_logo.png"
-              alt="Vocab"
+              alt="MovaNua"
               className={`${isStudyScreen ? 'h-7' : 'h-8'} w-auto sm:h-9`}
             />
           </Link>

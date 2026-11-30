@@ -10,7 +10,6 @@ import { Action, Choice } from './choice-test/TestControls';
 
 type Props = {
   language: AppLanguage;
-  canRequest: boolean;
   pending: boolean;
   disabled: boolean;
   error: string;
@@ -18,15 +17,13 @@ type Props = {
   applied: boolean;
   accent: EnglishPronunciationLocale | null;
   onAccent: (accent: EnglishPronunciationLocale) => void;
-  onRequest: () => void;
-  onPart: (part: 'noun' | 'verb') => void;
+  onPart: (part: WordEnrichmentSuggestion['availableParts'][number]) => void;
   onSense: (sense: WordEnrichmentSuggestion['senses'][number]) => void;
   onManual: () => void;
 };
 
 export function AiWordControls({
   language,
-  canRequest,
   pending,
   disabled,
   error,
@@ -34,7 +31,6 @@ export function AiWordControls({
   applied,
   accent,
   onAccent,
-  onRequest,
   onPart,
   onSense,
   onManual,
@@ -51,12 +47,13 @@ export function AiWordControls({
   return (
     <View style={styles.section}>
       {!applied && <Text style={styles.muted}>{choices.inputHint}</Text>}
+      {accent && <Text style={styles.muted}>{accents.title}</Text>}
       {accent && (
         <View accessibilityRole="radiogroup" accessibilityLabel={accents.title} style={styles.row}>
           {(['en-GB', 'en-US'] as const).map((value) => (
             <View key={value} style={styles.item}>
               <Choice
-                label={value === 'en-GB' ? accents.british : accents.american}
+                label={value === 'en-GB' ? accents.britishShort : accents.americanShort}
                 disabled={locked || !!parts || !!senses}
                 selected={accent === value}
                 onPress={() => onAccent(value)}
@@ -72,7 +69,7 @@ export function AiWordControls({
       )}
       {parts ? (
         <View style={styles.section}>
-          <Text style={styles.heading}>{steps.choosePart}</Text>
+          <Text style={styles.heading}>{copy.partOfSpeech}</Text>
           <View style={styles.row}>
             {parts.map((part) => (
               <View key={part} style={styles.item}>
@@ -102,19 +99,7 @@ export function AiWordControls({
             </Pressable>
           ))}
         </View>
-      ) : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ disabled: locked || !canRequest, busy: pending }}
-          disabled={locked || !canRequest}
-          onPress={onRequest}
-          style={({ pressed }) => [styles.ai, (pressed || locked || !canRequest) && styles.dim]}
-        >
-          <Text style={styles.aiText}>
-            ✦ {pending ? copy.aiWorking : applied ? copy.regenerate : copy.aiButton}
-          </Text>
-        </Pressable>
-      )}
+      ) : null}
       {(parts || senses) &&
         (pending ? (
           <Text accessibilityLiveRegion="polite" style={styles.muted}>
@@ -148,15 +133,5 @@ const styles = StyleSheet.create({
     borderColor: '#d7c9fc',
     backgroundColor: '#faf8ff',
   },
-  ai: {
-    minHeight: 48,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 12,
-    backgroundColor: '#6338d9',
-  },
-  aiText: { color: '#fff', fontWeight: '700', fontSize: 15, textAlign: 'center' },
   dim: { opacity: 0.55 },
 });
