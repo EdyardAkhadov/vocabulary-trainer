@@ -10,6 +10,7 @@ if (!url || !key) {
 }
 export const supabase = createClient(url, key, {
   auth: {
+    flowType: 'pkce',
     storage: AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,

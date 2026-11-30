@@ -163,9 +163,12 @@ export default function DictationScreen({
 
   async function prepare(visual = false) {
     if (locked.current || !validSeconds) return;
-    const nextMode = visual ? 'translate' : mode;
-    const nextSide = visual ? promptSide : selectedSide;
-    const candidates = visual ? eligibleDictation(words, nextSide, nextMode, data.words) : eligible;
+    const nextMode = visual ? 'translate' : round?.mode ?? mode;
+    const nextSide = round?.side ?? selectedSide;
+    const pool = results
+      ? results.filter((result) => !result.correct).map((result) => result.word)
+      : round?.words ?? words;
+    const candidates = eligibleDictation(pool, nextSide, nextMode, data.words);
     if (!candidates.length) {
       setError(options.noWords);
       return;
@@ -193,7 +196,7 @@ export default function DictationScreen({
       if (!alive.current) return;
       reset();
       setDeviceKeyboard(true);
-      setRound({ id, words: selected, side: nextSide, seconds: duration, mode: nextMode, visual });
+      setRound({ id, words: selected, side: nextSide, seconds: round?.seconds ?? duration, mode: nextMode, visual });
     } catch {
       if (alive.current) setError(t.errors.saveProgress);
     } finally {
@@ -427,7 +430,7 @@ export default function DictationScreen({
             </View>
           </>
         )}
-        {showFallback && !results && (
+        {showFallback && (
           <View style={styles.panel}>
             <Text accessibilityRole="alert" style={styles.error}>
               {options.noVoice}
@@ -545,6 +548,14 @@ export default function DictationScreen({
             <Text accessibilityRole="header" style={styles.heading}>
               {copy.errors} · {results.length - correctCount}
             </Text>
+            {correctCount < results.length && (
+              <Action
+                label={getDifficultCopy(language).retry}
+                primary
+                disabled={busy}
+                onPress={() => void prepare(round.visual)}
+              />
+            )}
             {results.some((result) => result.correct) && (
               <Action
                 label={showAll ? copy.errors : copy.allAnswers}
@@ -568,7 +579,8 @@ export default function DictationScreen({
               ))}
             <Action
               label={t.test.tryAgain}
-              primary
+              primary={correctCount === results.length}
+              disabled={busy}
               onPress={() => {
                 reset();
                 setRound(null);

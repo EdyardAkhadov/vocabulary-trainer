@@ -386,6 +386,15 @@ function Destination({
         </Text>
         <Action
           primary
+          label={t.test.start}
+          onPress={() =>
+            router.push({
+              pathname: '/quick-practice/session',
+              params: { pairId: result.pair_id, topicId: result.topic_id },
+            })
+          }
+        />
+        <Action
           label={copy.open}
           onPress={() =>
             router.replace({

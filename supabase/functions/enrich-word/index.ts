@@ -127,19 +127,6 @@ Deno.serve(async (request) => {
     return jsonResponse({ error: 'Not authenticated' }, 401);
   }
 
-  const configuredProvider = Deno.env.get('WORD_AI_PROVIDER')?.trim() || 'gemini';
-  const pilotUser = Deno.env.get('GROQ_TEST_USER_ID')?.trim();
-  const provider = userData.user.id === pilotUser && pilotUser ? 'groq' : configuredProvider;
-  if (provider !== 'gemini' && provider !== 'groq') {
-    return jsonResponse({ code: 'not_configured', error: 'Unknown AI provider' }, 503);
-  }
-  const apiKey = Deno.env.get(provider === 'groq' ? 'GROQ_API_KEY' : 'GEMINI_API_KEY')?.trim();
-  if (!apiKey) {
-    return jsonResponse({ code: 'not_configured', error: 'AI provider key missing' }, 503);
-  }
-  const geminiModel = Deno.env.get('GEMINI_MODEL')?.trim() || 'gemini-3.5-flash-lite';
-  const model = provider === 'groq' ? 'openai/gpt-oss-20b' : geminiModel;
-
   let body: RequestBody;
 
   try {
@@ -166,6 +153,46 @@ Deno.serve(async (request) => {
   if (!sourceText || !sourceLanguage || !targetLanguage) {
     return jsonResponse({ error: 'Word and language pair are required' }, 400);
   }
+
+  // Context can contain personal examples. Regeneration explicitly requests a fresh card.
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const cache = !contextText && !regenerate && serviceKey
+    ? createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } })
+    : null;
+  let cacheKey = '';
+  if (cache) {
+    // Keep case, punctuation, accents and word forms significant (Polish vs polish).
+    const normalize = (value: string) => value.normalize('NFC').replace(/\s+/g, ' ').trim();
+    const identity = JSON.stringify([1, normalize(sourceText), normalize(sourceLanguage).toLowerCase(),
+      normalize(targetLanguage).toLowerCase(), isEnglish, pronunciationLocale, preferredPartOfSpeech,
+      normalize(preferredSense)]);
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(identity));
+    cacheKey = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    try {
+      const { data, error } = await cache.from('word_enrichment_cache').select('suggestion')
+        .eq('cache_key', cacheKey).maybeSingle();
+      if (error) throw error;
+      if (data) {
+        console.info(JSON.stringify({ event: 'word_ai_cache_hit' }));
+        return jsonResponse({ suggestion: data.suggestion, source: 'cache', remaining: null });
+      }
+    } catch {
+      console.warn(JSON.stringify({ event: 'word_ai_cache_read_error' }));
+    }
+  }
+
+  const configuredProvider = Deno.env.get('WORD_AI_PROVIDER')?.trim() || 'gemini';
+  const pilotUser = Deno.env.get('GROQ_TEST_USER_ID')?.trim();
+  const provider = userData.user.id === pilotUser && pilotUser ? 'groq' : configuredProvider;
+  if (provider !== 'gemini' && provider !== 'groq') {
+    return jsonResponse({ code: 'not_configured', error: 'Unknown AI provider' }, 503);
+  }
+  const apiKey = Deno.env.get(provider === 'groq' ? 'GROQ_API_KEY' : 'GEMINI_API_KEY')?.trim();
+  if (!apiKey) {
+    return jsonResponse({ code: 'not_configured', error: 'AI provider key missing' }, 503);
+  }
+  const geminiModel = Deno.env.get('GEMINI_MODEL')?.trim() || 'gemini-3.5-flash-lite';
+  const model = provider === 'groq' ? 'openai/gpt-oss-20b' : geminiModel;
 
   const { data: quotaRows, error: quotaError } = await supabase.rpc('consume_ai_quota', {
     p_max_requests: 60,
@@ -310,5 +337,22 @@ Deno.serve(async (request) => {
     seen.add(key);
     return [{ translation, description }];
   }).slice(0, 8);
-  return jsonResponse({ suggestion: { ...suggestion, senses: preferredSense || (!preferredPartOfSpeech && availableParts.length > 1) ? [] : senses, availableParts: preferredPartOfSpeech ? [] : availableParts }, remaining: quota.remaining });
+  const card = { ...suggestion,
+    senses: preferredSense || (!preferredPartOfSpeech && availableParts.length > 1) ? [] : senses,
+    availableParts: preferredPartOfSpeech ? [] : availableParts,
+  };
+  if (cache && card.confidence !== 'low' && card.meaning && card.example && card.exampleTranslation &&
+      card.partOfSpeech && Array.isArray(raw.availableParts)) {
+    try {
+      const { error } = await cache.from('word_enrichment_cache').upsert({
+        cache_key: cacheKey, source_text: sourceText, source_language: sourceLanguage,
+        target_language: targetLanguage, suggestion: card,
+      }, { onConflict: 'cache_key', ignoreDuplicates: true });
+      if (error) throw error;
+      console.info(JSON.stringify({ event: 'word_ai_cache_store' }));
+    } catch {
+      console.warn(JSON.stringify({ event: 'word_ai_cache_write_error' }));
+    }
+  }
+  return jsonResponse({ suggestion: card, remaining: quota.remaining, source: 'ai' });
 });

@@ -1,8 +1,13 @@
 import { InterfaceLanguagePicker } from '../features/InterfaceLanguagePicker';
 import { useAppLanguage } from '../i18n/language-context';
+import { createURL } from 'expo-linking';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
+import { validatePassword } from '../../../src/shared/utils/password';
+import { getLegalContent, LEGAL_VERSION } from '../../../src/shared/legal/content';
 import { useRef, useState } from 'react';
 import {
   Image,
+  Pressable,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -16,16 +21,32 @@ import { Action } from '../features/choice-test/TestControls';
 import { translations } from '../i18n/translations';
 import { supabase } from '../lib/supabase';
 
-
-
 export default function SignInScreen() {
-  const t = translations[useAppLanguage()];
+  const language = useAppLanguage(),
+    t = translations[language];
+  const [mode, setMode] = useState<'login' | 'register' | 'recover'>('login');
+  const [nickname, setNickname] = useState(''),
+    [confirm, setConfirm] = useState('');
+  const [accepted, setAccepted] = useState(false),
+    [document, setDocument] = useState<'terms' | 'privacy' | null>(null);
+  const [notice, setNotice] = useState('');
+  const register = mode === 'register',
+    recover = mode === 'recover';
+  function switchMode(next: typeof mode) {
+    setMode(next);
+    setError('');
+    setNotice('');
+    setPassword('');
+    setConfirm('');
+    setDocument(null);
+    setAccepted(false);
+  }
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [signingIn, setSigningIn] = useState(false);
   const [error, setError] = useState('');
   const lock = useRef(false);
-  const canSignIn = !!email.trim() && !!password;
+  const canSignIn = !!email.trim() && (recover || !!password);
 
   async function signIn() {
     if (lock.current || !canSignIn) return;
@@ -33,8 +54,44 @@ export default function SignInScreen() {
     setError('');
     setSigningIn(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-      if (error) throw error;
+      const address = email.trim(),
+        redirectTo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient && Platform.OS !== 'web'
+          ? new URL('/--/auth-callback', Constants.experienceUrl).href
+          : createURL('auth-callback');
+      if (__DEV__ && (register || recover)) console.info('Supabase Redirect URL', redirectTo);
+      if (register) {
+        if (nickname.trim().length < 2) throw new Error(t.account.nicknameTooShort);
+        if (!validatePassword(password).isValid) throw new Error(t.password.invalid);
+        if (password !== confirm) throw new Error(t.validation.passwordsDoNotMatch);
+        if (!accepted) throw new Error(t.auth.legalRequired);
+        const { data, error } = await supabase.auth.signUp({
+          email: address,
+          password,
+          options: {
+            emailRedirectTo: redirectTo,
+            data: {
+              nickname: nickname.trim(),
+              app_language: language,
+              legal_accepted_at: new Date().toISOString(),
+              terms_version: LEGAL_VERSION,
+              privacy_version: LEGAL_VERSION,
+            },
+          },
+        });
+        if (error) throw error;
+        if (!data.session) {
+          switchMode('login');
+          setNotice(t.auth.confirmationSent);
+        }
+      } else if (recover) {
+        const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo });
+        if (error) throw error;
+        switchMode('login');
+        setNotice(t.recovery.emailSent);
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: address, password });
+        if (error) throw error;
+      }
     } catch (error) {
       setError(error instanceof Error ? error.message : String(error));
     } finally {
@@ -59,9 +116,29 @@ export default function SignInScreen() {
           <InterfaceLanguagePicker />
           <View style={styles.card}>
             <Text accessibilityRole="header" style={styles.title}>
-              {t.auth.welcomeBack}
+              {register
+                ? t.auth.createAccount
+                : recover
+                  ? t.recovery.forgotTitle
+                  : t.auth.welcomeBack}
             </Text>
-            <Text style={styles.body}>{t.auth.signInDescription}</Text>
+            <Text style={styles.body}>
+              {register
+                ? t.auth.registerDescription
+                : recover
+                  ? t.recovery.forgotDescription
+                  : t.auth.signInDescription}
+            </Text>
+            {!!notice && <Text accessibilityLiveRegion="polite">{notice}</Text>}
+            {register && (
+              <TextInput
+                accessibilityLabel={t.auth.nickname}
+                placeholder={t.auth.nickname}
+                style={styles.input}
+                value={nickname}
+                onChangeText={setNickname}
+              />
+            )}
             <Text style={styles.label}>{t.auth.email}</Text>
             <TextInput
               style={styles.input}
@@ -73,27 +150,108 @@ export default function SignInScreen() {
               autoComplete="email"
               accessibilityLabel={t.auth.email}
             />
-            <Text style={styles.label}>{t.auth.password}</Text>
-            <TextInput
-              style={styles.input}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              textContentType="password"
-              accessibilityLabel={t.auth.password}
-              onSubmitEditing={() => void signIn()}
-            />
+            {!recover && (
+              <>
+                <Text style={styles.label}>{t.auth.password}</Text>
+                <TextInput
+                  style={styles.input}
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry
+                  textContentType={register ? 'newPassword' : 'password'}
+                  accessibilityLabel={t.auth.password}
+                  onSubmitEditing={() => void signIn()}
+                />
+              </>
+            )}
+            {register && (
+              <>
+                <Text style={styles.body}>
+                  {[
+                    t.password.minimumLength,
+                    t.password.lowercase,
+                    t.password.uppercase,
+                    t.password.number,
+                  ].join(' · ')}
+                </Text>
+                <TextInput
+                  accessibilityLabel={t.auth.confirmPassword}
+                  placeholder={t.auth.confirmPassword}
+                  style={styles.input}
+                  value={confirm}
+                  onChangeText={setConfirm}
+                  secureTextEntry
+                  textContentType="newPassword"
+                />
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: accepted }}
+                  onPress={() => setAccepted((v) => !v)}
+                  style={{ paddingVertical: 12 }}
+                >
+                  <Text>
+                    {accepted ? '☑' : '☐'} {t.auth.acceptLegalPrefix} {t.auth.termsOfService}{' '}
+                    {t.auth.legalAnd} {t.auth.privacyPolicy}
+                  </Text>
+                </Pressable>
+                {(['terms', 'privacy'] as const).map((key) => (
+                  <Action
+                    key={key}
+                    label={getLegalContent(language)[key].title}
+                    onPress={() => setDocument(document === key ? null : key)}
+                  />
+                ))}
+                {document &&
+                  getLegalContent(language)[document].sections.map(([title, body]) => (
+                    <Text key={title}>
+                      <Text style={styles.label}>
+                        {title}
+                        {'\n'}
+                      </Text>
+                      {body}
+                    </Text>
+                  ))}
+              </>
+            )}
             {!!error && (
               <Text accessibilityRole="alert" style={styles.error}>
                 {error}
               </Text>
             )}
             <Action
-              label={signingIn ? t.auth.signingIn : t.auth.signIn}
+              label={
+                signingIn
+                  ? t.common.loading
+                  : register
+                    ? t.auth.createAccount
+                    : recover
+                      ? t.recovery.sendLink
+                      : t.auth.signIn
+              }
               onPress={() => void signIn()}
               disabled={signingIn || !canSignIn}
               primary
             />
+            {mode === 'login' ? (
+              <>
+                <Action
+                  label={t.auth.createAccount}
+                  disabled={signingIn}
+                  onPress={() => switchMode('register')}
+                />
+                <Action
+                  label={t.auth.forgotPassword}
+                  disabled={signingIn}
+                  onPress={() => switchMode('recover')}
+                />
+              </>
+            ) : (
+              <Action
+                label={t.auth.goToSignIn}
+                disabled={signingIn}
+                onPress={() => switchMode('login')}
+              />
+            )}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

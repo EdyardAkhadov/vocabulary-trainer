@@ -18,7 +18,7 @@ function AppStack() {
   return (
     <Stack
       screenOptions={({ route }) => ({
-        headerShown: !!user && !['(tabs)', 'sign-in', 'add-word'].includes(route.name),
+        headerShown: !!user && !['(tabs)', 'sign-in', 'add-word', 'auth-callback'].includes(route.name),
         headerTitleAlign: 'left',
         headerBackButtonDisplayMode: 'minimal',
         headerTintColor: '#076cf6',
@@ -63,6 +63,7 @@ function AppStack() {
       <Stack.Protected guard={!user}>
         <Stack.Screen name="sign-in" />
       </Stack.Protected>
+      <Stack.Screen name="auth-callback" />
       <Stack.Screen name="settings" />
     </Stack>
   );

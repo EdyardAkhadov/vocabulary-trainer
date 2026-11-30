@@ -1,3 +1,4 @@
+import { getCatalogCopy } from '../../../../src/shared/i18n/catalog';
 import { loadDailyReviews } from '../../lib/daily-review';
 import { router, useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -213,6 +214,7 @@ function Dashboard({
             <>
               <Text style={s.muted}>{getRecentCopy(language).empty}</Text>
               <Action label={copy.library} onPress={() => router.navigate('/library')} />
+              <Action label={getCatalogCopy(language).title} onPress={() => router.push('/catalog')} />
             </>
           )}
           {topics === null && !failed && <Text style={s.muted}>{t.common.loading}</Text>}

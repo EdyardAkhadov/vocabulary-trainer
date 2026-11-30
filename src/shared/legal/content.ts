@@ -1,6 +1,6 @@
 import { extraLegalContent } from './content-extra';
 
-import type { AppLanguage } from '@/shared/i18n/translations';
+import type { AppLanguage } from '../i18n/translations';
 
 export const LEGAL_VERSION = '2026-08-25';
 
